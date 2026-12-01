@@ -43,7 +43,7 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="dots"><i></i><i></i><i></i></div>
-        <img src="assets/ui_relief_panel.jpg" alt="Sistem Auto Relief: panel relief harian dalam Google Sheet" style="width:100%;display:block;border-radius:12px">
+        <img src="assets/app_jadual_kelas.jpg" alt="Aplikasi Sistem Jadual Guru: jadual kelas berwarna" style="width:100%;display:block;border-radius:12px">
       </div>
     </div>
   </section>
@@ -171,15 +171,15 @@
    galeri: senarai screenshot tambahan (klik untuk besarkan) */
 const PRODUK = [
   {nama:"Sistem Auto Relief", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
-   gambar:"assets/ui_relief_panel.jpg", galeri:["assets/ui_relief_panel.jpg","assets/pdf_relief.jpg"],
+   gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
    ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
-   ciri:["Panel relief harian, mudah guna","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
+   ciri:["Aplikasi relief sendiri, bukan sekadar sheet","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
   {nama:"Sistem Jadual Guru", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
-   gambar:"assets/ui_jadual_menu.jpg", galeri:["assets/ui_jadual_menu.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
+   gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
    ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
-   ciri:["Jana automatik, sokong blok 2 waktu","Semak konflik selepas edit manual","PDF jadual kelas, guru & induk"]},
+   ciri:["Aplikasi berwarna: ringkasan, jadual & cetak","Semak konflik selepas edit manual","PDF jadual kelas, guru & induk"]},
   {nama:"Bundle Jadual + Relief", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true,
-   gambar:"assets/pdf_relief.jpg", galeri:["assets/ui_jadual_menu.jpg","assets/ui_relief_panel.jpg","assets/pdf_kelas.jpg","assets/pdf_relief.jpg"],
+   gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
    ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
    ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
   {nama:"One Page Report", kat:"Pentadbiran", status:"sedia", harga:"", gambar:"",
@@ -199,16 +199,7 @@ const PRODUK = [
    ciri:["Rekod oleh guru","Rumusan setiap pelajar","Laporan disiplin"]},
   {nama:"Kelulusan Kursus PSH", kat:"Pentadbiran", status:"bina", harga:"", gambar:"",
    ringkas:"Permohonan dan kelulusan penganjuran kursus secara berperingkat.",
-   ciri:["Aliran kelulusan berperingkat","Status masa nyata","Notifikasi emel"]},
-  {nama:"Misi Robot", kat:"PdP", status:"bina", harga:"", gambar:"",
-   ringkas:"Game edukasi untuk ajar konsep algoritma dan logik ASK.",
-   ciri:["Main terus dalam pelayar","Sesuai untuk Tingkatan 1–3","Berasaskan topik ASK"]},
-  {nama:"MakanTrack", kat:"Umum", status:"bina", harga:"", gambar:"",
-   ringkas:"Jejak kalori harian. Ambil gambar makanan, dan sistem anggarkan kalori.",
-   ciri:["Anggaran kalori dari gambar","Log harian","Akaun berbilang pengguna"]},
-  {nama:"Pembantu Cukai", kat:"Umum", status:"bina", harga:"", gambar:"",
-   ringkas:"Bantu kira pelepasan dan anggaran cukai pendapatan individu.",
-   ciri:["Senarai pelepasan","Anggaran cukai","Mudah difahami"]}
+   ciri:["Aliran kelulusan berperingkat","Status masa nyata","Notifikasi emel"]}
 ];
 const LABEL={sedia:["Sedia dijual","s-sedia"],bina:["Dalam pembinaan","s-bina"],akan:["Akan datang","s-tidak"]};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
