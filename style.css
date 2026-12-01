@@ -174,15 +174,20 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
 .kerja-info small{color:var(--kuning);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 @media(max-width:900px){.galeri{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.galeri{grid-template-columns:1fr}}
-/* Digital: slot ebook */
-.ebook{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;max-width:720px;margin:34px auto 0;padding:26px;background:var(--latar);border:1px solid var(--garis);border-radius:20px}
-.ebook img{width:100%;height:auto;border-radius:10px;box-shadow:0 20px 36px -18px rgba(35,31,32,.5)}
-.ebook h3{font-size:28px;font-weight:900;margin-bottom:8px}
-.ebook p{color:var(--redup);margin-bottom:14px}
-.ebook .kat{font-size:12px;margin-bottom:4px}
-.ebook .btn:disabled{background:#E7E5DF;color:var(--redup);cursor:default}
-@media(max-width:600px){.ebook{grid-template-columns:1fr;text-align:left}.ebook img{max-width:220px;margin:0 auto}}
-/* Halaman kit */
-.kit-gambar{height:300px;padding:18px;background:var(--kuning-lembut);display:flex;align-items:center;justify-content:center}
-.kit-gambar img{max-width:100%;max-height:100%;box-shadow:0 14px 28px -16px rgba(35,31,32,.5)}
-@media(max-width:700px){.kenapa .langkah{grid-template-columns:1fr!important;row-gap:36px}}
+/* Produk: harga promo, galeri, bundle */
+.promo{max-width:760px;margin:0 auto 24px;text-align:center;background:var(--hitam);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px}
+.promo b{background:var(--kuning);color:var(--hitam);padding:2px 8px;border-radius:5px;margin-right:8px;font-family:Archivo,sans-serif}
+.harga .asal{color:var(--redup);font-weight:500;font-size:15px}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot-btn img.shot{aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block}
+.galeri-mini{display:flex;gap:6px;padding:8px 10px 0}
+.galeri-mini button{flex:1;padding:0;border:2px solid var(--garis);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;height:44px}
+.galeri-mini button:hover{border-color:var(--kuning)}
+.galeri-mini img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.kad{position:relative}
+.kad-bundle{border:3px solid var(--kuning)}
+.pita{position:absolute;top:12px;right:12px;z-index:2;background:var(--hitam);color:var(--kuning);font:900 13px Archivo,sans-serif;padding:5px 10px;border-radius:6px}
+.kotak-besar{position:fixed;inset:0;z-index:99;background:rgba(35,31,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:zoom-out}
+.kotak-besar[hidden]{display:none}
+.kotak-besar img{max-width:100%;max-height:85vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.kotak-besar span{color:#ddd;font-size:13px}

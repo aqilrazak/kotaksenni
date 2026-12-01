@@ -43,7 +43,7 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="dots"><i></i><i></i><i></i></div>
-        <div class="shot">[ Screenshot utama sistem ]<br>Ganti dengan gambar sebenar</div>
+        <img src="assets/ui_relief_panel.jpg" alt="Sistem Auto Relief: panel relief harian dalam Google Sheet" style="width:100%;display:block;border-radius:12px">
       </div>
     </div>
   </section>
@@ -64,6 +64,7 @@
         <p>Setiap sistem ni lahir daripada masalah sebenar di sekolah, dan dah diuji di bilik guru.</p>
       </div>
 
+      <div class="promo" role="note"><b>HARGA PELANCARAN</b> Sistem Jadual, Auto Relief &amp; Bundle, sehingga 31 Januari 2027 sahaja.</div>
       <div class="tapis" id="tapis" role="tablist" aria-label="Tapis kategori"></div>
       <div class="produk" id="senarai-produk"></div>
     </div>
@@ -138,6 +139,7 @@
     </div>
   </section>
 </main>
+<div id="kotak-besar" class="kotak-besar" hidden onclick="this.hidden=true"><img alt="Screenshot sistem"><span>Klik di mana-mana untuk tutup</span></div>
 <footer>
   <div class="wrap">
     <div class="kaki-grid">
@@ -165,14 +167,21 @@
 /* ===== SENARAI PRODUK — edit di sini sahaja =====
    status: "sedia" | "bina" | "akan"
    gambar: path screenshot, contoh "assets/smart-relief.png" (biar kosong = placeholder)
-   harga : contoh "RM 99" (biar kosong = "RM —") */
+   harga : contoh "RM 99" (biar kosong = "RM —"); hargaAsal: harga sebelum promo (dipotong)
+   galeri: senarai screenshot tambahan (klik untuk besarkan) */
 const PRODUK = [
-  {nama:"SMART Relief", kat:"Pentadbiran", status:"sedia", harga:"", gambar:"",
-   ringkas:"Agih guru ganti secara automatik. Tak perlu lagi susun relief guna kertas setiap pagi.",
-   ciri:["Pilih guru ganti ikut jadual & beban","Slip relief PDF automatik","Hantar terus ke Telegram"]},
-  {nama:"Jadual Waktu Auto", kat:"Pentadbiran", status:"bina", harga:"", gambar:"",
-   ringkas:"Jana jadual waktu induk tanpa pertindihan guru dan kelas.",
-   ciri:["Bebas pertindihan","Ikut kekangan masa & subjek","Eksport jadual kelas & guru"]},
+  {nama:"Sistem Auto Relief", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
+   gambar:"assets/ui_relief_panel.jpg", galeri:["assets/ui_relief_panel.jpg","assets/pdf_relief.jpg"],
+   ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
+   ciri:["Panel relief harian, mudah guna","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
+  {nama:"Sistem Jadual Guru", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
+   gambar:"assets/ui_jadual_menu.jpg", galeri:["assets/ui_jadual_menu.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
+   ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
+   ciri:["Jana automatik, sokong blok 2 waktu","Semak konflik selepas edit manual","PDF jadual kelas, guru & induk"]},
+  {nama:"Bundle Jadual + Relief", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true,
+   gambar:"assets/pdf_relief.jpg", galeri:["assets/ui_jadual_menu.jpg","assets/ui_relief_panel.jpg","assets/pdf_kelas.jpg","assets/pdf_relief.jpg"],
+   ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
+   ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
   {nama:"One Page Report", kat:"Pentadbiran", status:"sedia", harga:"", gambar:"",
    ringkas:"Isi borang ringkas, dan dapat surat rasmi atau poster aktiviti dalam format PDF.",
    ciri:["Templat surat rasmi & OPR","Poster aktiviti automatik","PDF sedia cetak & kongsi"]},
@@ -209,13 +218,16 @@ function lukis(kat){
     const [lbl,cls]=LABEL[p.status]||LABEL.bina;
     const gambar=p.gambar?`<img class="shot" style="object-fit:cover;width:100%;padding:0" src="${esc(p.gambar)}" alt="Paparan ${esc(p.nama)}">`
                          :`<div class="shot">[ Screenshot ${esc(p.nama)} ]</div>`;
-    const btn=p.status==="sedia"?"Tanya":"Daftar Minat";
-    return `<article class="kad">${gambar}<div class="kad-isi">
+    const btn=p.status==="sedia"?(p.harga?"Beli":"Tanya"):"Daftar Minat";
+    const wa="https://wa.me/601126948623?text="+encodeURIComponent("Salam KotakSenni, saya berminat dengan "+p.nama);
+    const gal=(p.galeri||[]).length>1?`<div class="galeri-mini">${p.galeri.map((g,i)=>`<button type="button" onclick="besar('${esc(g)}')" aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join("")}</div>`:"";
+    const gmb=p.gambar?`<button type="button" class="shot-btn" onclick="besar('${esc(p.gambar)}')" aria-label="Besarkan screenshot ${esc(p.nama)}">${gambar}</button>`:gambar;
+    return `<article class="kad${p.bundle?" kad-bundle":""}">${p.bundle?'<span class="pita">JIMAT RM89</span>':""}${gmb}${gal}<div class="kad-isi">
       <span class="status ${cls}">${lbl}</span><div class="kat">${esc(p.kat)}</div>
       <h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
       <ul class="ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-      <div class="kad-kaki"><div class="harga">${esc(p.harga||"RM —")}<small>${p.harga?"":"harga akan dikemas kini"}</small></div>
-      <a href="#hubungi" class="btn btn-kuning">${btn}</a></div></div></article>`;
+      <div class="kad-kaki"><div class="harga">${p.hargaAsal?`<s class="asal">${esc(p.hargaAsal)}</s> `:""}${esc(p.harga||"RM —")}<small>${p.harga?(p.hargaAsal?"harga pelancaran":"sekali bayar"):"harga akan dikemas kini"}</small></div>
+      <a href="${p.status==="sedia"?wa:"#hubungi"}" ${p.status==="sedia"?'target="_blank" rel="noopener"':""} class="btn btn-kuning">${btn}</a></div></div></article>`;
   }).join("");
 }
 const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];
@@ -226,6 +238,8 @@ tapis.addEventListener('click',e=>{
   tapis.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===e.target));
   lukis(e.target.textContent);
 });
+function besar(src){const k=document.getElementById('kotak-besar');k.querySelector('img').src=src;k.hidden=false;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('kotak-besar').hidden=true;});
 lukis("Semua");
 </script>
 </body>
