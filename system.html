@@ -35,7 +35,7 @@
       <div>
         <div class="crumb"><a href="./">KotakSenni</a> / Sistem</div><span class="label">Dibina oleh guru, untuk sekolah</span>
         <h1>Urusan sekolah, <mark>siap guna.</mark></h1>
-        <p>Sistem digital untuk guru ganti, jadual waktu dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
+        <p>Sistem digital untuk jadual waktu, guru ganti, sahsiah, kokurikulum dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
         <div class="hero-btns">
           <a href="#produk" class="btn btn-kuning">Lihat Produk →</a>
           <a href="#cara-beli" class="btn btn-garis">Cara Beli</a>
@@ -64,7 +64,7 @@
         <p>Setiap sistem ni lahir daripada masalah sebenar di sekolah, dan dah diuji di bilik guru.</p>
       </div>
 
-      <div class="promo" role="note"><b>HARGA PELANCARAN</b> Sistem Jadual, Auto Relief &amp; Bundle, sehingga 31 Januari 2027 sahaja.</div>
+      <div class="promo" role="note"><b>HARGA PELANCARAN</b> Semua sistem sekolah, sehingga 31 Januari 2027 sahaja.</div>
       <div class="tapis" id="tapis" role="tablist" aria-label="Tapis kategori"></div>
       <div class="produk" id="senarai-produk"></div>
     </div>
@@ -187,18 +187,22 @@ const PRODUK = [
    gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
    ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
    ciri:["Pratonton A4 langsung + meter muat 1 muka surat","Sehingga 6 gambar, dipotong kemas automatik","5 tema warna, logo sekolah & rekod semua laporan"]},
-  {nama:"Sistem Kokurikulum", kat:"Pentadbiran", status:"bina", harga:"", gambar:"",
-   ringkas:"Urus kehadiran kokum, markah PAJSK dan laporan dalam satu sistem.",
-   ciri:["Kehadiran aktiviti","Pengiraan PAJSK","Laporan automatik"]},
-  {nama:"e-Kawalan Bilik Darjah", kat:"Pentadbiran", status:"bina", harga:"", gambar:"",
-   ringkas:"Rekod kehadiran dan kawalan kelas secara digital.",
-   ciri:["Rekod pantas","Data dalam Google Sheets","Ringkasan harian"]},
-  {nama:"Tempahan Makmal", kat:"Pentadbiran", status:"bina", harga:"", gambar:"",
-   ringkas:"Tempah makmal atau bilik khas tanpa pertindihan.",
-   ciri:["Borang tempahan online","Dashboard mingguan","Elak pertindihan slot"]},
-  {nama:"e-Merit/Demerit", kat:"Pentadbiran", status:"akan", harga:"", gambar:"",
-   ringkas:"Jejak rekod merit dan demerit pelajar dengan mudah.",
-   ciri:["Rekod oleh guru","Rumusan setiap pelajar","Laporan disiplin"]}
+  {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+   gambar:"assets/app_shs_rekod.jpg", galeri:["assets/app_shs_rekod.jpg","assets/app_shs_mobile.jpg","assets/app_shs_papan.jpg","assets/app_shs_profil.jpg","assets/pdf_shs_qr.jpg","assets/pdf_shs_surat.jpg","assets/pdf_shs_kelas.jpg"],
+   ringkas:"Guru imbas kad QR murid dengan telefon dan rekod merit atau demerit dalam beberapa saat. Surat amaran dan laporan sahsiah dijana automatik.",
+   ciri:["Kad QR unik setiap murid, sedia cetak","Tahap amaran automatik + surat amaran PDF","Maklum ibu bapa melalui WhatsApp","Laporan sahsiah individu, kelas & bulanan"]},
+  {nama:"Sistem Kokurikulum", kat:"Pentadbiran", status:"sedia", harga:"RM79", hargaAsal:"RM119",
+   gambar:"assets/app_kk_pajsk.jpg", galeri:["assets/app_kk_pajsk.jpg","assets/app_kk_hadir.jpg","assets/app_kk_unit.jpg","assets/app_kk_pecahan.jpg","assets/pdf_kk_pajsk.jpg","assets/pdf_kk_unit.jpg"],
+   ringkas:"Kehadiran perjumpaan, jawatan, pencapaian dan penilaian ahli dalam satu sistem. Anggaran skor PAJSK dikira automatik.",
+   ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Naik tingkatan automatik setiap tahun"]},
+  {nama:"e-Kawalan Bilik Darjah", kat:"Pentadbiran", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+   gambar:"assets/app_kwl_rekod.jpg", galeri:["assets/app_kwl_rekod.jpg","assets/app_kwl_mobile.jpg","assets/app_kwl_hari.jpg","assets/pdf_kwl_buku.jpg","assets/pdf_kwl_harian.jpg"],
+   ringkas:"Buku kawalan kelas digital. Guru rekod masuk kelas, topik PdP dan murid tidak hadir terus dari telefon.",
+   ciri:["Jadual kawalan harian semua kelas","Buku kawalan mingguan PDF","Laporan kehadiran murid & rekod PdP guru"]},
+  {nama:"Tempahan Bilik Khas", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
+   gambar:"assets/app_tph_jadual.jpg", galeri:["assets/app_tph_jadual.jpg","assets/app_tph_tempah.jpg","assets/app_tph_mobile.jpg","assets/pdf_tph_jadual.jpg","assets/pdf_tph_laporan.jpg"],
+   ringkas:"Tempah makmal dan bilik khas tanpa pertindihan. Slot subjek teras dikunci setiap minggu supaya tidak diambil orang lain.",
+   ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]}
 ];
 const LABEL={sedia:["Sedia dijual","s-sedia"],bina:["Dalam pembinaan","s-bina"],akan:["Akan datang","s-tidak"]};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
