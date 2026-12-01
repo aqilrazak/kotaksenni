@@ -174,3 +174,11 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
 .kerja-info small{color:var(--kuning);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 @media(max-width:900px){.galeri{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.galeri{grid-template-columns:1fr}}
+/* Digital: slot ebook */
+.ebook{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;max-width:720px;margin:34px auto 0;padding:26px;background:var(--latar);border:1px solid var(--garis);border-radius:20px}
+.ebook img{width:100%;height:auto;border-radius:10px;box-shadow:0 20px 36px -18px rgba(35,31,32,.5)}
+.ebook h3{font-size:28px;font-weight:900;margin-bottom:8px}
+.ebook p{color:var(--redup);margin-bottom:14px}
+.ebook .kat{font-size:12px;margin-bottom:4px}
+.ebook .btn:disabled{background:#E7E5DF;color:var(--redup);cursor:default}
+@media(max-width:600px){.ebook{grid-template-columns:1fr;text-align:left}.ebook img{max-width:220px;margin:0 auto}}
