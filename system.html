@@ -35,7 +35,7 @@
       <div>
         <div class="crumb"><a href="./">KotakSenni</a> / Sistem</div><span class="label">Dibina oleh guru, untuk sekolah</span>
         <h1>Urusan sekolah, <mark>siap guna.</mark></h1>
-        <p>Sistem digital untuk jadual waktu, guru ganti, sahsiah, kokurikulum dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
+        <p>Sistem digital untuk jadual waktu, guru ganti, sahsiah, kokurikulum, asrama dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
         <div class="hero-btns">
           <a href="#produk" class="btn btn-kuning">Lihat Produk →</a>
           <a href="#cara-beli" class="btn btn-garis">Cara Beli</a>
@@ -179,7 +179,7 @@ const PRODUK = [
    gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_isi_data.jpg","assets/app_isi_tampal.jpg","assets/app_jadual_siap.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
    ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
    ciri:["Aplikasi berwarna: ringkasan, jadual & cetak","Isi data dalam aplikasi, boleh tampal dari Excel","PDF jadual kelas, guru & induk"]},
-  {nama:"Bundle Jadual + Relief", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true,
+  {nama:"Bundle Jadual + Relief", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, pita:"JIMAT RM89",
    gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
    ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
    ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
@@ -202,7 +202,19 @@ const PRODUK = [
   {nama:"Tempahan Bilik Khas", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
    gambar:"assets/app_tph_jadual.jpg", galeri:["assets/app_tph_jadual.jpg","assets/app_tph_tempah.jpg","assets/app_tph_mobile.jpg","assets/pdf_tph_jadual.jpg","assets/pdf_tph_laporan.jpg"],
    ringkas:"Tempah makmal dan bilik khas tanpa pertindihan. Slot subjek teras dikunci setiap minggu supaya tidak diambil orang lain.",
-   ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]}
+   ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]},
+  {nama:"Sistem Outing Asrama", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+   gambar:"assets/app_otg_utama.jpg", galeri:["assets/app_otg_utama.jpg","assets/app_otg_mobile.jpg","assets/app_otg_kiosk.jpg","assets/app_otg_kawal.jpg","assets/app_otg_butiran.jpg","assets/pdf_otg_poster.jpg","assets/pdf_otg_kad.jpg","assets/pdf_otg_harian.jpg"],
+   ringkas:"Ibu bapa mohon outing melalui pautan tanpa log masuk, warden lulus dan maklumkan melalui WhatsApp. Pelajar rekod keluar dan balik di kiosk asrama.",
+   ciri:["Borang ibu bapa disahkan dengan no. telefon berdaftar","Kiosk keluar/balik dengan kad QR pelajar","Pelajar lewat balik dikesan automatik","Rekod harian, laporan bulanan & slip kebenaran PDF"]},
+  {nama:"Sistem Pelaporan Asrama", kat:"Asrama", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+   gambar:"assets/app_asr_papan.jpg", galeri:["assets/app_asr_papan.jpg","assets/app_asr_mobile.jpg","assets/app_asr_harian.jpg","assets/app_asr_insiden.jpg","assets/app_asr_rondaan.jpg","assets/pdf_asr_harian.jpg","assets/pdf_asr_insiden.jpg","assets/pdf_asr_bulanan.jpg"],
+   ringkas:"Warden hantar laporan bertugas harian, laporan insiden bergambar dan rekod rondaan dari telefon. Ketua warden pantau dashboard dan sahkan laporan.",
+   ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
+  {nama:"Bundle Asrama (Outing + Pelaporan)", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, pita:"JIMAT RM79",
+   gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
+   ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
+   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat RM79 berbanding harga normal"]}
 ];
 const LABEL={sedia:["Sedia dijual","s-sedia"],bina:["Dalam pembinaan","s-bina"],akan:["Akan datang","s-tidak"]};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -216,7 +228,7 @@ function lukis(kat){
     const wa="https://wa.me/601126948623?text="+encodeURIComponent("Salam KotakSenni, saya berminat dengan "+p.nama);
     const gal=(p.galeri||[]).length>1?`<div class="galeri-mini">${p.galeri.map((g,i)=>`<button type="button" onclick="besar('${esc(g)}')" aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join("")}</div>`:"";
     const gmb=p.gambar?`<button type="button" class="shot-btn" onclick="besar('${esc(p.gambar)}')" aria-label="Besarkan screenshot ${esc(p.nama)}">${gambar}</button>`:gambar;
-    return `<article class="kad${p.bundle?" kad-bundle":""}">${p.bundle?'<span class="pita">JIMAT RM89</span>':""}${gmb}${gal}<div class="kad-isi">
+    return `<article class="kad${p.bundle?" kad-bundle":""}">${p.bundle?'<span class="pita">'+esc(p.pita||"JIMAT")+'</span>':""}${gmb}${gal}<div class="kad-isi">
       <span class="status ${cls}">${lbl}</span><div class="kat">${esc(p.kat)}</div>
       <h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
       <ul class="ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
