@@ -23,7 +23,7 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     trigger = link;
-    heading.textContent = link.closest('article')?.querySelector('h3')?.textContent || 'Contoh produk';
+    heading.textContent = link.dataset.preview || link.closest('article')?.querySelector('h3, h4')?.textContent || 'Contoh produk';
     image.alt = link.querySelector('img')?.alt || link.getAttribute('aria-label') || heading.textContent;
     image.src = fullImage.href = link.href;
     dialog.showModal();

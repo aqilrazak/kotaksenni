@@ -226,6 +226,26 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
   .digital-catalog .ebook>div>.btn{margin-top:auto}
   .digital-preview{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:clamp(212px,26vw,265px);padding:12px 12px 34px;background:#efece4;border-bottom:1px solid var(--garis)}
   .ebook .digital-preview img{width:auto;height:100%;min-height:0;max-height:100%;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 16px -8px #231f2077}
+  .worksheet-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;height:auto;margin-top:18px}
+  .worksheet-links .btn{padding:8px 14px;font-size:14px}
+  .worksheet-subject+.worksheet-subject{margin-top:30px}
+  .worksheet-subject>h3{scroll-margin-top:128px;margin-bottom:8px}
+  .worksheet-subject>p{color:var(--redup);margin-bottom:16px}
+  .worksheet-subject .level-grid{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+  .level-grid:not(:has(.chapter-details[open])){align-items:stretch}
+  .level-card h4{font-family:Archivo,sans-serif;font-size:20px;margin-bottom:6px}
+  .level-sample a,.chapter-actions a[download],.chapter-actions a[data-preview]{text-decoration:underline;text-underline-offset:3px}
+  .chapter-details{width:100%;margin:auto 0 0;padding-inline:12px}
+  .chapter-details summary{align-items:center;min-height:44px;gap:8px;padding:8px 0;font-size:14px}
+  .chapter-details summary>span{margin-inline-start:auto;color:var(--redup);font-size:12px;font-weight:400;white-space:nowrap}
+  .chapter-list{list-style:none;margin:0;padding:0}
+  .chapter-entry{border-top:1px solid var(--garis);padding:14px 0;scroll-margin-top:128px}
+  .chapter-entry:last-child{padding-bottom:0}
+  .chapter-entry h5{font:700 16px Archivo,sans-serif;margin-bottom:5px}
+  .chapter-entry p{padding-bottom:0}
+  .chapter-actions{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;font-size:13px}
+  .chapter-actions a{display:inline-flex;align-items:center;min-height:44px}
+  .chapter-actions .btn{padding-inline:12px;font-size:13px}
   .digital-catalog .kit-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .digital-catalog .kit-related-grid{margin-top:24px;max-width:528px}
   .kit-feature .kit-showcase{display:block;padding:0;height:auto;aspect-ratio:8/5;background:#231f20}
