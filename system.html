@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sistem digital untuk sekolah: guru ganti, jadual waktu, laporan dan banyak lagi. Guna terus dalam pelayar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203c">
+<link rel="stylesheet" href="style.css?v=20261203d">
 </head>
 <body>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
@@ -139,7 +139,6 @@
     </div>
   </section>
 </main>
-<div id="kotak-besar" class="kotak-besar" hidden onclick="this.hidden=true"><img alt="Screenshot sistem"><span>Klik di mana-mana untuk tutup</span></div>
 <footer>
   <div class="wrap">
     <div class="kaki-grid">
@@ -222,12 +221,12 @@ function lukis(kat){
   const box=document.getElementById('senarai-produk');
   box.innerHTML=PRODUK.filter(p=>kat==="Semua"||p.kat===kat).map(p=>{
     const [lbl,cls]=LABEL[p.status]||LABEL.bina;
-    const gambar=p.gambar?`<img class="shot" style="object-fit:cover;width:100%;padding:0" src="${esc(p.gambar)}" alt="Paparan ${esc(p.nama)}">`
+    const gambar=p.gambar?`<img class="shot" src="${esc(p.gambar)}" alt="Paparan ${esc(p.nama)}" loading="lazy">`
                          :`<div class="shot">[ Screenshot ${esc(p.nama)} ]</div>`;
     const btn=p.status==="sedia"?(p.harga?"Beli":"Tanya"):"Daftar Minat";
     const wa=(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:"https://wa.me/601126948623?text="+encodeURIComponent("Salam KotakSenni, saya berminat dengan "+p.nama);
-    const gal=(p.galeri||[]).length>1?`<div class="galeri-mini">${p.galeri.map((g,i)=>`<button type="button" onclick="besar('${esc(g)}')" aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join("")}</div>`:"";
-    const gmb=p.gambar?`<button type="button" class="shot-btn" onclick="besar('${esc(p.gambar)}')" aria-label="Besarkan screenshot ${esc(p.nama)}">${gambar}</button>`:gambar;
+    const gal=(p.galeri||[]).length>1?`<div class="galeri-mini" role="group" aria-label="Contoh lain untuk ${esc(p.nama)}">${p.galeri.map((g,i)=>`<a href="${esc(g)}" data-preview aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join("")}</div>`:"";
+    const gmb=p.gambar?`<a href="${esc(p.gambar)}" class="shot-btn" data-preview aria-label="Lihat contoh ${esc(p.nama)}">${gambar}<span>Lihat contoh</span></a>`:gambar;
     return `<article class="kad${p.bundle?" kad-bundle":""}">${p.bundle?'<span class="pita">'+esc(p.pita||"JIMAT")+'</span>':""}${gmb}${gal}<div class="kad-isi">
       <span class="status ${cls}">${lbl}</span><div class="kat">${esc(p.kat)}</div>
       <h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
@@ -244,9 +243,8 @@ tapis.addEventListener('click',e=>{
   tapis.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===e.target));
   lukis(e.target.textContent);
 });
-function besar(src){const k=document.getElementById('kotak-besar');k.querySelector('img').src=src;k.hidden=false;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('kotak-besar').hidden=true;});
 lukis("Semua");
 </script>
+<script src="pratonton.js?v=20261203d" defer></script>
 </body>
 </html>

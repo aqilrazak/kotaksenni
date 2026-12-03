@@ -174,19 +174,25 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
 .promo{max-width:760px;margin:0 auto 24px;text-align:center;background:var(--hitam);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px}
 .promo b{background:var(--kuning);color:var(--hitam);padding:2px 8px;border-radius:5px;margin-right:8px;font-family:Archivo,sans-serif}
 .harga .asal{color:var(--redup);font-weight:500;font-size:15px}
-.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.shot-btn img.shot{aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block}
-.galeri-mini{display:flex;gap:6px;padding:8px 10px 0}
-.galeri-mini button{flex:1;padding:0;border:2px solid var(--garis);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;height:44px}
-.galeri-mini button:hover{border-color:var(--kuning)}
-.galeri-mini img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot-btn,.digital-preview{display:block;position:relative;cursor:zoom-in}
+.shot-btn img.shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;display:block;padding:9px;background:#efece4}
+.shot-btn>span,.digital-preview>span{position:absolute;bottom:10px;right:10px;padding:4px 10px;border:1px solid var(--garis);border-radius:999px;background:#fff;color:var(--hitam);font-size:12px;font-weight:600}
+.shot-btn:focus-visible,.digital-preview:focus-visible,.galeri-mini a:focus-visible{outline:3px solid var(--hitam);outline-offset:-3px}
+.galeri-mini{display:flex;gap:8px;padding:8px 10px 3px;overflow-x:auto}
+.galeri-mini a{flex:0 0 62px;border:1px solid var(--garis);border-radius:6px;overflow:hidden;background:#f7f5ef;cursor:zoom-in;height:44px}
+.galeri-mini a:hover{border-color:var(--kelabu)}
+.galeri-mini img{width:100%;height:100%;object-fit:contain;display:block}
 .kad{position:relative}
 .kad-bundle{border:3px solid var(--kuning)}
 .pita{position:absolute;top:12px;right:12px;z-index:2;background:var(--hitam);color:var(--kuning);font:900 13px Archivo,sans-serif;padding:5px 10px;border-radius:6px}
-.kotak-besar{position:fixed;inset:0;z-index:99;background:rgba(35,31,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:zoom-out}
-.kotak-besar[hidden]{display:none}
-.kotak-besar img{max-width:100%;max-height:85vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
-.kotak-besar span{color:#ddd;font-size:13px}
+.pratonton-dialog{width:min(1050px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:0;border-radius:14px;background:var(--putih);color:var(--hitam)}
+.pratonton-dialog::backdrop{background:#231f20df}
+.pratonton-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pratonton-bar h2{font-size:clamp(16px,3vw,21px);line-height:1.25}
+.pratonton-bar button{padding:7px 12px;flex-shrink:0}
+.pratonton-gambar{display:block;text-align:center;background:#f7f5ef;border-radius:8px}
+.pratonton-gambar img{display:block;margin:auto;max-width:100%;max-height:calc(100dvh - 170px);object-fit:contain}
+.pratonton-pautan{display:inline-block;margin-top:10px;font-size:14px;text-decoration:underline}
 
   /* Kad kit & ebook di bahagian Digital */
   .ebook-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
@@ -214,7 +220,12 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
   .digital-group{scroll-margin-top:112px}
   .digital-hero h1{max-width:950px}
   .digital-jump{position:relative;z-index:1}
-  .digital-catalog .ebook-grid{margin-top:0}
+  .digital-catalog .ebook-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .digital-catalog .ebook{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;scroll-margin-top:128px}
+  .digital-catalog .ebook>div{padding:18px;flex:1}
+  .digital-catalog .ebook>div>.btn{margin-top:auto}
+  .digital-preview{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:clamp(212px,26vw,265px);padding:12px 12px 34px;background:#efece4;border-bottom:1px solid var(--garis)}
+  .ebook .digital-preview img{width:auto;height:100%;min-height:0;max-height:100%;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 16px -8px #231f2077}
   .digital-coming.ebook{max-width:570px}
   .digital-coming.ebook img{width:76px}
   .digital-social.grid4{grid-template-columns:repeat(3,1fr);margin-top:24px}
