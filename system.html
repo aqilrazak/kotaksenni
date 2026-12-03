@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sistem digital untuk sekolah: guru ganti, jadual waktu, laporan dan banyak lagi. Guna terus dalam pelayar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203d">
+<link rel="stylesheet" href="style.css?v=20261204-sistem">
 </head>
 <body>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
@@ -34,7 +34,7 @@
       <div>
         <div class="crumb"><a href="./">KotakSenni</a> / Sistem</div><span class="label">Dibina oleh guru, untuk sekolah</span>
         <h1>Urusan sekolah, <mark>siap guna.</mark></h1>
-        <p>Sistem digital untuk jadual waktu, guru ganti, sahsiah, kokurikulum, asrama dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
+        <p>Sistem digital untuk jadual waktu, guru ganti, peperiksaan, sahsiah, kokurikulum, asrama dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
         <div class="hero-btns">
           <a href="#produk" class="btn btn-kuning">Lihat Produk →</a>
           <a href="#cara-beli" class="btn btn-garis">Cara Beli</a>
@@ -185,6 +185,10 @@ const PRODUK = [
    gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
    ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
    ciri:["Pratonton A4 langsung + meter muat 1 muka surat","Sehingga 6 gambar, dipotong kemas automatik","5 tema warna, logo sekolah & rekod semua laporan"]},
+  {nama:"Slip Peperiksaan KotakSenni", kod:"DG-SLIP", slug:"slip-peperiksaan", kat:"Pentadbiran", status:"sedia", harga:"RM29.90",
+   gambar:"assets/app_slip_ringkasan.jpg", galeri:["assets/app_slip_ringkasan.jpg","assets/app_slip_import.jpg","assets/app_slip_cetak.jpg"], demo:"demo-slip-peperiksaan.html",
+   ringkas:"Urus keputusan peperiksaan ikut kelas. Import murid dan markah terus daripada Excel, kemudian cetak semua slip kelas sekali gus.",
+   ciri:["Import pukal fail Excel .xlsx ikut kelas","Analisis GPS, GPMP dan kadar lulus","Cetak slip A4 sekelas atau simpan sebagai PDF"]},
   {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kod:"01", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
    gambar:"assets/app_shs_rekod.jpg", galeri:["assets/app_shs_rekod.jpg","assets/app_shs_mobile.jpg","assets/app_shs_papan.jpg","assets/app_shs_profil.jpg","assets/pdf_shs_qr.jpg","assets/pdf_shs_surat.jpg","assets/pdf_shs_kelas.jpg"],
    ringkas:"Guru imbas kad QR murid dengan telefon dan rekod merit atau demerit dalam beberapa saat. Surat amaran dan laporan sahsiah dijana automatik.",
@@ -227,12 +231,13 @@ function lukis(kat){
     const wa=(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:"https://wa.me/601126948623?text="+encodeURIComponent("Salam KotakSenni, saya berminat dengan "+p.nama);
     const gal=(p.galeri||[]).length>1?`<div class="galeri-mini" role="group" aria-label="Contoh lain untuk ${esc(p.nama)}">${p.galeri.map((g,i)=>`<a href="${esc(g)}" data-preview aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join("")}</div>`:"";
     const gmb=p.gambar?`<a href="${esc(p.gambar)}" class="shot-btn" data-preview aria-label="Lihat contoh ${esc(p.nama)}">${gambar}<span>Lihat contoh</span></a>`:gambar;
-    return `<article class="kad${p.bundle?" kad-bundle":""}">${p.bundle?'<span class="pita">'+esc(p.pita||"JIMAT")+'</span>':""}${gmb}${gal}<div class="kad-isi">
+    return `<article class="kad${p.bundle?" kad-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?'<span class="pita">'+esc(p.pita||"JIMAT")+'</span>':""}${gmb}${gal}<div class="kad-isi">
       <span class="status ${cls}">${lbl}</span><div class="kat">${esc(p.kat)}</div>
       <h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
       <ul class="ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
       <div class="kad-kaki"><div class="harga">${p.hargaAsal?`<s class="asal">${esc(p.hargaAsal)}</s> `:""}${esc(p.harga||"RM —")}<small>${p.harga?(p.hargaAsal?"harga pelancaran":"sekali bayar"):"harga akan dikemas kini"}</small></div>
-      <a href="${p.status==="sedia"?wa:"#hubungi"}" ${p.status==="sedia"?'target="_blank" rel="noopener"':""} class="btn btn-kuning">${btn}</a></div></div></article>`;
+      ${p.demo?'<div class="kad-tindakan"><a class="btn btn-garis" href="'+esc(p.demo)+'">Cuba demo</a>':""}
+      <a href="${p.status==="sedia"?wa:"#hubungi"}" ${p.status==="sedia"?'target="_blank" rel="noopener"':""} class="btn btn-kuning">${btn}</a>${p.demo?"</div>":""}</div></div></article>`;
   }).join("");
 }
 const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];

@@ -270,25 +270,5 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
   @media(max-width:760px){.kit-preview-grid,.digital-social.grid4{grid-template-columns:1fr}}
   @media(max-width:700px){.digital-feature-grid{grid-template-columns:1fr}.digital-feature-art{max-width:420px}}
 
-.ks-slip-product{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden;background:#fff;border:1px solid #dedbd4;border-radius:20px}
-.ks-slip-copy{padding:clamp(1.25rem,4vw,2.5rem)}
-.ks-slip-copy h3{font-size:clamp(1.35rem,3vw,2.2rem);line-height:1.14;margin:.7rem 0}
-.ks-slip-copy p{margin:.55rem 0}
-.ks-slip-copy ul{margin:.9rem 0 1.1rem;padding-left:1.2rem}
-.ks-slip-copy li{margin:.28rem 0}
-.ks-slip-copy .ebook-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
-.ks-slip-visual{display:grid;place-items:center;background:#dceee2;padding:clamp(1rem,5vw,3.5rem);font-family:system-ui,sans-serif;color:#1c382f}
-.ks-slip-window{width:min(100%,380px);background:#fff;border:1px solid #aac4b3;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #143c3029;transform:rotate(-3deg)}
-.ks-slip-bar{display:flex;gap:.45rem;justify-content:space-between;background:#123d33;color:#fff;padding:.65rem .8rem;font-size:.75rem;font-weight:750}
-.ks-slip-bar span{color:#c9e6d4}
-.ks-slip-ui{padding:.8rem}
-.ks-slip-school{font-size:clamp(1rem,2.5vw,1.45rem);font-weight:800;line-height:1.15}
-.ks-slip-label{font-size:.75rem;font-weight:700;margin-top:.65rem}
-.ks-slip-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.32rem;margin:.35rem 0 .7rem}
-.ks-slip-metrics span{background:#edf5ef;border:1px solid #d5e5dc;padding:.25rem .37rem;border-radius:6px;font-size:.63rem}
-.ks-slip-metrics strong{display:block;font-size:1rem}
-.ks-slip-preview{border:1px solid #d5e5dc;border-radius:7px;padding:.44rem .6rem;font-size:.68rem}
-.ks-slip-preview span{display:block;font-weight:800;border-bottom:1px solid #a4bfb0;padding-bottom:.22rem}
-.ks-slip-preview b{display:flex;justify-content:space-between;gap:.35rem;padding:.12rem 0;font-weight:600}
-.ks-slip-preview em{font-style:normal;color:#235b47;white-space:nowrap}
-@media(max-width:670px){.ks-slip-product{grid-template-columns:1fr}.ks-slip-visual{min-height:250px}}
+.kad-tindakan{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#slip-peperiksaan{scroll-margin-top:96px}
