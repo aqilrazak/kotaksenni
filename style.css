@@ -1,639 +1,294 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bahan Digital untuk Cikgu — KotakSenni</title>
-<meta name="description" content="Templat program sekolah, majlis anugerah dan fail panitia, bahan kelas percuma serta panduan Canva dan AI untuk cikgu.">
-<meta name="theme-color" content="#FFC20E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203g">
-</head>
-<body>
-<a class="skip" href="#utama">Langkau ke kandungan</a>
-<header>
-  <div class="wrap">
-    <nav aria-label="Navigasi utama">
-      <a href="./" class="logo" aria-label="KotakSenni — laman utama">
-        <span class="logo-mark" style="font-size:20px"><span class="logo-kotak">KOTAK</span><span class="logo-senni">SENNI</span></span>
-        <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
-      </a>
-      <div class="menu"><a href="./">Utama</a><a href="production">Production</a><a href="system">Sistem</a><a href="digital" class="aktif" aria-current="page">Digital</a></div>
-      <a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" class="btn btn-kuning nav-cta" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
-  </div>
-  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./">Utama</a><a href="production">Production</a><a href="system">Sistem</a><a href="digital" class="aktif" aria-current="page">Digital</a></div>
-</header>
-<main id="utama">
-  <section class="hero digital-hero">
-    <div class="wrap">
-      <h1>Bahan Digital <mark>untuk Cikgu</mark></h1>
-      <p>Templat boleh edit untuk program sekolah, kerja kelas dan urusan bersama penjaga.</p>
-      <div class="hero-btns digital-jump" role="group" aria-label="Segmen katalog Digital">
-        <a class="btn btn-kuning" href="#program-majlis">Program &amp; Majlis</a>
-        <a class="btn btn-garis" href="#fail-kelas">Fail &amp; Bahan Kelas</a>
-        <a class="btn btn-garis" href="#slip-peperiksaan">Slip Peperiksaan</a>
-        <a class="btn btn-garis" href="#lembaran-murid">Lembaran Kerja Murid</a>
-        <a class="btn btn-garis" href="#pdp-tugasan">PdP &amp; Tugasan</a>
-        <a class="btn btn-garis" href="#guru-penjaga">Guru &amp; Penjaga</a>
-        <a class="btn btn-garis" href="#canva-ai">Canva &amp; AI</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="program-majlis" class="digital-group kenapa">
-    <div class="wrap">
-      <div class="head">
-        <h2>Program &amp; Majlis</h2>
-        <p>Templat sepadan untuk hebahan, hari majlis dan sijil.</p>
-      </div>
-      <div class="digital-catalog">
-        <div class="ebook-grid kit-feature-grid">
-          <article class="ebook kit-feature" id="kit-program">
-            <a class="digital-preview kit-showcase" href="assets/kit-program-v2-showcase.jpg" data-preview aria-label="Besarkan pratonton Kit Program Sekolah">
-              <img src="assets/kit-program-v2-showcase.jpg" alt="Pratonton Kit Program Sekolah dalam tema biru Kurikulum, kuning HEM dan hijau Kokurikulum" width="1200" height="750" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM29</span>
-              <h3>Kit Program Sekolah</h3>
-              <p>Enam format dalam tiga tema: Kurikulum, HEM dan Kokurikulum. Edit dalam PowerPoint atau import ke Canva.</p>
-              <div class="kit-actions">
-                <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-PROGRAM" target="_blank" rel="noopener">Beli →</a>
-                <a class="btn btn-garis" href="kit-program-sekolah.html">Lihat isi kit</a>
-              </div>
-            </div>
-          </article>
-          <article class="ebook kit-feature" id="kit-anugerah">
-            <a class="digital-preview kit-showcase" href="assets/kit-anugerah-v2-showcase.jpg" data-preview aria-label="Besarkan pratonton Kit Majlis Anugerah">
-              <img src="assets/kit-anugerah-v2-showcase.jpg" alt="Poster, backdrop dan sijil Kit Majlis Anugerah dalam warna marun dan emas" width="1200" height="750" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM13.90</span>
-              <h3>Kit Majlis Anugerah</h3>
-              <p>Poster, buku program, jemputan, slaid penerima, sijil dan backdrop. Edit dalam PowerPoint atau import ke Canva.</p>
-              <div class="kit-actions">
-                <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-ANUGERAH" target="_blank" rel="noopener">Beli →</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="ebook-grid kit-related-grid">
-          <article class="ebook" id="kit-evidens">
-            <a class="digital-preview" href="assets/digital-kit-evidens.jpg" data-preview aria-label="Lihat contoh: Kit Evidens Program Sekolah">
-              <img src="assets/digital-kit-evidens.jpg" alt="Pratonton Kit Evidens Program Sekolah" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM13.90</span>
-              <h3>Kit Evidens Program Sekolah</h3>
-              <p>Rancang gambar yang perlu diambil, rekod kehadiran dan kumpul maklum balas sebelum siapkan laporan. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-EVIDENS" target="_blank" rel="noopener">Beli →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="fail-kelas" class="digital-group">
-    <div class="wrap">
-      <div class="head">
-        <h2>Fail &amp; Bahan Kelas</h2>
-        <p>Bahan untuk susun dokumen panitia dan mulakan sesi sekolah.</p>
-      </div>
-      <div class="digital-catalog">
-        <div class="ebook-grid">
-          <article class="ebook" id="binder-panitia">
-            <a class="digital-preview" href="assets/binder-panitia.jpg" data-preview aria-label="Lihat contoh: Kulit Fail Pengurusan Panitia warna hijau">
-              <img src="assets/binder-panitia.jpg" alt="Kulit Fail Pengurusan Panitia warna hijau" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM11.90</span>
-              <h3>Binder Dokumen Panitia</h3>
-              <p>Set cetak dengan kulit fail, label tulang, lapan pemisah, indeks, senarai semak, rekod kemas kini dan senarai ahli.</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-PANITIA" target="_blank" rel="noopener">Beli →</a>
-            </div>
-          </article>
-          <article class="ebook">
-            <a class="digital-preview" href="kit-5-poster-selamat-datang.jpg" data-preview aria-label="Lihat contoh: Contoh poster daripada Kit Mula Tahun 2027">
-              <img src="kit-5-poster-selamat-datang.jpg" alt="Contoh poster daripada Kit Mula Tahun 2027" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">Percuma</span>
-              <h3>Kit Mula Tahun 2027</h3>
-              <p>Lima templat PowerPoint boleh edit untuk susun fail dan kelas.</p>
-              <a class="btn btn-kuning" href="kit">Lihat 5 templat percuma →</a>
-            </div>
-          </article>
-          <article class="ebook" id="serah-tugas">
-            <a class="digital-preview" href="assets/digital-serah-tugas.jpg" data-preview aria-label="Lihat contoh: Kit Serah Tugas Guru">
-              <img src="assets/digital-serah-tugas.jpg" alt="Pratonton Kit Serah Tugas Guru" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM7.90</span>
-              <h3>Kit Serah Tugas Guru</h3>
-              <p>Rekod fail, akses dan kerja tertunggak supaya guru penerima tahu tindakan minggu pertama. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-SERAH" target="_blank" rel="noopener">Beli →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="slip-peperiksaan" class="digital-group">
-    <div class="wrap">
-      <div class="head">
-        <h2>Slip Peperiksaan</h2>
-        <p>Masukkan markah sekali dan jana slip PDF untuk sekelas.</p>
-      </div>
-      <div class="digital-catalog">
-        <article class="ks-slip-product" aria-labelledby="ks-slip-name">
-          <div class="ks-slip-copy">
-            <span class="status">RM29.90 · Jualan belum dibuka</span>
-            <h3 id="ks-slip-name">Slip Peperiksaan KotakSenni</h3>
-            <p>Template Google Sheets dan Apps Script untuk penyelaras peperiksaan. Tetapkan gred sekolah sendiri, salin senarai murid dan tampal markah terus dari Excel.</p>
-            <ul>
-              <li>Analisis GPS, GPMP, kadar lulus dan murid perlu perhatian</li>
-              <li>Pratonton serta PDF seorang murid atau satu kelas</li>
-              <li>Panduan pemasangan dan demo interaktif</li>
-            </ul>
-            <div class="ebook-actions">
-              <a class="btn btn-kuning" href="demo-slip-peperiksaan.html">Cuba demo</a>
-            </div>
-          </div>
-          <div class="ks-slip-visual" aria-hidden="true">
-            <div class="ks-slip-window">
-              <div class="ks-slip-bar">Slip Peperiksaan <span>KotakSenni</span></div>
-              <div class="ks-slip-ui">
-                <div class="ks-slip-school">SMK Seri Contoh</div>
-                <div class="ks-slip-label">Status peperiksaan</div>
-                <div class="ks-slip-metrics"><span>Murid<strong>32</strong></span><span>Markah<strong>160</strong></span><span>GPS<strong>2.16</strong></span></div>
-                <div class="ks-slip-preview"><span>Slip Keputusan Peperiksaan</span><b>Matematik <em>91 · A</em></b><b>Bahasa Melayu <em>82 · A</em></b><b>Sains <em>87 · A</em></b></div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="lembaran-murid" class="digital-group kenapa">
-    <div class="wrap">
-      <div class="head">
-        <h2>Lembaran Kerja Murid</h2>
-        <p>Latihan ikut subjek, tingkatan dan topik. Cetak untuk murid dan semak dengan skema atau panduan guru.</p>
-        <nav class="worksheet-links" aria-label="Pilih subjek lembaran kerja">
-          <a class="btn btn-garis" href="#asas-sains-komputer">Asas Sains Komputer</a>
-          <a class="btn btn-garis" href="#sains-komputer">Sains Komputer</a>
-          <a class="btn btn-garis" href="#pendidikan-seni-visual">Pendidikan Seni Visual</a>
-        </nav>
-      </div>
-      <div class="digital-catalog">
-        <section class="worksheet-subject" aria-labelledby="asas-sains-komputer">
-          <h3 id="asas-sains-komputer">Asas Sains Komputer</h3>
-          <p>Satu pek merangkumi semua bab bagi tingkatan pilihan. Sampel PDF setiap bab boleh dimuat turun secara percuma.</p>
-          <div class="ebook-grid level-grid">
-          <article class="ebook level-card" id="ask-tingkatan-1">
-            <a class="digital-preview" href="assets/digital-misi-algoritma.jpg" data-preview="Sampel Carta Alir Perpustakaan, ASK Tingkatan 1" style="background:#ffefc5" aria-label="Lihat Sampel Carta Alir Perpustakaan, ASK Tingkatan 1">
-              <img src="assets/digital-misi-algoritma.jpg" alt="Lembaran Carta Alir Perpustakaan dengan ruang melukis dan jadual ujian" width="680" height="962" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div class="level-card-body">
-              <span class="status s-sedia">RM8.90 satu tingkatan</span>
-              <h4>ASK Tingkatan 1</h4>
-              <p>Konsep pemikiran komputasional, perwakilan data, algoritma dan kod arahan Scratch serta HTML.</p>
-              <a class="btn btn-kuning level-buy" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=ASK-T1" target="_blank" rel="noopener" aria-label="Beli Pek Lengkap ASK Tingkatan 1, RM8.90">Beli pek lengkap →</a>
-              <p class="level-sample"><a href="bahan-percuma/Sampel-Misi-Algoritma-ASK-Tingkatan-1.pdf" download>Sampel percuma · Carta Alir Perpustakaan (PDF)</a></p>
-              <details class="chapter-details">
-                <summary>Lihat semua bab <span>4 bab</span></summary>
-                <ul class="chapter-list">
-                <li id="ask-t1-pemikiran" class="chapter-entry">
-                  <h5>Bab 1 Pemikiran Komputasional</h5>
-                  <p>Enam latihan tentang leraian, pengecaman corak, peniskalaan dan pengitlakan dengan situasi sekolah. Word boleh edit, PDF A4 dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T1-Bab-1.pdf" download aria-label="Muat turun sampel PDF Bab 1 Pemikiran Komputasional">Sampel PDF</a>
-                    <a href="assets/digital-ask1-pemikiran-komputasional.jpg" data-preview="Bab 1 Pemikiran Komputasional" aria-label="Pratonton Bab 1 Pemikiran Komputasional">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t1-perwakilan" class="chapter-entry">
-                  <h5>Bab 2 Perwakilan Data</h5>
-                  <p>Lapan latihan daripada tukar asas dan kira perduaan hingga membaca ASCII serta membandingkan imej dan audio. Word boleh edit, PDF A4 dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T1-Bab-2.pdf" download aria-label="Muat turun sampel PDF Bab 2 Perwakilan Data">Sampel PDF</a>
-                    <a href="assets/digital-ask1-perwakilan-data.jpg" data-preview="Bab 2 Perwakilan Data" aria-label="Pratonton Bab 2 Perwakilan Data">Pratonton</a>
-                  </div>
-                </li>
-                <li id="misi-algoritma-ask" class="chapter-entry">
-                  <h5>Bab 3 Misi Algoritma</h5>
-                  <p>Sepuluh latihan tanpa komputer, termasuk pseudokod, carta alir, pelbagai pilihan, ulangan dan pembetulan ralat. Word boleh edit, PDF A4 dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-Misi-Algoritma-ASK-Tingkatan-1.pdf" download aria-label="Muat turun sampel PDF Bab 3 Misi Algoritma">Sampel PDF</a>
-                    <a href="assets/digital-misi-algoritma.jpg" data-preview="Bab 3 Misi Algoritma" aria-label="Pratonton Bab 3 Misi Algoritma">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t1-kod-arahan" class="chapter-entry">
-                  <h5>Bab 4 Kod Arahan Scratch dan HTML</h5>
-                  <p>Sepuluh latihan membina atur cara Scratch dan laman HTML. Termasuk contoh laman kelab yang boleh dibuka secara setempat. Word boleh edit, PDF A4 dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T1-Bab-4.pdf" download aria-label="Muat turun sampel PDF Bab 4 Kod Arahan Scratch dan HTML">Sampel PDF</a>
-                    <a href="assets/digital-ask1-kod-arahan.jpg" data-preview="Bab 4 Kod Arahan Scratch dan HTML" aria-label="Pratonton Bab 4 Kod Arahan Scratch dan HTML">Pratonton</a>
-                  </div>
-                </li>
-                </ul>
-              </details>
-            </div>
-          </article>
-          <article class="ebook level-card" id="ask-tingkatan-2">
-            <a class="digital-preview" href="assets/digital-ask2-perwakilan-data.jpg" data-preview="Sampel Perwakilan Data, ASK Tingkatan 2" style="background:#e2eeea" aria-label="Lihat Sampel Perwakilan Data, ASK Tingkatan 2">
-              <img src="assets/digital-ask2-perwakilan-data.jpg" alt="Pratonton lembaran ASK Tingkatan 2 Bab 1 Perwakilan Data" width="680" height="962" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div class="level-card-body">
-              <span class="status s-sedia">RM8.90 satu tingkatan</span>
-              <h4>ASK Tingkatan 2</h4>
-              <p>Sistem nombor, ASCII, algoritma dan kod arahan.</p>
-              <a class="btn btn-kuning level-buy" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=ASK-T2" target="_blank" rel="noopener" aria-label="Beli Pek Lengkap ASK Tingkatan 2, RM8.90">Beli pek lengkap →</a>
-              <p class="level-sample"><a href="bahan-percuma/Sampel-ASK-T2-Bab-1.pdf" download>Sampel percuma · Perwakilan Data (PDF)</a></p>
-              <details class="chapter-details">
-                <summary>Lihat semua bab <span>3 bab</span></summary>
-                <ul class="chapter-list">
-                <li id="ask-t2-perwakilan-data" class="chapter-entry">
-                  <h5>Bab 1 Perwakilan Data</h5>
-                  <p>Lapan latihan menukar nombor perlapanan dan perenambelasan kepada perpuluhan atau perduaan dan sebaliknya. Murid juga menyahkod mesej ASCII. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T2-Bab-1.pdf" download aria-label="Muat turun sampel PDF Bab 1 Perwakilan Data">Sampel PDF</a>
-                    <a href="assets/digital-ask2-perwakilan-data.jpg" data-preview="Bab 1 Perwakilan Data" aria-label="Pratonton Bab 1 Perwakilan Data">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t2-algoritma" class="chapter-entry">
-                  <h5>Bab 2 Algoritma</h5>
-                  <p>Tujuh latihan pseudokod dan carta alir. Murid membina pilihan bersarang, menjejak ulangan dan membetulkan laluan yang salah. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T2-Bab-2.pdf" download aria-label="Muat turun sampel PDF Bab 2 Algoritma">Sampel PDF</a>
-                    <a href="assets/digital-ask2-algoritma.jpg" data-preview="Bab 2 Algoritma" aria-label="Pratonton Bab 2 Algoritma">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t2-kod-arahan" class="chapter-entry">
-                  <h5>Bab 3 Kod Arahan</h5>
-                  <p>Sepuluh latihan Python, daripada jenis data dan operator hingga pilihan bersarang, ulangan dan projek mini. Termasuk dua contoh program untuk guru. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T2-Bab-3.pdf" download aria-label="Muat turun sampel PDF Bab 3 Kod Arahan">Sampel PDF</a>
-                    <a href="assets/digital-ask2-kod-arahan.jpg" data-preview="Bab 3 Kod Arahan" aria-label="Pratonton Bab 3 Kod Arahan">Pratonton</a>
-                  </div>
-                </li>
-                </ul>
-              </details>
-            </div>
-          </article>
-          <article class="ebook level-card" id="ask-tingkatan-3">
-            <a class="digital-preview" href="assets/digital-ask3-kod-arahan.jpg" data-preview="Sampel Kod Arahan, ASK Tingkatan 3" style="background:#eae6f3" aria-label="Lihat Sampel Kod Arahan, ASK Tingkatan 3">
-              <img src="assets/digital-ask3-kod-arahan.jpg" alt="Pratonton lembaran ASK Tingkatan 3 Bab 4 Kod Arahan" width="680" height="962" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div class="level-card-body">
-              <span class="status s-sedia">RM8.90 satu tingkatan</span>
-              <h4>ASK Tingkatan 3</h4>
-              <p>Pemikiran komputasional, perwakilan data, algoritma dan pengaturcaraan Python.</p>
-              <a class="btn btn-kuning level-buy" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=ASK-T3" target="_blank" rel="noopener" aria-label="Beli Pek Lengkap ASK Tingkatan 3, RM8.90">Beli pek lengkap →</a>
-              <p class="level-sample"><a href="bahan-percuma/Sampel-ASK-T3-Bab-4.pdf" download>Sampel percuma · Kod Arahan (PDF)</a></p>
-              <details class="chapter-details">
-                <summary>Lihat semua bab <span>4 bab</span></summary>
-                <ul class="chapter-list">
-                <li id="ask-t3-pemikiran-komputasional" class="chapter-entry">
-                  <h5>Bab 1 Konsep Asas Pemikiran Komputasional</h5>
-                  <p>Enam latihan membimbing murid melalui lima fasa pembangunan atur cara, daripada analisis masalah hingga laporan projek mini. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T3-Bab-1.pdf" download aria-label="Muat turun sampel PDF Bab 1 Konsep Asas Pemikiran Komputasional">Sampel PDF</a>
-                    <a href="assets/digital-ask3-pemikiran-komputasional.jpg" data-preview="Bab 1 Konsep Asas Pemikiran Komputasional" aria-label="Pratonton Bab 1 Konsep Asas Pemikiran Komputasional">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t3-perwakilan-data" class="chapter-entry">
-                  <h5>Bab 2 Perwakilan Data</h5>
-                  <p>Tujuh latihan kriptografi klasik. Murid menyulit dan menyahsulit mesej rekaan dengan sifer songsang, Caesar, Pigpen dan transposisi. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T3-Bab-2.pdf" download aria-label="Muat turun sampel PDF Bab 2 Perwakilan Data">Sampel PDF</a>
-                    <a href="assets/digital-ask3-perwakilan-data.jpg" data-preview="Bab 2 Perwakilan Data" aria-label="Pratonton Bab 2 Perwakilan Data">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t3-algoritma" class="chapter-entry">
-                  <h5>Bab 3 Algoritma</h5>
-                  <p>Lapan latihan menjejak carian linear dan binari, isihan buih dan baldi, serta menggabungkan teknik dalam pseudokod dan carta alir. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T3-Bab-3.pdf" download aria-label="Muat turun sampel PDF Bab 3 Algoritma">Sampel PDF</a>
-                    <a href="assets/digital-ask3-algoritma.jpg" data-preview="Bab 3 Algoritma" aria-label="Pratonton Bab 3 Algoritma">Pratonton</a>
-                  </div>
-                </li>
-                <li id="ask-t3-kod-arahan" class="chapter-entry">
-                  <h5>Bab 4 Kod Arahan</h5>
-                  <p>Sebelas latihan pangkalan data, SQL, fungsi dan prosedur Python. Termasuk makmal SQLite dengan data rekaan, borang input dan eksport laporan. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-ASK-T3-Bab-4.pdf" download aria-label="Muat turun sampel PDF Bab 4 Kod Arahan">Sampel PDF</a>
-                    <a href="assets/digital-ask3-kod-arahan.jpg" data-preview="Bab 4 Kod Arahan" aria-label="Pratonton Bab 4 Kod Arahan">Pratonton</a>
-                  </div>
-                </li>
-                </ul>
-              </details>
-            </div>
-          </article>
-          </div>
-        </section>
-
-        <section class="worksheet-subject" aria-labelledby="sains-komputer">
-          <h3 id="sains-komputer">Sains Komputer</h3>
-          <p>Satu pek merangkumi semua bab bagi tingkatan pilihan. Makmal Debugging disertakan dalam pek Tingkatan 4.</p>
-          <div class="ebook-grid level-grid">
-          <article class="ebook level-card" id="sk-tingkatan-4">
-            <a class="digital-preview" href="assets/digital-makmal-debugging.jpg" data-preview="Sampel Uji Sempadan Lulus, SK Tingkatan 4" style="background:#e4edf9" aria-label="Lihat Sampel Uji Sempadan Lulus, SK Tingkatan 4">
-              <img src="assets/digital-makmal-debugging.jpg" alt="Lembaran Uji Sempadan Lulus dengan kod Java dan jadual untuk meramal output" width="680" height="962" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div class="level-card-body">
-              <span class="status s-sedia">RM8.90 satu tingkatan</span>
-              <h4>SK Tingkatan 4</h4>
-              <p>Pengaturcaraan Java, pangkalan data serta interaksi manusia dan komputer, dengan pilihan latihan makmal debugging.</p>
-              <a class="btn btn-kuning level-buy" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=SK-T4" target="_blank" rel="noopener" aria-label="Beli Pek Lengkap SK Tingkatan 4, RM8.90">Beli pek lengkap →</a>
-              <p class="level-sample"><a href="bahan-percuma/Sampel-Makmal-Debugging-Sains-Komputer-T4.pdf" download>Sampel percuma · Uji Sempadan Lulus (PDF)</a></p>
-              <details class="chapter-details">
-                <summary>Lihat bab dan makmal <span>3 bab + 1 makmal</span></summary>
-                <ul class="chapter-list">
-                <li id="sk-t4-pengaturcaraan" class="chapter-entry">
-                  <h5>Bab 1 Pengaturcaraan</h5>
-                  <p>Sembilan latihan Java daripada strategi penyelesaian masalah hingga projek aplikasi. Murid menjejak algoritma, menguji kod dan membina modul dengan tatasusunan. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T4-Bab-1.pdf" download aria-label="Muat turun sampel PDF Bab 1 Pengaturcaraan">Sampel PDF</a>
-                    <a href="assets/digital-sk4-pengaturcaraan.jpg" data-preview="Bab 1 Pengaturcaraan" aria-label="Pratonton Bab 1 Pengaturcaraan">Pratonton</a>
-                  </div>
-                </li>
-                <li id="sk-t4-pangkalan-data" class="chapter-entry">
-                  <h5>Bab 2 Pangkalan Data</h5>
-                  <p>Lapan latihan tentang ERD, kebergantungan fungsi dan penormalan hingga 3NF. Termasuk latihan borang, pertanyaan, laporan dan menu makro. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T4-Bab-2.pdf" download aria-label="Muat turun sampel PDF Bab 2 Pangkalan Data">Sampel PDF</a>
-                    <a href="assets/digital-sk4-pangkalan-data.jpg" data-preview="Bab 2 Pangkalan Data" aria-label="Pratonton Bab 2 Pangkalan Data">Pratonton</a>
-                  </div>
-                </li>
-                <li id="sk-t4-interaksi-manusia-komputer" class="chapter-entry">
-                  <h5>Bab 3 Interaksi Manusia dan Komputer</h5>
-                  <p>Enam latihan menilai antara muka, melakar prototaip dan mengukur hasil ujian pengguna. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T4-Bab-3.pdf" download aria-label="Muat turun sampel PDF Bab 3 Interaksi Manusia dan Komputer">Sampel PDF</a>
-                    <a href="assets/digital-sk4-interaksi-manusia-komputer.jpg" data-preview="Bab 3 Interaksi Manusia dan Komputer" aria-label="Pratonton Bab 3 Interaksi Manusia dan Komputer">Pratonton</a>
-                  </div>
-                </li>
-                <li id="makmal-debugging-sk" class="chapter-entry">
-                  <h5>Makmal Debugging Sains Komputer Tingkatan 4</h5>
-                  <p>Enam latihan Java untuk mencari ralat sintaks, menyemak output dan menguji semula kod selepas pembetulan. Termasuk Word boleh edit, PDF A4 hitam putih, skema guru dan fail latihan Java.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-Makmal-Debugging-Sains-Komputer-T4.pdf" download aria-label="Muat turun sampel PDF Makmal Debugging Sains Komputer Tingkatan 4">Sampel PDF</a>
-                    <a href="assets/digital-makmal-debugging.jpg" data-preview="Makmal Debugging Sains Komputer Tingkatan 4" aria-label="Pratonton Makmal Debugging Sains Komputer Tingkatan 4">Pratonton</a>
-                  </div>
-                </li>
-                </ul>
-              </details>
-            </div>
-          </article>
-          <article class="ebook level-card" id="sk-tingkatan-5">
-            <a class="digital-preview" href="assets/digital-sk5-pangkalan-data-lanjutan.jpg" data-preview="Sampel Pangkalan Data Lanjutan, SK Tingkatan 5" style="background:#faeadf" aria-label="Lihat Sampel Pangkalan Data Lanjutan, SK Tingkatan 5">
-              <img src="assets/digital-sk5-pangkalan-data-lanjutan.jpg" alt="Pratonton lembaran Sains Komputer Tingkatan 5 Bab 2 Pangkalan Data Lanjutan" width="680" height="962" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div class="level-card-body">
-              <span class="status s-sedia">RM8.90 satu tingkatan</span>
-              <h4>SK Tingkatan 5</h4>
-              <p>Pengkomputeran, pangkalan data lanjutan dan pengaturcaraan berasaskan web.</p>
-              <a class="btn btn-kuning level-buy" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=SK-T5" target="_blank" rel="noopener" aria-label="Beli Pek Lengkap SK Tingkatan 5, RM8.90">Beli pek lengkap →</a>
-              <p class="level-sample"><a href="bahan-percuma/Sampel-SK-T5-Bab-2.pdf" download>Sampel percuma · Pangkalan Data Lanjutan (PDF)</a></p>
-              <details class="chapter-details">
-                <summary>Lihat semua bab <span>3 bab</span></summary>
-                <ul class="chapter-list">
-                <li id="sk-t5-pengkomputeran" class="chapter-entry">
-                  <h5>Bab 1 Pengkomputeran</h5>
-                  <p>Tujuh latihan tentang etika digital, sifer Caesar, seni bina komputer dan litar get logik. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T5-Bab-1.pdf" download aria-label="Muat turun sampel PDF Bab 1 Pengkomputeran">Sampel PDF</a>
-                    <a href="assets/digital-sk5-pengkomputeran.jpg" data-preview="Bab 1 Pengkomputeran" aria-label="Pratonton Bab 1 Pengkomputeran">Pratonton</a>
-                  </div>
-                </li>
-                <li id="sk-t5-pangkalan-data-lanjutan" class="chapter-entry">
-                  <h5>Bab 2 Pangkalan Data Lanjutan</h5>
-                  <p>Tujuh latihan SQL menggunakan inventori rekaan. Murid membina jadual, mengemas kini rekod dan meringkaskan stok dengan fungsi agregat. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T5-Bab-2.pdf" download aria-label="Muat turun sampel PDF Bab 2 Pangkalan Data Lanjutan">Sampel PDF</a>
-                    <a href="assets/digital-sk5-pangkalan-data-lanjutan.jpg" data-preview="Bab 2 Pangkalan Data Lanjutan" aria-label="Pratonton Bab 2 Pangkalan Data Lanjutan">Pratonton</a>
-                  </div>
-                </li>
-                <li id="sk-t5-pengaturcaraan-web" class="chapter-entry">
-                  <h5>Bab 3 Pengaturcaraan Berasaskan Web</h5>
-                  <p>Sebelas latihan HTML, CSS, JavaScript dan penskripan pelayan. Termasuk makmal tempahan setempat dengan borang, akaun rekaan dan SQLite. Word boleh edit, PDF A4 hitam putih dan skema guru.</p>
-                  <div class="chapter-actions">
-                    <a href="bahan-percuma/Sampel-SK-T5-Bab-3.pdf" download aria-label="Muat turun sampel PDF Bab 3 Pengaturcaraan Berasaskan Web">Sampel PDF</a>
-                    <a href="assets/digital-sk5-pengaturcaraan-web.jpg" data-preview="Bab 3 Pengaturcaraan Berasaskan Web" aria-label="Pratonton Bab 3 Pengaturcaraan Berasaskan Web">Pratonton</a>
-                  </div>
-                </li>
-                </ul>
-              </details>
-            </div>
-          </article>
-          </div>
-        </section>
-        <section class="worksheet-subject" aria-labelledby="pendidikan-seni-visual">
-          <h3 id="pendidikan-seni-visual">Pendidikan Seni Visual</h3>
-          <p>Perhatikan rajah, hasilkan karya dan tulis refleksi. Cuba satu lembaran dari setiap tingkatan secara percuma.</p>
-          <div class="ebook-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-            <article class="ebook" id="psv-tingkatan-1">
-              <a class="digital-preview" href="assets/digital-psv-t1.jpg" data-preview style="background:#fff0c9" aria-label="Lihat sampel Ruang, PSV Tingkatan 1">
-                <img src="assets/digital-psv-t1.jpg" alt="Lembaran sampel Ruang untuk PSV Tingkatan 1" width="680" height="962" loading="lazy">
-                <span>Lihat contoh</span>
-              </a>
-              <div>
-                <span class="status s-sedia">RM13.90</span>
-                <h4 style="font:inherit;font-size:1.15em;font-weight:750;margin:4px 0">Lembaran Kerja PSV Tingkatan 1</h4>
-                <p>17 aktiviti berilustrasi daripada garisan, warna dan perspektif hingga reka bentuk pembungkusan. PDF A4 hitam putih, Word boleh edit dan panduan guru.</p>
-                <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=PSV1" target="_blank" rel="noopener" aria-label="Beli Lembaran Kerja PSV Tingkatan 1">Beli →</a>
-                <p style="margin:8px 0 0"><a href="bahan-percuma/Sampel-PSV-T1.pdf" download><u>Sampel percuma: Ruang (PDF)</u></a></p>
-              </div>
-            </article>
-            <article class="ebook" id="psv-tingkatan-2">
-              <a class="digital-preview" href="assets/digital-psv-t2.jpg" data-preview style="background:#e2eeea" aria-label="Lihat sampel Seni Cetakan, PSV Tingkatan 2">
-                <img src="assets/digital-psv-t2.jpg" alt="Lembaran sampel Seni Cetakan untuk PSV Tingkatan 2" width="680" height="962" loading="lazy">
-                <span>Lihat contoh</span>
-              </a>
-              <div>
-                <span class="status s-sedia">RM13.90</span>
-                <h4 style="font:inherit;font-size:1.15em;font-weight:750;margin:4px 0">Lembaran Kerja PSV Tingkatan 2</h4>
-                <p>11 aktiviti berilustrasi merangkumi catan, cetakan, reka bentuk, seni kraf dan kamera lubang jarum. PDF A4 hitam putih, Word boleh edit dan panduan guru.</p>
-                <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=PSV2" target="_blank" rel="noopener" aria-label="Beli Lembaran Kerja PSV Tingkatan 2">Beli →</a>
-                <p style="margin:8px 0 0"><a href="bahan-percuma/Sampel-PSV-T2.pdf" download><u>Sampel percuma: Seni Cetakan (PDF)</u></a></p>
-              </div>
-            </article>
-            <article class="ebook" id="psv-tingkatan-3">
-              <a class="digital-preview" href="assets/digital-psv-t3.jpg" data-preview style="background:#eae6f3" aria-label="Lihat sampel Seni Anyaman, PSV Tingkatan 3">
-                <img src="assets/digital-psv-t3.jpg" alt="Lembaran sampel Seni Anyaman untuk PSV Tingkatan 3" width="680" height="962" loading="lazy">
-                <span>Lihat contoh</span>
-              </a>
-              <div>
-                <span class="status s-sedia">RM13.90</span>
-                <h4 style="font:inherit;font-size:1.15em;font-weight:750;margin:4px 0">Lembaran Kerja PSV Tingkatan 3</h4>
-                <p>11 aktiviti berilustrasi merangkumi busana, arca, reka bentuk, tekat, anyaman, tipografi dan fotografi. PDF A4 hitam putih, Word boleh edit dan panduan guru.</p>
-                <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=PSV3" target="_blank" rel="noopener" aria-label="Beli Lembaran Kerja PSV Tingkatan 3">Beli →</a>
-                <p style="margin:8px 0 0"><a href="bahan-percuma/Sampel-PSV-T3.pdf" download><u>Sampel percuma: Seni Anyaman (PDF)</u></a></p>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <section id="pdp-tugasan" class="digital-group">
-    <div class="wrap">
-      <div class="head">
-        <h2>PdP &amp; Tugasan</h2>
-        <p>Aktiviti kelas ganti, rubrik dan komen yang boleh terus digunakan.</p>
-      </div>
-      <div class="digital-catalog">
-        <div class="ebook-grid">
-          <article class="ebook" id="guru-ganti">
-            <a class="digital-preview" href="assets/digital-guru-ganti.jpg" data-preview aria-label="Lihat contoh: Pek Guru Ganti 20 Minit">
-              <img src="assets/digital-guru-ganti.jpg" alt="Pratonton Pek Guru Ganti 20 Minit" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM12.90</span>
-              <h3>Pek Guru Ganti 20 Minit</h3>
-              <p>Enam aktiviti untuk sekolah rendah dan menengah, dengan arahan dan skema. Cukup dengan kertas dan pensel. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-GANTI" target="_blank" rel="noopener">Beli →</a>
-              <p style="margin:8px 0 0"><a href="bahan-percuma/Sampel-Guru-Ganti-3-Aktiviti.docx" download><u>Muat turun 3 aktiviti percuma</u></a></p>
-            </div>
-          </article>
-          <article class="ebook" id="rubrik-tugasan">
-            <a class="digital-preview" href="assets/digital-rubrik-tugasan.jpg" data-preview aria-label="Lihat contoh: Pek Rubrik dan Komen Tugasan">
-              <img src="assets/digital-rubrik-tugasan.jpg" alt="Pratonton Pek Rubrik dan Komen Tugasan" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM9.90</span>
-              <h3>Pek Rubrik dan Komen Tugasan</h3>
-              <p>Rubrik skor 1 hingga 4 dan contoh komen susulan untuk pembentangan, kerja kumpulan dan projek. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-RUBRIK" target="_blank" rel="noopener">Beli →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="guru-penjaga" class="digital-group">
-    <div class="wrap">
-      <div class="head">
-        <h2>Guru &amp; Penjaga</h2>
-        <p>Urus makluman, perjumpaan dan tindakan susulan.</p>
-      </div>
-      <div class="digital-catalog">
-        <div class="ebook-grid">
-          <article class="ebook" id="makluman-penjaga">
-            <a class="digital-preview" href="assets/digital-makluman-penjaga.jpg" data-preview aria-label="Lihat contoh: Pek Makluman Penjaga">
-              <img src="assets/digital-makluman-penjaga.jpg" alt="Pratonton Pek Makluman Penjaga" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">Percuma</span>
-              <h3>Pek Makluman Penjaga</h3>
-              <p>Empat situasi sekolah, setiap satu dengan contoh WhatsApp dan surat yang boleh diedit. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="bahan-percuma/Pek-Makluman-Penjaga.docx" download>Muat turun percuma ↓</a>
-            </div>
-          </article>
-          <article class="ebook" id="temu-waris">
-            <a class="digital-preview" href="assets/digital-temu-waris.jpg" data-preview aria-label="Lihat contoh: Kit Hari Temu Waris">
-              <img src="assets/digital-temu-waris.jpg" alt="Pratonton Kit Hari Temu Waris" width="300" height="388" loading="lazy">
-              <span>Lihat contoh</span>
-            </a>
-            <div>
-              <span class="status s-sedia">RM9.90</span>
-              <h3>Kit Hari Temu Waris</h3>
-              <p>Jadual slot, ringkasan perkembangan murid dan rekod tindakan susulan untuk perjumpaan dengan penjaga. Format Word (.docx).</p>
-              <a class="btn btn-kuning" href="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec?p=DG-WARIS" target="_blank" rel="noopener">Beli →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="canva-ai" class="digital-group kenapa">
-    <div class="wrap">
-      <div class="head">
-        <h2>Canva &amp; AI</h2>
-        <p>Panduan reka bentuk dan perkongsian teknologi untuk kerja sekolah.</p>
-      </div>
-        <article class="ebook digital-coming">
-          <img src="ebook-canva-untuk-cikgu.jpg" alt="Muka depan ebook Canva untuk Cikgu" width="778" height="1100" loading="lazy">
-          <div>
-            <span class="status s-bina">Akan datang</span>
-            <h3>Canva untuk Cikgu</h3>
-            <p>Ebook dan rakaman cara hasilkan poster, slaid dan sijil sekolah.</p>
-          </div>
-        </article>
-      <div class="grid4 digital-social">
-        <a class="kotak" href="https://www.tiktok.com/@tsaqilrazak" target="_blank" rel="noopener">
-          <div class="ikon"><svg viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-3-3"/><path d="M9 18V3c1 3 4 5 7 5"/></svg></div>
-          <h3>TikTok</h3><p>@tsaqilrazak: AI untuk guru, dalam video pendek.</p>
-        </a>
-        <a class="kotak" href="https://www.threads.net/@ts.aqilrazak" target="_blank" rel="noopener">
-          <div class="ikon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h3>Threads</h3><p>@ts.aqilrazak: perkongsian dan catatan harian.</p>
-        </a>
-        <div class="kotak" style="border-style:dashed">
-          <div class="ikon"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></div>
-          <h3>Portal Pendidikan</h3><p>Akan datang: kursus dan bahan AI serta ASK.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <div class="kaki-grid">
-      <div>
-        <span class="logo">
-          <span class="logo-mark" style="font-size:18px"><span class="logo-kotak">KOTAK</span><span class="logo-senni" style="background:#3a3739">SENNI</span></span>
-          <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
-        </span>
-        <p style="margin-top:14px">Design, sistem dan kandungan digital.</p>
-      </div>
-      <div>
-        <h4>Jelajah</h4>
-        <ul><li><a href="production">Production — Design & Video</a></li><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="digital">Digital — Bahan untuk Cikgu</a></li><li><a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener">Portfolio penuh ↗</a></li></ul>
-      </div>
-      <div>
-        <h4>Hubungi</h4>
-        <ul><li><a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" target="_blank" rel="noopener">WhatsApp: 011-2694 8623</a></li><li><a href="https://www.threads.net/@ts.aqilrazak" target="_blank" rel="noopener">Threads @ts.aqilrazak</a></li><li><a href="https://www.tiktok.com/@tsaqilrazak" target="_blank" rel="noopener">TikTok @tsaqilrazak</a></li></ul>
-      </div>
-    </div>
-    <div class="hak">© <span class="tahun">2026</span> KotakSenni. Hak cipta terpelihara.</div>
-  </div>
-</footer>
-<script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
-<script src="pratonton.js?v=20261203f" defer></script>
-<script>
-(() => {
-  function showLinkedChapter() {
-    const chapter = document.getElementById(location.hash.slice(1));
-    if (!chapter?.classList.contains('chapter-entry')) return;
-    chapter.closest('.chapter-details').open = true;
-    chapter.scrollIntoView({ block: 'start' });
+:root{
+    --kuning:#FFC20E; --kuning-lembut:#FFF4D1; --kelabu:#414042; --hitam:#231F20;
+    --putih:#FFFFFF; --latar:#FAFAF7; --garis:#E7E5DF; --teks:#2B2A2C; --redup:#6B6A6D;
+    --r:14px;
   }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--teks);background:var(--latar);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Archivo,sans-serif;color:var(--hitam);line-height:1.15}
+  .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--kuning);padding:8px 12px;z-index:99}
 
-  showLinkedChapter();
-  window.addEventListener('hashchange', showLinkedChapter);
-})();
-</script>
-</body>
-</html>
+  /* Logo */
+  .logo{display:inline-flex;flex-direction:column;gap:3px}
+  .logo-mark{display:flex;align-items:center;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.5px}
+  .logo-kotak{background:var(--kuning);color:var(--hitam);padding:3px 12px 3px 10px;border-radius:7px 0 0 7px;transform:skewX(-8deg)}
+  .logo-senni{background:var(--kelabu);color:var(--putih);padding:3px 10px 3px 12px;border-radius:0 7px 7px 0;transform:skewX(-8deg)}
+  .logo-tag{font-size:9px;font-weight:600;letter-spacing:2.4px;color:var(--kelabu);text-align:right}
+  .logo-tag span{color:var(--kuning)}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .menu{display:flex;gap:26px;font-weight:500;font-size:15px}
+  .menu a:hover{color:var(--hitam);box-shadow:inset 0 -3px 0 var(--kuning)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;transition:.2s;border:2px solid transparent;cursor:pointer}
+  .btn-kuning{background:var(--kuning);color:var(--hitam)}
+  .btn-kuning:hover{background:var(--hitam);color:var(--kuning)}
+  .btn-garis{border-color:var(--kelabu);color:var(--kelabu)}
+  .btn-garis:hover{background:var(--kelabu);color:var(--putih)}
+  .nav-cta{padding:9px 18px}
+  @media(max-width:760px){.menu{display:none}}
+  @media(max-width:360px){header .logo-tag{letter-spacing:1.3px}header .nav-cta{padding-inline:12px}}
+
+  /* Hero */
+  .hero{padding:80px 0 70px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;background:var(--kuning);border-radius:48px;transform:rotate(18deg);opacity:.16;z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .label{display:inline-block;background:var(--kuning-lembut);color:var(--kelabu);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.5vw,60px);font-weight:900;letter-spacing:-1.5px;margin-bottom:18px}
+  .hero h1 mark{background:linear-gradient(transparent 58%,var(--kuning) 58%);color:inherit;padding:0 4px}
+  .hero p{font-size:18px;color:var(--redup);max-width:520px;margin-bottom:28px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-visual{background:var(--kelabu);border-radius:22px;padding:18px;box-shadow:0 30px 60px -20px rgba(35,31,32,.35);transform:rotate(1.5deg)}
+  .dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:10px;height:10px;border-radius:50%;background:#6a696c}.dots i:first-child{background:var(--kuning)}
+  .shot{background:#55545a;border:2px dashed #7a797e;border-radius:12px;aspect-ratio:16/10;display:grid;place-items:center;color:#c9c8cc;font-size:14px;text-align:center;padding:20px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:50px 0}}
+
+  /* Stats strip */
+  .strip{background:var(--hitam);color:var(--putih)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:26px;padding-bottom:26px;text-align:center}
+  .strip b{display:block;font-family:Archivo,sans-serif;font-size:26px;color:var(--kuning)}
+  .strip small{color:#bdbcc0;font-size:14px}
+  @media(max-width:600px){.strip .wrap{grid-template-columns:1fr}}
+
+  /* Sections */
+  section{padding:80px 0}
+  .head{text-align:center;max-width:620px;margin:0 auto 46px}
+  .head h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.8px;margin-bottom:10px}
+  .head p{color:var(--redup)}
+
+  /* Products */
+  .produk{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .kad{background:var(--putih);border:1px solid var(--garis);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .kad:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(35,31,32,.25);border-color:var(--kuning)}
+  .kad .shot{border-radius:0;border:none;border-bottom:1px solid var(--garis);background:var(--kuning-lembut);color:var(--kelabu)}
+  .kad-isi{padding:22px;display:flex;flex-direction:column;flex:1}
+  .status{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+  .s-sedia{background:#E3F6E8;color:#1E7A3C}
+  .s-tidak{background:#EEE;color:var(--redup)}
+  .kad h3{font-size:21px;margin-bottom:8px}
+  .kad p{color:var(--redup);font-size:15px;margin-bottom:14px}
+  .ciri{list-style:none;font-size:14px;margin-bottom:20px}
+  .ciri li{padding:4px 0 4px 22px;position:relative}
+  .ciri li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;background:var(--kuning);border-radius:3px}
+  .kad-kaki{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .harga{font-family:Archivo,sans-serif;font-weight:700;color:var(--hitam)}
+  .harga small{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--redup)}
+  .kad .btn{padding:9px 16px;font-size:14px}
+  @media(max-width:900px){.produk{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.produk{grid-template-columns:1fr}}
+
+  .akan{margin-top:34px;text-align:center}
+  .akan p{font-weight:600;margin-bottom:12px;color:var(--kelabu)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chips span{background:var(--putih);border:1px dashed var(--kelabu);padding:7px 14px;border-radius:999px;font-size:14px}
+
+  /* Why */
+  .kenapa{background:var(--putih);border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .kotak{padding:24px;border-radius:var(--r);background:var(--latar);border:1px solid var(--garis)}
+  .ikon{width:44px;height:44px;border-radius:12px;background:var(--kuning);display:grid;place-items:center;margin-bottom:14px}
+  .ikon svg{width:22px;height:22px;stroke:var(--hitam);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kotak h3{font-size:18px;margin-bottom:6px}
+  .kotak p{font-size:14px;color:var(--redup)}
+  @media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+  /* Steps */
+  .langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .langkah div{position:relative;padding:26px 22px 22px;background:var(--putih);border-radius:var(--r);border:1px solid var(--garis)}
+  .langkah div::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:38px;height:38px;border-radius:10px;background:var(--hitam);color:var(--kuning);font-family:Archivo,sans-serif;font-weight:900;display:grid;place-items:center}
+  .langkah h3{font-size:17px;margin:8px 0 6px}
+  .langkah p{font-size:14px;color:var(--redup)}
+  @media(max-width:900px){.langkah{grid-template-columns:1fr 1fr;row-gap:36px}}
+  @media(max-width:520px){.langkah{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:var(--putih);border:1px solid var(--garis);border-radius:12px;margin-bottom:12px;padding:0 20px}
+  summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:Archivo,sans-serif;font-size:22px;line-height:1;color:var(--kelabu)}
+  details[open] summary::after{content:"–"}
+  details p{padding-bottom:18px;color:var(--redup);font-size:15px}
+
+  /* CTA */
+  .cta{background:var(--kuning);border-radius:24px;padding:50px 30px;text-align:center;position:relative;overflow:hidden}
+  .cta h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:10px}
+  .cta p{color:var(--kelabu);margin-bottom:24px}
+  .cta .btn{background:var(--hitam);color:var(--kuning)}
+  .cta .btn:hover{background:var(--kelabu)}
+
+  footer{background:var(--hitam);color:#bdbcc0;padding:50px 0 30px;font-size:14px}
+  .kaki-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+  footer h4{color:var(--putih);font-family:Archivo,sans-serif;margin-bottom:10px}
+  footer li{list-style:none;padding:3px 0}
+  footer a:hover{color:var(--kuning)}
+  footer .logo-tag{color:#bdbcc0}
+  .hak{border-top:1px solid #3a3739;padding-top:20px;text-align:center;font-size:13px}
+  @media(max-width:700px){.kaki-grid{grid-template-columns:1fr}}
+
+  /* Construction banner */
+  /* Filter */
+  .tapis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px}
+  .tapis button{font:600 14px Inter,sans-serif;padding:8px 16px;border-radius:999px;border:1.5px solid var(--garis);background:var(--putih);color:var(--kelabu);cursor:pointer}
+  .tapis button[aria-selected="true"]{background:var(--hitam);color:var(--kuning);border-color:var(--hitam)}
+  .s-bina{background:var(--kuning-lembut);color:#8a6400}
+  .kat{font-size:12px;color:var(--redup);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+
+  .menu a.aktif{color:var(--hitam);box-shadow:inset 0 -3px 0 var(--kuning)}
+  .menu-m{display:none;gap:6px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
+  .menu-m a{flex:0 0 auto;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--putih);border:1px solid var(--garis)}
+  .menu-m a.aktif{background:var(--hitam);color:var(--kuning);border-color:var(--hitam)}
+  @media(max-width:760px){.menu-m{display:flex}}
+  .crumb{font-size:14px;color:var(--redup);margin-bottom:14px}.crumb a{color:var(--kelabu);font-weight:600}
+
+/* Hub: tiga pintu */
+.pintu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pintu-kad{position:relative;display:flex;flex-direction:column;gap:10px;padding:30px 26px;min-height:280px;border-radius:20px;background:var(--putih);border:1px solid var(--garis);transition:.25s;overflow:hidden}
+.pintu-kad:hover{transform:translateY(-5px);border-color:var(--kuning);box-shadow:0 24px 44px -22px rgba(35,31,32,.35)}
+.pintu-kad h2{font-size:32px;font-weight:900;letter-spacing:-.8px}
+.pintu-kad p{color:var(--redup)}
+.pintu-no{font-family:Archivo,sans-serif;font-weight:900;font-size:14px;color:var(--hitam);background:var(--kuning);align-self:flex-start;padding:2px 10px;border-radius:6px}
+.pintu-go{margin-top:auto;font-weight:600;color:var(--hitam)}
+.pintu-kad:hover .pintu-go{box-shadow:inset 0 -3px 0 var(--kuning)}
+.pintu-kad.gelap{background:var(--hitam);border-color:var(--hitam)}
+.pintu-kad.gelap h2,.pintu-kad.gelap .pintu-go{color:var(--putih)}
+.pintu-kad.gelap p{color:#bdbcc0}
+@media(max-width:860px){.pintu{grid-template-columns:1fr}.pintu-kad{min-height:0}}
+a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);transform:translateY(-3px)}
+/* Production: galeri */
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kerja{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--kelabu);aspect-ratio:4/3}
+.kerja[hidden]{display:none}
+.kerja img,.kerja .shot{width:100%;height:100%;object-fit:cover;transition:transform .4s;border-radius:0}
+.kerja:hover img{transform:scale(1.05)}
+.kerja-info{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(35,31,32,.9));color:var(--putih);display:flex;flex-direction:column}
+.kerja-info small{color:var(--kuning);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:900px){.galeri{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.galeri{grid-template-columns:1fr}}
+/* Produk: harga promo, galeri, bundle */
+.promo{max-width:760px;margin:0 auto 24px;text-align:center;background:var(--hitam);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px}
+.promo b{background:var(--kuning);color:var(--hitam);padding:2px 8px;border-radius:5px;margin-right:8px;font-family:Archivo,sans-serif}
+.harga .asal{color:var(--redup);font-weight:500;font-size:15px}
+.shot-btn,.digital-preview{display:block;position:relative;cursor:zoom-in}
+.shot-btn img.shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;display:block;padding:9px;background:#efece4}
+.shot-btn>span,.digital-preview>span{position:absolute;bottom:10px;right:10px;padding:4px 10px;border:1px solid var(--garis);border-radius:999px;background:#fff;color:var(--hitam);font-size:12px;font-weight:600}
+.shot-btn:focus-visible,.digital-preview:focus-visible,.galeri-mini a:focus-visible{outline:3px solid var(--hitam);outline-offset:-3px}
+.galeri-mini{display:flex;gap:8px;padding:8px 10px 3px;overflow-x:auto}
+.galeri-mini a{flex:0 0 62px;border:1px solid var(--garis);border-radius:6px;overflow:hidden;background:#f7f5ef;cursor:zoom-in;height:44px}
+.galeri-mini a:hover{border-color:var(--kelabu)}
+.galeri-mini img{width:100%;height:100%;object-fit:contain;display:block}
+.kad{position:relative}
+.kad-bundle{border:3px solid var(--kuning)}
+.pita{position:absolute;top:12px;right:12px;z-index:2;background:var(--hitam);color:var(--kuning);font:900 13px Archivo,sans-serif;padding:5px 10px;border-radius:6px}
+.pratonton-dialog{width:min(1050px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:0;border-radius:14px;background:var(--putih);color:var(--hitam)}
+.pratonton-dialog::backdrop{background:#231f20df}
+.pratonton-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pratonton-bar h2{font-size:clamp(16px,3vw,21px);line-height:1.25}
+.pratonton-bar button{padding:7px 12px;flex-shrink:0}
+.pratonton-gambar{display:block;text-align:center;background:#f7f5ef;border-radius:8px}
+.pratonton-gambar img{display:block;margin:auto;max-width:100%;max-height:calc(100dvh - 170px);object-fit:contain}
+.pratonton-pautan{display:inline-block;margin-top:10px;font-size:14px;text-decoration:underline}
+
+  /* Kad kit & ebook di bahagian Digital */
+  .ebook-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+  .ebook-grid .ebook{margin-top:0}
+  .ebook{margin-top:24px;display:flex;gap:22px;align-items:center;padding:20px;background:var(--putih);border:1px solid var(--garis);border-radius:var(--r);transition:.25s}
+  .ebook:hover{border-color:var(--kuning);box-shadow:0 20px 40px -24px rgba(35,31,32,.3)}
+  .ebook img{width:128px;height:auto;aspect-ratio:565/800;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid var(--garis);box-shadow:0 10px 24px -14px rgba(35,31,32,.45)}
+  .ebook>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .ebook .status{margin-bottom:8px}
+  .ebook .kat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--redup);margin-bottom:2px}
+  .ebook h3{font-family:Archivo,sans-serif;font-size:19px;margin-bottom:6px;color:var(--hitam)}
+  .ebook p{font-size:14px;color:var(--redup);margin-bottom:12px}
+  .ebook .ciri{display:flex;gap:16px;margin-bottom:14px}
+  .ebook .btn{padding:9px 18px;font-size:14px}
+  .ebook .btn[disabled]{background:var(--latar);border-color:var(--garis);color:var(--redup);cursor:default}
+  @media(max-width:860px){.ebook-grid{grid-template-columns:1fr}}
+  @media(max-width:420px){.ebook{gap:16px;padding:16px}.ebook img{width:96px}}
+
+  #digital{scroll-margin-top:112px}
+  .digital-feature-grid{display:grid;grid-template-columns:1fr minmax(0,.9fr);gap:clamp(24px,6vw,82px);align-items:center}
+  .digital-feature h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(34px,5vw,62px);line-height:1.03;margin:14px 0 16px}
+  .digital-feature p{color:var(--redup);max-width:520px}
+  .digital-feature-art{display:flex;gap:14px;align-items:center;justify-content:center;padding:18px;background:var(--kuning-lembut);border-radius:var(--r)}
+  .digital-feature-art img{width:calc(50% - 7px);height:auto;display:block;border-radius:8px;box-shadow:0 8px 22px #231f2033}
+  .digital-group{scroll-margin-top:112px}
+  .digital-hero h1{max-width:950px}
+  .digital-jump{position:relative;z-index:1}
+  .digital-catalog .ebook-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .digital-catalog .ebook{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;scroll-margin-top:128px}
+  .digital-catalog .ebook>div{padding:18px;flex:1}
+  .digital-catalog .ebook>div>.btn{margin-top:auto}
+  .digital-preview{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:clamp(212px,26vw,265px);padding:12px 12px 34px;background:#efece4;border-bottom:1px solid var(--garis)}
+  .ebook .digital-preview img{width:auto;height:100%;min-height:0;max-height:100%;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 16px -8px #231f2077}
+  .worksheet-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;height:auto;margin-top:18px}
+  .worksheet-links .btn{padding:8px 14px;font-size:14px}
+  .worksheet-subject{padding:0}
+  .worksheet-subject+.worksheet-subject{margin-top:clamp(24px,3vw,36px)}
+  .worksheet-subject>h3{scroll-margin-top:128px;margin-bottom:8px}
+  .worksheet-subject>p{color:var(--redup);margin-bottom:16px}
+  .worksheet-subject .level-grid{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+  .level-grid:not(:has(.chapter-details[open])){align-items:stretch}
+  .level-card h4{font-family:Archivo,sans-serif;font-size:20px;margin-bottom:6px}
+  .digital-catalog .level-card-body>.level-buy{margin:0 0 10px;min-height:44px}
+  .level-sample a,.chapter-actions a[download],.chapter-actions a[data-preview]{text-decoration:underline;text-underline-offset:3px}
+  .chapter-details{width:100%;margin:auto 0 0;padding-inline:12px}
+  .chapter-details summary{align-items:center;min-height:44px;gap:8px;padding:8px 0;font-size:14px}
+  .chapter-details summary>span{margin-inline-start:auto;color:var(--redup);font-size:12px;font-weight:400;white-space:nowrap}
+  .chapter-list{list-style:none;margin:0;padding:0}
+  .chapter-entry{border-top:1px solid var(--garis);padding:14px 0;scroll-margin-top:128px}
+  .chapter-entry:last-child{padding-bottom:0}
+  .chapter-entry h5{font:700 16px Archivo,sans-serif;margin-bottom:5px}
+  .chapter-entry p{padding-bottom:0}
+  .chapter-actions{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;font-size:13px}
+  .chapter-actions a{display:inline-flex;align-items:center;min-height:44px}
+  .chapter-actions .btn{padding-inline:12px;font-size:13px}
+  .digital-catalog .kit-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .digital-catalog .kit-related-grid{margin-top:24px;max-width:528px}
+  .kit-feature .kit-showcase{display:block;padding:0;height:auto;aspect-ratio:8/5;background:#231f20}
+  .ebook .kit-showcase img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none}
+  .kit-feature .kit-showcase:focus-visible{outline-color:#ffc20e}
+  .kit-feature .kit-showcase>span{bottom:14px;right:14px;padding:6px 12px;border:0;box-shadow:0 2px 12px #0004}
+  .digital-catalog .kit-feature>div{padding:22px}
+  .kit-feature h3{font-size:clamp(20px,2.1vw,26px)}
+  .kit-feature p{margin-bottom:18px}
+  .kit-feature .status{background:#f5efe4;color:var(--hitam)}
+  .kit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto}
+  @media(max-width:630px){.digital-catalog .kit-feature-grid{grid-template-columns:1fr}.digital-catalog .kit-feature>div{padding:18px}}
+  .digital-coming.ebook{max-width:570px}
+  .digital-coming.ebook img{width:76px}
+  .digital-social.grid4{grid-template-columns:repeat(3,1fr);margin-top:24px}
+  .kit-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .kit-preview-grid figure{margin:0;padding:16px;background:var(--putih);border:1px solid var(--garis);border-radius:var(--r)}
+  .kit-preview-grid img{display:block;width:100%;height:230px;object-fit:contain;background:#f2f0e9;border-radius:8px}
+  .kit-preview-grid figcaption{margin-top:12px;font-weight:600}
+  @media(max-width:760px){.kit-preview-grid,.digital-social.grid4{grid-template-columns:1fr}}
+  @media(max-width:700px){.digital-feature-grid{grid-template-columns:1fr}.digital-feature-art{max-width:420px}}
+
+.ks-slip-product{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden;background:#fff;border:1px solid #dedbd4;border-radius:20px}
+.ks-slip-copy{padding:clamp(1.25rem,4vw,2.5rem)}
+.ks-slip-copy h3{font-size:clamp(1.35rem,3vw,2.2rem);line-height:1.14;margin:.7rem 0}
+.ks-slip-copy p{margin:.55rem 0}
+.ks-slip-copy ul{margin:.9rem 0 1.1rem;padding-left:1.2rem}
+.ks-slip-copy li{margin:.28rem 0}
+.ks-slip-copy .ebook-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.ks-slip-visual{display:grid;place-items:center;background:#dceee2;padding:clamp(1rem,5vw,3.5rem);font-family:system-ui,sans-serif;color:#1c382f}
+.ks-slip-window{width:min(100%,380px);background:#fff;border:1px solid #aac4b3;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #143c3029;transform:rotate(-3deg)}
+.ks-slip-bar{display:flex;gap:.45rem;justify-content:space-between;background:#123d33;color:#fff;padding:.65rem .8rem;font-size:.75rem;font-weight:750}
+.ks-slip-bar span{color:#c9e6d4}
+.ks-slip-ui{padding:.8rem}
+.ks-slip-school{font-size:clamp(1rem,2.5vw,1.45rem);font-weight:800;line-height:1.15}
+.ks-slip-label{font-size:.75rem;font-weight:700;margin-top:.65rem}
+.ks-slip-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.32rem;margin:.35rem 0 .7rem}
+.ks-slip-metrics span{background:#edf5ef;border:1px solid #d5e5dc;padding:.25rem .37rem;border-radius:6px;font-size:.63rem}
+.ks-slip-metrics strong{display:block;font-size:1rem}
+.ks-slip-preview{border:1px solid #d5e5dc;border-radius:7px;padding:.44rem .6rem;font-size:.68rem}
+.ks-slip-preview span{display:block;font-weight:800;border-bottom:1px solid #a4bfb0;padding-bottom:.22rem}
+.ks-slip-preview b{display:flex;justify-content:space-between;gap:.35rem;padding:.12rem 0;font-weight:600}
+.ks-slip-preview em{font-style:normal;color:#235b47;white-space:nowrap}
+@media(max-width:670px){.ks-slip-product{grid-template-columns:1fr}.ks-slip-visual{min-height:250px}}
