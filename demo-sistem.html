@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Sistem · KotakSenni</title>
+<style>
+:root{color-scheme:light;--ink:#24252c;--muted:#555665;--edge:#dddce6;--accent:#482aa1;--tint:#f0ecfc;--paper:#fff;--yellow:#ffd467;--night:#221b3e;--green:#16624a;font:16px/1.53 system-ui,sans-serif;color:var(--ink);background:#f6f5fa}
+*{box-sizing:border-box}body{margin:0}header{background:var(--night);color:white}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:1rem;letter-spacing:.035em;font-weight:850;text-decoration:none;color:white}.brand b{color:var(--yellow)}.bar a:last-child{color:white;text-underline-offset:4px;font-size:.87rem}.main{padding:clamp(1rem,4vw,2rem) 0 3rem}.hero{padding:clamp(1.25rem,4vw,2.6rem);color:white;border-radius:22px;background:linear-gradient(125deg,#292044,#483581 80%,#51429b);box-shadow:0 8px 25px #36236d24}.label{display:inline-flex;width:fit-content;border-radius:4px;background:var(--yellow);color:var(--night);padding:.18rem .52rem;font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}.hero h1{font-size:clamp(1.8rem,5.5vw,3.2rem);margin:.57rem 0 .3rem;line-height:1.06;letter-spacing:-.045em}.hero p{margin:.35rem 0 0;color:#e9e1ff;max-width:59ch}.toolbar{display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:.9rem 0}.toolbar p{font-size:.85rem;margin:0;color:var(--muted)}.toolbar aside,.actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.actions{margin-top:.8rem}
+button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.6;cursor:default}.button{display:inline-flex;align-items:center;justify-content:center;padding:.52rem .84rem;min-height:41px;border-radius:9px;border:1px solid transparent;background:var(--accent);color:#fff;text-decoration:none;font-weight:720;font-size:.88rem}.button.alt{color:var(--accent);border-color:#c9bdec;background:#fff}.button.small{padding:.3rem .55rem;min-height:34px}.button:hover{filter:brightness(.94)}.stack{display:grid;gap:.95rem}.columns{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:.95rem;align-items:start}.card{padding:clamp(.85rem,2.7vw,1.25rem);border-radius:16px;background:var(--paper);border:1px solid var(--edge);min-width:0;box-shadow:0 4px 13px #21133408}.card h2{font-size:1.22rem;letter-spacing:-.02em;line-height:1.18;margin:0 0 .45rem}.card h3{font-size:1.06rem;margin:.55rem 0 .4rem}.card p{margin:.25rem 0 .7rem}.hint{font-size:.86rem;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}.field{display:block;font-weight:650;font-size:.85rem;min-width:0}.field span{display:block;margin-bottom:.23rem}.field input,.field select,.field textarea{width:100%;min-height:41px;border:1px solid #aaa8b9;border-radius:8px;background:#fff;padding:.47rem .58rem}.field textarea{min-height:70px;resize:vertical}.wide{grid-column:1/-1}.choice{display:flex;gap:.45rem;align-items:center;padding:.38rem .45rem;border:1px solid var(--edge);border-radius:8px;font-size:.86rem}.choice input{width:17px;height:17px;flex:none;accent-color:var(--accent)}.scroll{overflow:auto;overscroll-behavior-inline:contain}.scroll table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}.scroll th,.scroll td{padding:.46rem .54rem;border-bottom:1px solid var(--edge);vertical-align:top}.scroll th{background:#f1eef9;color:#3f3463}.scroll tr:last-child td{border-bottom:0}.scroll td form,.scroll td button{margin:0}.nowrap{white-space:nowrap}.pill{display:inline-block;border-radius:999px;padding:.12rem .52rem;background:#eee8ff;color:#49347f;font-size:.78rem;font-weight:750}.pill.good{background:#daf1e7;color:#125541}.pill.warn{background:#ffe6c6;color:#744414}.callout{padding:.65rem .75rem;background:#eee9fc;border:1px solid #e0d7fa;color:#493479;border-radius:10px;margin:.6rem 0}.callout.error{background:#ffede8;border-color:#f4cbbb;color:#822c1b}.callout[hidden]{display:none}.number-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}.metric{min-width:105px;flex:1;padding:.55rem .65rem;background:#f7f4fd;border:1px solid var(--edge);border-radius:9px}.metric b{display:block;font-size:1.16rem}.metric span{font-size:.78rem;color:var(--muted)}.print-sheet{background:#fff;padding:1rem;border:1px solid #cabfde;border-top:5px solid var(--report,#49347f);border-radius:8px;overflow-wrap:anywhere}.print-sheet h2{color:var(--report,#49347f);font-size:1.28rem;margin:.15rem 0}.print-sheet h3{color:var(--report,#49347f)}.photos{display:grid;gap:.45rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:.6rem 0}.photos img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:5px}.photos figure{margin:0}.photos button{display:block}.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 .85rem}.tabs [aria-current]{background:#2c2250;color:#fff}.agenda{min-width:520px}.agenda td{min-width:85px}.agenda td i{color:var(--muted);display:block;font-size:.76rem}.panel-label{color:var(--accent);font-weight:750;font-size:.8rem;margin-bottom:.35rem}.empty{padding:.7rem;background:#f8f6fc;border-radius:8px;color:var(--muted)}@media (max-width:740px){.columns{grid-template-columns:1fr}.bar{min-height:57px}}@media (max-width:430px){.fields{grid-template-columns:1fr}.metric{min-width:90px}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}@page{size:A4;margin:13mm}@media print{header,.hero,.toolbar,.form-card,.tabs,.no-print,#notice{display:none!important}body{background:white}.main,.wrap{width:auto;max-width:none;margin:0;padding:0}.columns{display:block}.card,.print-sheet{border:0;box-shadow:none;padding:0}.print-sheet{border-top:4px solid var(--report,#49347f);padding-top:10px}.scroll{overflow:visible}.agenda{min-width:0}tr,figure{break-inside:avoid}.button{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="system#produk">KOTAK<b>SENNI</b></a><a href="system#produk">Kembali ke semua sistem</a></div></header>
+<main class="wrap main"><section class="hero"><span class="label">Demo interaktif</span><h1 id="title"></h1><p id="desc"></p></section>
+<div class="toolbar"><p>Gunakan data rekaan. Perubahan disimpan untuk sesi demo ini sahaja.</p><aside><button id="reset" type="button" class="button alt small">Mula semula</button></aside></div>
+<div class="callout" id="notice" role="status" hidden></div>
+<div id="tabs"></div><div id="demo"></div></main>
+<script type="application/json" id="scenarios">{"hari":["Isnin","Selasa","Rabu","Khamis","Jumaat"],"classes":["1 Amanah","1 Bestari","2 Amanah"],"guru":[{"kod":"G01","nama":"Cikgu Hana","maxRelief":2,"aktif":true},{"kod":"G02","nama":"Cikgu Rizal","maxRelief":2,"aktif":true},{"kod":"G03","nama":"Cikgu Maya","maxRelief":2,"aktif":true},{"kod":"G04","nama":"Cikgu Kumar","maxRelief":2,"aktif":true},{"kod":"G05","nama":"Cikgu Sara","maxRelief":2,"aktif":true},{"kod":"G06","nama":"Cikgu Amir","maxRelief":2,"aktif":true}],"sejarah":{"G01":2,"G02":0,"G03":1,"G04":4,"G05":0,"G06":2},"beban":[{"kelas":"1 Amanah","subjek":"Bahasa Melayu","guru":"G01","jumlah":4,"blok":1},{"kelas":"1 Amanah","subjek":"Matematik","guru":"G02","jumlah":4,"blok":1},{"kelas":"1 Amanah","subjek":"Sains","guru":"G03","jumlah":3,"blok":2},{"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guru":"G04","jumlah":3,"blok":1},{"kelas":"1 Amanah","subjek":"Sejarah","guru":"G05","jumlah":3,"blok":1},{"kelas":"1 Amanah","subjek":"Pendidikan Seni","guru":"G06","jumlah":3,"blok":1},{"kelas":"1 Bestari","subjek":"Bahasa Melayu","guru":"G03","jumlah":4,"blok":1},{"kelas":"1 Bestari","subjek":"Matematik","guru":"G04","jumlah":4,"blok":1},{"kelas":"1 Bestari","subjek":"Sains","guru":"G05","jumlah":3,"blok":2},{"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guru":"G06","jumlah":3,"blok":1},{"kelas":"1 Bestari","subjek":"Sejarah","guru":"G01","jumlah":3,"blok":1},{"kelas":"1 Bestari","subjek":"Pendidikan Seni","guru":"G02","jumlah":3,"blok":1},{"kelas":"2 Amanah","subjek":"Bahasa Melayu","guru":"G05","jumlah":4,"blok":1},{"kelas":"2 Amanah","subjek":"Matematik","guru":"G06","jumlah":4,"blok":1},{"kelas":"2 Amanah","subjek":"Sains","guru":"G01","jumlah":3,"blok":2},{"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guru":"G02","jumlah":3,"blok":1},{"kelas":"2 Amanah","subjek":"Sejarah","guru":"G03","jumlah":3,"blok":1},{"kelas":"2 Amanah","subjek":"Pendidikan Seni","guru":"G04","jumlah":3,"blok":1}],"profiles":{"asal":{"jadual":[{"hari":"Isnin","waktu":1,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Isnin","waktu":1,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Isnin","waktu":1,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Isnin","waktu":2,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Isnin","waktu":2,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Isnin","waktu":2,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Isnin","waktu":3,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Isnin","waktu":3,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Isnin","waktu":5,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Isnin","waktu":5,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Isnin","waktu":6,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Isnin","waktu":6,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"},{"hari":"Selasa","waktu":1,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Selasa","waktu":1,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Selasa","waktu":1,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Selasa","waktu":2,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":2,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":2,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":3,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Selasa","waktu":3,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Selasa","waktu":3,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Selasa","waktu":6,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Rabu","waktu":1,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Rabu","waktu":1,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Rabu","waktu":1,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Rabu","waktu":2,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Rabu","waktu":2,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Rabu","waktu":2,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Rabu","waktu":3,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Rabu","waktu":3,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Rabu","waktu":3,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"},{"hari":"Rabu","waktu":5,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Rabu","waktu":5,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Rabu","waktu":6,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Rabu","waktu":6,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Khamis","waktu":1,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Khamis","waktu":1,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Khamis","waktu":1,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Khamis","waktu":2,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Khamis","waktu":2,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Khamis","waktu":3,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Khamis","waktu":3,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":3,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":5,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":5,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Khamis","waktu":5,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Khamis","waktu":6,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Khamis","waktu":6,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Jumaat","waktu":1,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Jumaat","waktu":1,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Jumaat","waktu":1,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"},{"hari":"Jumaat","waktu":2,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Jumaat","waktu":2,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Jumaat","waktu":2,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Jumaat","waktu":3,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Jumaat","waktu":3,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Jumaat","waktu":5,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Jumaat","waktu":5,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Jumaat","waktu":5,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Jumaat","waktu":6,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"}],"sekatan":[],"relief":{"Isnin|G01|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Isnin|G01|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Isnin|G02|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"},{"waktu":5,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G05":1}},"Isnin|G02|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G06":1}},"Isnin|G03|semua":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"},{"waktu":6,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1}},"Isnin|G03|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Isnin|G04|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Isnin|G04|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Isnin|G05|semua":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G03"},{"waktu":6,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Isnin|G05|pagi":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Isnin|G06|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":5,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Isnin|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G01|semua":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Selasa|G01|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Selasa|G02|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Selasa|G02|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Selasa|G03|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G03|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G04|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G05"},{"waktu":6,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}},"Selasa|G04|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Selasa|G05|semua":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G05|pagi":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G06|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G05"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Selasa|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G05"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Rabu|G01|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G02"},{"waktu":2,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Rabu|G01|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G02"},{"waktu":2,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Rabu|G02|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"},{"waktu":6,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G05":1}},"Rabu|G02|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G06":1}},"Rabu|G03|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G02"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Rabu|G03|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G02"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Rabu|G04|semua":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Rabu|G04|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Rabu|G05|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G02"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"},{"waktu":5,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1,"G01":1}},"Rabu|G05|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G02"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Rabu|G06|semua":{"tugasan":[{"waktu":5,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":6,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Rabu|G06|pagi":{"tugasan":[],"tiadaGanti":[],"reliefHariIni":{}},"Khamis|G01|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G05"},{"waktu":6,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}},"Khamis|G01|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Khamis|G02|semua":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G06"},{"waktu":3,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G03":1}},"Khamis|G02|pagi":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G06"},{"waktu":3,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G03":1}},"Khamis|G03|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G05"},{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G01"},{"waktu":6,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1,"G02":1}},"Khamis|G03|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G05"},{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1}},"Khamis|G04|semua":{"tugasan":[{"waktu":3,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"},{"waktu":5,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G02":1}},"Khamis|G04|pagi":{"tugasan":[{"waktu":3,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G06":1}},"Khamis|G05|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":5,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Khamis|G05|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Khamis|G06|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":5,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Khamis|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Jumaat|G01|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"},{"waktu":5,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G05":1}},"Jumaat|G01|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Jumaat|G02|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G05"},{"waktu":6,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G06":1}},"Jumaat|G02|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Jumaat|G03|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G05"},{"waktu":5,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}},"Jumaat|G03|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Jumaat|G04|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"},{"waktu":5,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Jumaat|G04|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Jumaat|G05|semua":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Jumaat|G05|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Jumaat|G06|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"},{"waktu":2,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}},"Jumaat|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"},{"waktu":2,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}}}},"sekatan":{"jadual":[{"hari":"Isnin","waktu":1,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Isnin","waktu":1,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Isnin","waktu":2,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Isnin","waktu":2,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Isnin","waktu":2,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Isnin","waktu":3,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Isnin","waktu":3,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Isnin","waktu":3,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Isnin","waktu":5,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Isnin","waktu":5,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Isnin","waktu":6,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Isnin","waktu":6,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"},{"hari":"Selasa","waktu":1,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":1,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":1,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Selasa","waktu":2,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Selasa","waktu":2,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Selasa","waktu":2,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Selasa","waktu":3,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Selasa","waktu":3,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Selasa","waktu":3,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"},{"hari":"Selasa","waktu":5,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Selasa","waktu":5,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Selasa","waktu":6,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Rabu","waktu":1,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Rabu","waktu":1,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Rabu","waktu":1,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Rabu","waktu":2,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Rabu","waktu":2,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Rabu","waktu":3,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Rabu","waktu":3,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Rabu","waktu":3,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Rabu","waktu":5,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Rabu","waktu":5,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Rabu","waktu":6,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Rabu","waktu":6,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":1,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Khamis","waktu":1,"guru":"G01","kelas":"1 Bestari","subjek":"Sejarah"},{"hari":"Khamis","waktu":1,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Khamis","waktu":2,"guru":"G03","kelas":"1 Amanah","subjek":"Sains"},{"hari":"Khamis","waktu":2,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Khamis","waktu":3,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Khamis","waktu":3,"guru":"G05","kelas":"1 Bestari","subjek":"Sains"},{"hari":"Khamis","waktu":3,"guru":"G06","kelas":"2 Amanah","subjek":"Matematik"},{"hari":"Khamis","waktu":5,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":5,"guru":"G04","kelas":"2 Amanah","subjek":"Pendidikan Seni"},{"hari":"Khamis","waktu":6,"guru":"G01","kelas":"1 Amanah","subjek":"Bahasa Melayu"},{"hari":"Khamis","waktu":6,"guru":"G04","kelas":"1 Bestari","subjek":"Matematik"},{"hari":"Jumaat","waktu":1,"guru":"G04","kelas":"1 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Jumaat","waktu":1,"guru":"G06","kelas":"1 Bestari","subjek":"Bahasa Inggeris"},{"hari":"Jumaat","waktu":1,"guru":"G05","kelas":"2 Amanah","subjek":"Bahasa Melayu"},{"hari":"Jumaat","waktu":2,"guru":"G06","kelas":"1 Amanah","subjek":"Pendidikan Seni"},{"hari":"Jumaat","waktu":2,"guru":"G02","kelas":"1 Bestari","subjek":"Pendidikan Seni"},{"hari":"Jumaat","waktu":2,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Jumaat","waktu":3,"guru":"G02","kelas":"1 Amanah","subjek":"Matematik"},{"hari":"Jumaat","waktu":3,"guru":"G03","kelas":"1 Bestari","subjek":"Bahasa Melayu"},{"hari":"Jumaat","waktu":3,"guru":"G01","kelas":"2 Amanah","subjek":"Sains"},{"hari":"Jumaat","waktu":5,"guru":"G05","kelas":"1 Amanah","subjek":"Sejarah"},{"hari":"Jumaat","waktu":5,"guru":"G02","kelas":"2 Amanah","subjek":"Bahasa Inggeris"},{"hari":"Jumaat","waktu":6,"guru":"G03","kelas":"2 Amanah","subjek":"Sejarah"}],"sekatan":[{"guru":"G01","hari":"Isnin","waktu":1},{"guru":"G02","hari":"Selasa","waktu":3}],"relief":{"Isnin|G01|semua":{"tugasan":[{"waktu":5,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"},{"waktu":6,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G02":1}},"Isnin|G01|pagi":{"tugasan":[],"tiadaGanti":[],"reliefHariIni":{}},"Isnin|G02|semua":{"tugasan":[{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Isnin|G02|pagi":{"tugasan":[{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Isnin|G03|semua":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G01"},{"waktu":5,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"},{"waktu":6,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G01":1,"G05":1,"G02":1}},"Isnin|G03|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G01":1}},"Isnin|G04|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Isnin|G04|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Isnin|G05|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G01"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G01":1,"G03":1}},"Isnin|G05|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G01"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G01":1,"G03":1}},"Isnin|G06|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Isnin|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Selasa|G01|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Selasa|G01|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"},{"waktu":2,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Selasa|G02|semua":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G06"},{"waktu":5,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G03":1}},"Selasa|G02|pagi":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G06":1}},"Selasa|G03|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1}},"Selasa|G03|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1}},"Selasa|G04|semua":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":6,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Selasa|G04|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Selasa|G05|semua":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":5,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Selasa|G05|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Selasa|G06|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Selasa|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Rabu|G01|semua":{"tugasan":[{"waktu":5,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G05"},{"waktu":6,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G03":1}},"Rabu|G01|pagi":{"tugasan":[],"tiadaGanti":[],"reliefHariIni":{}},"Rabu|G02|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G03"},{"waktu":5,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G06":1}},"Rabu|G02|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Rabu|G03|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Rabu|G03|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Rabu|G04|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G06"},{"waktu":6,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1,"G05":1}},"Rabu|G04|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G06":1}},"Rabu|G05|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Rabu|G05|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G03"},{"waktu":3,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Rabu|G06|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Rabu|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Khamis|G01|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G02"},{"waktu":6,"kelas":"1 Amanah","subjek":"Bahasa Melayu","guruAsal":"G01","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Khamis|G01|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Sejarah","guruAsal":"G01","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Khamis|G02|semua":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G03"},{"waktu":5,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G06":1}},"Khamis|G02|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Khamis|G03|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Khamis|G03|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Sains","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Khamis|G04|semua":{"tugasan":[{"waktu":5,"kelas":"2 Amanah","subjek":"Pendidikan Seni","guruAsal":"G04","guruGanti":"G06"},{"waktu":6,"kelas":"1 Bestari","subjek":"Matematik","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G06":1,"G02":1}},"Khamis|G04|pagi":{"tugasan":[],"tiadaGanti":[],"reliefHariIni":{}},"Khamis|G05|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Khamis|G05|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G02"},{"waktu":3,"kelas":"1 Bestari","subjek":"Sains","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Khamis|G06|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Khamis|G06|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":3,"kelas":"2 Amanah","subjek":"Matematik","guruAsal":"G06","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G03":1}},"Jumaat|G01|semua":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G06":1}},"Jumaat|G01|pagi":{"tugasan":[{"waktu":2,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G05"},{"waktu":3,"kelas":"2 Amanah","subjek":"Sains","guruAsal":"G01","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G06":1}},"Jumaat|G02|semua":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G05"},{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"},{"waktu":5,"kelas":"2 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G02","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G06":1,"G03":1}},"Jumaat|G02|pagi":{"tugasan":[{"waktu":2,"kelas":"1 Bestari","subjek":"Pendidikan Seni","guruAsal":"G02","guruGanti":"G05"},{"waktu":3,"kelas":"1 Amanah","subjek":"Matematik","guruAsal":"G02","guruGanti":"G06"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G06":1}},"Jumaat|G03|semua":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"},{"waktu":6,"kelas":"2 Amanah","subjek":"Sejarah","guruAsal":"G03","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G05":1,"G01":1}},"Jumaat|G03|pagi":{"tugasan":[{"waktu":3,"kelas":"1 Bestari","subjek":"Bahasa Melayu","guruAsal":"G03","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G05":1}},"Jumaat|G04|semua":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Jumaat|G04|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Amanah","subjek":"Bahasa Inggeris","guruAsal":"G04","guruGanti":"G02"}],"tiadaGanti":[],"reliefHariIni":{"G02":1}},"Jumaat|G05|semua":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G03"},{"waktu":5,"kelas":"1 Amanah","subjek":"Sejarah","guruAsal":"G05","guruGanti":"G01"}],"tiadaGanti":[],"reliefHariIni":{"G03":1,"G01":1}},"Jumaat|G05|pagi":{"tugasan":[{"waktu":1,"kelas":"2 Amanah","subjek":"Bahasa Melayu","guruAsal":"G05","guruGanti":"G03"}],"tiadaGanti":[],"reliefHariIni":{"G03":1}},"Jumaat|G06|semua":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}},"Jumaat|G06|pagi":{"tugasan":[{"waktu":1,"kelas":"1 Bestari","subjek":"Bahasa Inggeris","guruAsal":"G06","guruGanti":"G02"},{"waktu":2,"kelas":"1 Amanah","subjek":"Pendidikan Seni","guruAsal":"G06","guruGanti":"G05"}],"tiadaGanti":[],"reliefHariIni":{"G02":1,"G05":1}}}}}}</script>
+<script>'use strict';
+const scenarios=JSON.parse(document.getElementById('scenarios').textContent);
+const content=document.getElementById('demo');
+const notice=document.getElementById('notice');
+const names={
+ '01':['Sistem Sahsiah Murid','Rekod merit, semak demerit dan sediakan laporan individu atau kelas.','sahsiah'],
+ '02':['Sistem Kokurikulum','Rekod perjumpaan, kehadiran, jawatan dan pencapaian ahli unit.','kokum'],
+ '03':['e-Kawalan Bilik Darjah','Catat sesi PdP dan kehadiran. Semak rekod harian atau mingguan.','kawalan'],
+ '04':['Tempahan Bilik Khas','Semak jadual bilik dan buat tempahan tanpa pertindihan.','tempahan'],
+ '05':['One Page Report','Isi laporan, tambah foto dan cetak pratonton satu muka surat.','opr'],
+ '06':['Sistem Jadual Guru','Jana contoh jadual dan lihat mengikut kelas, guru atau jadual induk.','jadual'],
+ '07':['Sistem Auto Relief','Tanda guru tidak hadir dan lihat agihan berdasarkan jadual serta beban relief.','relief'],
+ '08':['Bundle Jadual + Relief','Jana jadual dahulu, kemudian gunakan jadual itu untuk agihan relief.','jadual','relief'],
+ '09':['Sistem Outing Asrama','Cuba aliran penjaga, warden dan kiosk untuk permohonan keluar masuk pelajar.','outing'],
+ '10':['Sistem Pelaporan Asrama','Isi laporan bertugas, insiden atau rondaan dan semak sebagai ketua warden.','asrama'],
+ '11':['Bundle Asrama (Outing + Pelaporan)','Cuba proses outing dan pelaporan warden dalam satu sesi.','outing','asrama']
+};
+const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
+const entry=new URLSearchParams(location.search).get('produk');
+const product=Object.hasOwn(names,entry)?names[entry]:null;
+let active=product?.[2];
+const attr=raw=>String(raw??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=items=>items.map(item=>Array.isArray(item)?item:[item,item]);
+const button=(label,id,style='alt')=>'<button type="button" class="button '+style+'" data-action="'+id+'">'+attr(label)+'</button>';
+const submit=label=>'<button class="button">'+attr(label)+'</button>';
+const options=(items,value)=>list(items).map(([k,t])=>'<option value="'+attr(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+attr(t)+'</option>').join('');
+const field=(label,input,wide=false)=>'<label class="field'+(wide?' wide':'')+'"><span>'+label+'</span>'+input+'</label>';
+const select=(label,key,items,value,extra='')=>field(label,'<select name="'+key+'" '+extra+'>'+options(items,value)+'</select>');
+const input=(label,key,value='',type='text',extra='required maxlength="125"')=>field(label,'<input name="'+key+'" type="'+type+'" value="'+attr(value)+'" '+extra+'>');
+const area=(label,key,value='',max=480,required=true)=>field(label,'<textarea name="'+key+'" maxlength="'+max+'" '+(required?'required':'')+'>'+attr(value)+'</textarea>',true);
+const actions=(...items)=>'<div class="actions">'+items.join('')+'</div>';
+const fields=(...items)=>'<div class="fields">'+items.join('')+'</div>';
+const card=(heading,inner,style='')=>'<section class="card '+style+'"><h2>'+heading+'</h2>'+inner+'</section>';
+const form=(key,body)=>'<form id="'+key+'">'+body+'</form>';
+const empty=text=>'<p class="empty">'+attr(text)+'</p>';
+const help=text=>'<p class="hint">'+attr(text)+'</p>';
+const pill=(label,kind='')=>'<span class="pill '+kind+'">'+attr(label)+'</span>';
+const metric=(label,value)=>'<div class="metric"><b>'+attr(value)+'</b><span>'+attr(label)+'</span></div>';
+const rowMetrics=(...items)=>'<div class="number-row">'+items.join('')+'</div>';
+const displayRows=(heads,rows,kind='')=>rows.length?'<div class="scroll" tabindex="0" aria-label="Jadual '+attr(heads[0])+'"><table class="'+kind+'"><thead><tr>'+heads.map(h=>'<th scope="col">'+attr(h)+'</th>').join('')+
+ '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty('Tiada rekod untuk pilihan ini.');
+const print=()=>button('Cetak / Simpan PDF','print','alt small');
+const get=(data,key)=>String(data.get(key)??'').trim();
+const isTime=t=>/^\d\d:\d\d$/.test(t);
+const dateDemo='2027-01-11';
+const namesGuru=scenarios.guru.map(g=>[g.kod,g.nama]);
+const teacherName=code=>scenarios.guru.find(g=>g.kod===code)?.nama??code;
+const students=[{id:'M001',name:'Alya Hana',kelas:'1 Amanah',dorm:'A1'},{id:'M002',name:'Haris Daniel',kelas:'1 Amanah',dorm:'A1'},{id:'M003',name:'Mei Lin',kelas:'1 Bestari',dorm:'B1'},{id:'M004',name:'Arjun Kumar',kelas:'1 Bestari',dorm:'B1'}];
+const studentOptions=students.map(s=>[s.id,s.name+' · '+s.kelas]);
+const studentName=id=>students.find(s=>s.id===id)?.name??id;
+const modules={};
+const handlers={print:()=>window.print()};
+const submissions={};
+const changes={};
+const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value));
+const must=(condition,text)=>{if(!condition)throw new Error(text);};
+const mustText=(value,text)=>must(value.length>0,text);
+let state=createState();
+function createState(){
+ return {
+  plan:{key:'asal',ready:false,view:'kelas',filter:'1 Amanah'},
+  relief:{day:'Isnin',teacher:'G01',scope:'semua',result:null},
+  opr:{theme:'nila',title:'Bengkel Kreativiti Digital',date:dateDemo,place:'Makmal Komputer',objective:'Meningkatkan kemahiran menghasilkan poster digital.',activity:'Murid reka poster keselamatan digital secara berkumpulan.',impact:'Setiap kumpulan menyiapkan satu poster dan menerangkan pilihan rekaannya.',photos:[],records:[],editing:null},
+  sahsiah:{role:'Guru',className:'Semua kelas',student:'Semua murid',month:'',entries:[{id:'s0',student:'M001',kind:'Merit',points:5,note:'Membantu rakan semasa PdP',status:'Disahkan',date:dateDemo}]},
+  kokum:{unit:'Kelab Robotik',date:dateDemo,activity:'Asas penderia',records:[],profiles:{}},
+  kawalan:{className:'1 Amanah',date:dateDemo,type:'PdP biasa',filter:'Semua rekod',records:[]},
+  tempahan:{room:'Makmal Komputer',date:dateDemo,month:'2027-01',bookings:[{id:'kunci',room:'Makmal Komputer',date:dateDemo,start:'08:00',end:'09:00',note:'ASK 2 Amanah',locked:true}]},
+  outing:{role:'Penjaga',records:[],kioskTime:'11:40'},
+  asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]}
+ };
+}
+const makeId=()=>crypto.randomUUID();
+function show(message='',error=false){
+ notice.textContent=message;notice.hidden=!message;notice.classList.toggle('error',error);
+ notice.setAttribute('role',error?'alert':'status');
+ if(error) notice.scrollIntoView({block:'nearest'});
+}
+function render(){
+ if(!product){
+  document.getElementById('title').textContent='Pilih sistem untuk dicuba';
+  document.getElementById('desc').textContent='Buka demo terus dari kad produk KotakSenni.';
+  document.getElementById('reset').hidden=true;
+  content.innerHTML=card('Sistem KotakSenni',actions(...Object.entries(names).map(([code,p])=>'<a class="button alt" href="?produk='+code+'">'+attr(p[0])+'</a>'),'<a class="button alt" href="demo-slip-peperiksaan.html">Slip Peperiksaan</a>'));
+  return;
+ }
+ document.title=product[0]+' · Demo KotakSenni';
+ document.getElementById('title').textContent=product[0];
+ document.getElementById('desc').textContent=product[1];
+ document.getElementById('tabs').innerHTML=product[3]?'<nav class="tabs" aria-label="Sistem dalam bundle">'+product.slice(2).map(page=>'<button type="button" class="button alt" data-tab="'+page+'" '+(active===page?'aria-current="page"':'')+'>'+tabLabels[page]+'</button>').join('')+'</nav>':'';
+ content.innerHTML=modules[active]();
+}
+function listen(){
+ document.getElementById('reset').addEventListener('click',()=>{
+  state=createState();active=product[2];render();show('Data contoh dipulihkan.');
+ });
+ document.getElementById('tabs').addEventListener('click',event=>{
+  const tab=event.target.closest('button[data-tab]');
+  if(!tab)return;active=tab.dataset.tab;show();render();
+ });
+ content.addEventListener('submit',event=>{
+  event.preventDefault();
+  const handler=submissions[event.target.id];
+  if(!handler)return;
+  try{handler(new FormData(event.target),event.target);}catch(error){show(error.message,true);}
+ });
+ content.addEventListener('click',event=>{
+  const clicked=event.target.closest('button[data-action]');
+  if(!clicked)return;
+  try{handlers[clicked.dataset.action]?.(clicked);}catch(error){show(error.message,true);}
+ });
+ content.addEventListener('change',event=>{
+  const control=event.target;
+  if(changes[control.id])Promise.resolve().then(()=>changes[control.id](control)).catch(error=>show(error.message,true));
+ });
+}
+const profile=()=>scenarios.profiles[state.plan.key];
+const days=scenarios.hari;
+const classes=scenarios.classes;
+const nameOfPlan={asal:'Jadual contoh asal',sekatan:'Jadual alternatif dengan sekatan guru'};
+modules.jadual=()=>{
+ const s=state.plan;
+ const filter=s.view==='kelas'?classes:namesGuru;
+ const chosen=s.view==='induk'?profile().jadual:profile().jadual.filter(row=>row[s.view]===s.filter);
+ const tableRows=[1,2,3,4,5,6].map(period=>[String(period),...days.map(day=>{
+  if(period===4)return '<i>Rehat</i>';
+  const block=chosen.filter(row=>row.hari===day&&row.waktu===period);
+  return block.map(row=>'<b>'+attr(row.subjek)+'</b><i>'+attr(s.view==='kelas'?teacherName(row.guru):row.kelas)+'</i>').join('<hr>')||'—';
+ })]);
+ return '<div class="columns">'+card('Tetapkan jadual',form('plan',fields(
+  select('Senario jadual','scenario',Object.entries(nameOfPlan),s.key),
+  select('Paparan','view',[['kelas','Mengikut kelas'],['guru','Mengikut guru'],['induk','Jadual induk']],s.view,'id="plan-view"'),
+  ...(s.view==='induk'?[]:[select(s.view==='kelas'?'Kelas':'Guru','filter',filter,s.filter)])
+ )+actions(submit('Jana jadual')))+help('Waktu ke-4 dikhaskan untuk rehat. Senario kedua menyekat dua slot guru.')+
+ '<details><summary>Beban mengajar dan sekatan contoh</summary>'+displayRows(['Kelas','Subjek','Guru','Waktu'],scenarios.beban.map(row=>[attr(row.kelas),attr(row.subjek),attr(teacherName(row.guru)),row.jumlah]))+'</details>','form-card')+
+ card('Jadual waktu',s.ready?rowMetrics(metric('Slot dipaparkan',chosen.length),metric('Konflik jadual',0))+displayRows(['Waktu',...days],tableRows,'agenda')+actions(print(),...(entry==='08'?[button('Guna untuk Auto Relief','bundle-relief')]:[])):empty('Pilih senario dan jana jadual untuk melihat hasil.' ))+'</div>';
+};
+changes['plan-view']=control=>{
+ const formData=new FormData(control.form);
+ state.plan.key=get(formData,'scenario');
+ state.plan.view=control.value;
+ state.plan.filter=control.value==='guru'?scenarios.guru[0].kod:classes[0];
+ state.plan.ready=false;
+ render();
+};
+submissions.plan=data=>{
+ const view=get(data,'view');const key=get(data,'scenario');
+ must(Object.hasOwn(scenarios.profiles,key),'Pilih senario jadual.');
+ state.plan={key,view,filter:get(data,'filter'),ready:true};
+ state.relief.result=null;render();show('Jadual dijana untuk contoh ini. Semakan mendapati 0 konflik.');
+};
+handlers['bundle-relief']=()=>{active='relief';render();show('Auto Relief menggunakan jadual yang baru dijana.');};
+modules.relief=()=>{
+ const s=state.relief;
+ const left=card('Guru tidak hadir',form('relief',fields(select('Hari','day',days,s.day),
+  select('Guru','teacher',namesGuru,s.teacher),select('Tempoh','scope',[['semua','Sepanjang hari'],['pagi','Waktu 1 hingga 3']],s.scope))+
+  actions(submit('Jana agihan relief')))+help('Sumber jadual: '+nameOfPlan[state.plan.key]+'.'),'form-card');
+ const r=s.result;
+ const right=r?rowMetrics(metric('Agihan dibuat',r.tugasan.length),metric('Tiada pengganti',r.tiadaGanti.length))+
+ displayRows(['Waktu','Kelas','Subjek','Guru asal','Guru ganti'],[...r.tugasan,...r.tiadaGanti].map(item=>[item.waktu,attr(item.kelas),attr(item.subjek),attr(teacherName(item.guruAsal)),item.guruGanti?attr(teacherName(item.guruGanti)):pill('Tiada pengganti','warn')]))+
+ actions(print(),button('Laporan bulanan','relief-history'))+(s.history?'<h3>Beban bulanan contoh</h3>'+displayRows(['Guru','Tugasan bulan ini'],scenarios.guru.map(g=>[attr(g.nama),(scenarios.sejarah[g.kod]||0)+(r.reliefHariIni[g.kod]||0)])):''):
+ empty('Jana agihan untuk melihat slip relief.');
+ return '<div class="columns">'+left+card('Slip relief',right)+'</div>';
+};
+submissions.relief=data=>{
+ const day=get(data,'day'),teacher=get(data,'teacher'),scope=get(data,'scope');
+ const result=profile().relief[[day,teacher,scope].join('|')];
+ must(result,'Pilih guru, hari dan tempoh yang sah.');
+ state.relief={day,teacher,scope,result};render();show(result.tugasan.length?result.tugasan.length+' waktu berjaya diagihkan.':
+ (result.tiadaGanti.length?'Tiada guru ganti untuk waktu terlibat.':'Guru ini tiada waktu mengajar dalam tempoh pilihan.'));
+};
+handlers['relief-history']=()=>{state.relief.history=!state.relief.history;render();};
+const themes={nila:['Nila','#443287'],zamrud:['Zamrud','#16624a'],marun:['Marun','#922f52'],biru:['Biru','#225f87'],emas:['Emas','#855910']};
+const safeSrc=value=>/^data:image\/(jpeg|png|webp);base64,/i.test(value)?value:'';
+const gallery=(images,remove)=>images.length?'<div class="photos">'+images.map((src,index)=>
+ '<figure><img alt="Foto '+(index+1)+'" src="'+attr(safeSrc(src))+'">'+(remove?'<button type="button" class="button alt small no-print" data-action="'+remove+'" data-index="'+index+'">Buang foto '+(index+1)+'</button>':'')+'</figure>').join('')+'</div>':'';
+function readPhotos(input,max,existing){
+ const files=[...input.files];
+ must(files.length+existing.length<=max,'Maksimum '+max+' foto pada satu rekod.');
+ must(files.every(file=>/^image\/(jpeg|png|webp)$/.test(file.type)&&file.size<=3*1024*1024),'Pilih foto JPG, PNG atau WebP sehingga 3 MB setiap satu.');
+ return Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error('Foto gagal dibaca.'));
+  reader.readAsDataURL(file);
+ }))).then(next=>existing.concat(next));
+}
+const photoField=(id,max)=>field('Foto (maksimum '+max+')','<input id="'+id+'" type="file" accept="image/jpeg,image/png,image/webp" multiple>',true);
+const oprFields=['title','date','place','theme','objective','activity','impact'];
+function oprPreview(s){
+ const length=['objective','activity','impact'].reduce((sum,key)=>sum+s[key].length,0);
+ const over=length>700;
+ return '<div class="panel-label no-print">'+pill(over?'Ringkaskan teks supaya muat satu halaman':'Anggaran muat satu halaman',over?'warn':'good')+'</div>'+
+ '<article class="print-sheet" style="--report:'+themes[s.theme][1]+'"><div class="panel-label">SMK Seri Contoh</div><h2>'+attr(s.title||'Tajuk laporan')+'</h2>'+
+ '<p>'+attr(s.date)+' · '+attr(s.place)+'</p>'+[['Objektif','objective'],['Aktiviti','activity'],['Impak','impact']].map(([label,key])=>
+ '<h3>'+label+'</h3><p>'+attr(s[key]||'—').replace(/\n/g,'<br>')+'</p>').join('')+gallery(s.photos,'opr-remove')+'</article>';
+}
+modules.opr=()=>{
+ const s=state.opr;
+ const optionsTheme=Object.entries(themes).map(([key,[label]])=>[key,label]);
+ return '<div class="columns">'+card('Borang laporan',form('opr',fields(
+  input('Tajuk program','title',s.title),input('Tarikh','date',s.date,'date','required'),
+  input('Tempat','place',s.place),select('Tema','theme',optionsTheme,s.theme),
+  area('Objektif','objective',s.objective),area('Aktiviti','activity',s.activity),area('Impak','impact',s.impact),
+  photoField('opr-photo',6))+actions(submit(s.editing?'Simpan suntingan':'Simpan ke rekod'),button('Laporan baharu','opr-new'))),'form-card')+
+  '<div class="stack">'+card('Pratonton A4','<div id="opr-preview">'+oprPreview(s)+'</div>'+actions(print(),button('Pratonton teks perkongsian','opr-share'))+
+  (s.share?'<div class="callout no-print">'+attr(s.title)+' · '+attr(s.date)+' · '+attr(s.place)+'</div>':'')+
+  '<div class="no-print"><h3>Rekod laporan</h3>'+displayRows(['Tajuk','Tindakan'],s.records.map(r=>[attr(r.title),
+   '<button type="button" class="button alt small" data-action="opr-edit" data-id="'+r.id+'">Sunting</button> '+
+   '<button type="button" class="button alt small" data-action="opr-copy" data-id="'+r.id+'">Duplikasi</button>']))+'</div>')+'</div></div>';
+};
+const updateOPR=formElement=>{
+ const data=new FormData(formElement);
+ oprFields.forEach(key=>{const value=get(data,key);if(key!=='theme'||Object.hasOwn(themes,value))state.opr[key]=value;});
+ document.getElementById('opr-preview').innerHTML=oprPreview(state.opr);
+};
+content.addEventListener('input',event=>{
+ if(event.target.form?.id==='opr'&&oprFields.includes(event.target.name))updateOPR(event.target.form);
+});
+changes['opr-photo']=async control=>{
+ const model=state.opr;
+ const photos=await readPhotos(control,6,model.photos);
+ if(model===state.opr&&active==='opr'){model.photos=photos;render();show('Foto ditambah pada pratonton.');}
+};
+handlers['opr-remove']=clicked=>{state.opr.photos.splice(Number(clicked.dataset.index),1);render();};
+handlers['opr-new']=()=>{
+ const records=state.opr.records;
+ state.opr={...createState().opr,title:'',place:'',objective:'',activity:'',impact:'',records};
+ render();show('Borang laporan baharu dibuka.');
+};
+handlers['opr-edit']=clicked=>{
+ const entry=state.opr.records.find(r=>r.id===clicked.dataset.id); if(!entry)return;
+ state.opr={...state.opr,...structuredClone(entry),editing:entry.id,share:false};render();
+};
+handlers['opr-copy']=clicked=>{
+ const entry=state.opr.records.find(r=>r.id===clicked.dataset.id);if(!entry)return;
+ state.opr={...state.opr,...structuredClone(entry),title:entry.title+' (Salinan)',editing:null,share:false};render();show('Salinan sedia untuk disunting.');
+};
+handlers['opr-share']=()=>{state.opr.share=!state.opr.share;render();};
+submissions.opr=(data,element)=>{
+ updateOPR(element);
+ const s=state.opr;
+ mustText(s.title,'Masukkan tajuk laporan.');
+ const saved={...Object.fromEntries(oprFields.map(key=>[key,s[key]])),photos:[...s.photos],id:s.editing||makeId()};
+ const i=s.records.findIndex(r=>r.id===saved.id);
+ if(i>=0)s.records[i]=saved;else s.records.push(saved);
+ s.editing=saved.id;render();show('Laporan disimpan dalam rekod demo.');
+};
+
+modules.sahsiah=()=>{
+ const s=state.sahsiah;
+ const relevant=s.entries.filter(row=>{
+  const who=students.find(m=>m.id===row.student);
+  return (s.className==='Semua kelas'||s.className===who.kelas)&&(s.student==='Semua murid'||s.student===row.student)&&(!s.month||row.date.startsWith(s.month));
+ });
+ const approved=relevant.filter(r=>r.status==='Disahkan');
+ return '<div class="columns">'+card('Rekod tingkah laku',form('sahsiah',fields(
+  select('Peranan demo','role',['Guru','Pentadbir'],s.role,'id="sahsiah-role"'),
+  select('Murid atau kod kad','student',studentOptions,'M001'),select('Jenis','kind',['Merit','Demerit'],'Merit'),
+  input('Mata','points',5,'number','required min="1" max="50" step="1"'),
+  input('Tarikh','date',dateDemo,'date','required'),area('Catatan','note','',180)
+ )+actions(submit('Simpan rekod')))+help('Demerit yang dicatat oleh guru menunggu semakan pentadbir.'),'form-card')+
+ card('Rekod dan laporan sahsiah',form('sahsiah-filter',fields(select('Kelas','className',['Semua kelas','1 Amanah','1 Bestari'],s.className),
+ select('Murid untuk laporan','student',['Semua murid',...studentOptions],s.student),input('Bulan laporan','month',s.month,'month',''))+actions(submit('Tapis laporan'))) +
+ rowMetrics(metric('Merit disahkan',approved.filter(r=>r.kind==='Merit').reduce((n,r)=>n+r.points,0)),metric('Demerit disahkan',approved.filter(r=>r.kind==='Demerit').reduce((n,r)=>n+r.points,0)))+
+ displayRows(['Tarikh / murid','Rekod','Status'],relevant.map(row=>[attr(row.date)+'<br>'+attr(studentName(row.student)),
+  attr(row.kind+' '+row.points)+'<br>'+attr(row.note),
+  pill(row.status,row.status==='Disahkan'?'good':'warn')+(row.status==='Menunggu semakan'&&s.role==='Pentadbir'?
+   '<div class="actions no-print"><button class="button small" data-action="sahsiah-approve" data-id="'+row.id+'">Sahkan</button><button class="button alt small" data-action="sahsiah-reject" data-id="'+row.id+'">Tolak</button></div>':'')]))+
+ actions(print(),button('Pratonton mesej penjaga','sahsiah-share'))+
+ (s.share?'<p class="callout no-print">Makluman sahsiah contoh. '+approved.length+' rekod telah disahkan untuk pilihan laporan ini.</p>':''))+'</div>';
+};
+changes['sahsiah-role']=control=>{state.sahsiah.role=control.value;render();};
+submissions.sahsiah=data=>{
+ const points=Number(get(data,'points')),note=get(data,'note'),date=get(data,'date'),kind=get(data,'kind');
+ must(Number.isInteger(points)&&points>=1&&points<=50,'Mata mesti antara 1 hingga 50.');
+ mustText(note,'Isi catatan rekod.');must(validDate(date),'Pilih tarikh yang sah.');
+ state.sahsiah.entries.push({id:makeId(),student:get(data,'student'),kind,points,note,date,status:kind==='Demerit'&&state.sahsiah.role==='Guru'?'Menunggu semakan':'Disahkan'});
+ render();show('Rekod tingkah laku disimpan.');
+};
+submissions['sahsiah-filter']=data=>{state.sahsiah.className=get(data,'className');state.sahsiah.student=get(data,'student');state.sahsiah.month=get(data,'month');render();};
+for(const [key,status] of [['sahsiah-approve','Disahkan'],['sahsiah-reject','Ditolak']]){
+ handlers[key]=clicked=>{
+  const row=state.sahsiah.entries.find(item=>item.id===clicked.dataset.id);
+  must(state.sahsiah.role==='Pentadbir'&&row?.status==='Menunggu semakan','Rekod ini tidak boleh disemak.');
+  row.status=status;render();show('Status dikemas kini kepada '+status.toLowerCase()+'.');
+ };
+}
+handlers['sahsiah-share']=()=>{state.sahsiah.share=!state.sahsiah.share;render();};
+
+const unitStudents={'Kelab Robotik':['M001','M003','M004'],'Bola Jaring':['M001','M002'],'Pengakap':['M002','M003','M004']};
+const checks=(items,selected=[])=>fields(...items.map(id=>'<label class="choice"><input type="checkbox" name="hadir" value="'+id+'" '+(selected.includes(id)?'checked':'')+'>'+attr(studentName(id))+'</label>'));
+modules.kokum=()=>{
+ const s=state.kokum;
+ const ids=unitStudents[s.unit];
+ const meetings=s.records.filter(r=>r.unit===s.unit);
+ const already=meetings.find(r=>r.date===s.date);
+ return '<div class="columns"><div class="stack form-card">'+card('Perjumpaan unit',form('kokum',fields(
+  select('Unit','unit',Object.keys(unitStudents),s.unit,'id="kokum-unit"'),input('Tarikh perjumpaan','date',s.date,'date','required'),
+  input('Aktiviti','activity',already?.activity||s.activity))+checks(ids,already?.hadir??ids)+actions(submit('Simpan kehadiran'))))+
+ card('Jawatan dan pencapaian',form('kokum-profile',fields(
+  select('Ahli','student',studentOptions.filter(row=>ids.includes(row[0])),ids[0]),
+  select('Jawatan','role',['Ahli','Pengerusi','Setiausaha','Bendahari'],'Ahli'),
+  select('Peringkat pencapaian','level',['Tiada','Sekolah','Daerah','Negeri','Kebangsaan'],'Tiada')
+ )+actions(submit('Simpan pencapaian'))))+'</div>'+
+ card('Laporan '+attr(s.unit),rowMetrics(metric('Perjumpaan direkod',meetings.length),metric('Ahli unit',ids.length))+
+ displayRows(['Ahli','Kehadiran','Jawatan','Pencapaian','Skor contoh'],ids.map(id=>{
+  const p=s.profiles[s.unit+'|'+id];
+  const hadir=meetings.filter(r=>r.hadir.includes(id)).length;
+  const score=meetings.length?Math.round(60*hadir/meetings.length+(p?.role&&p.role!=='Ahli'?15:5)+5*['Tiada','Sekolah','Daerah','Negeri','Kebangsaan'].indexOf(p?.level||'Tiada')):'—';
+  return [attr(studentName(id)),hadir+' / '+meetings.length,attr(p?.role||'Ahli'),attr(p?.level||'Tiada'),score];
+ }))+help('Skor contoh menunjukkan kesan rekod kehadiran, jawatan dan pencapaian. Skema demo berbeza daripada PAJSK sekolah.')+'<h3>Rekod aktiviti</h3>'+displayRows(['Tarikh','Aktiviti','Hadir'],meetings.map(r=>[attr(r.date),attr(r.activity),r.hadir.length+' / '+ids.length]))+actions(print()))+'</div>';
+};
+changes['kokum-unit']=control=>{state.kokum.unit=control.value;render();};
+submissions.kokum=data=>{
+ const unit=get(data,'unit'),date=get(data,'date'),activity=get(data,'activity');
+ must(validDate(date),'Pilih tarikh perjumpaan yang sah.');mustText(activity,'Isi aktiviti perjumpaan.');
+ const hadir=data.getAll('hadir').filter(id=>unitStudents[unit].includes(id));
+ const s=state.kokum;s.unit=unit;s.date=date;s.activity=activity;
+ const index=s.records.findIndex(r=>r.unit===unit&&r.date===date);
+ const row={unit,date,activity,hadir};
+ if(index===-1)s.records.push(row);else s.records[index]=row;
+ render();show('Kehadiran '+hadir.length+' daripada '+unitStudents[unit].length+' ahli disimpan.');
+};
+submissions['kokum-profile']=data=>{
+ const s=state.kokum;
+ const id=get(data,'student');must(unitStudents[s.unit].includes(id),'Pilih ahli dalam unit ini.');
+ s.profiles[s.unit+'|'+id]={role:get(data,'role'),level:get(data,'level')};
+ render();show('Jawatan dan pencapaian disimpan.');
+};
+
+modules.kawalan=()=>{
+ const s=state.kawalan;
+ const roster=students.filter(m=>m.kelas===s.className);
+ const dayMs=Date.parse(s.date+'T00:00:00Z');
+ const visible=s.records.filter(r=>{
+  if(s.filter==='Semua rekod')return true;
+  if(s.filter==='Tarikh dipilih')return r.date===s.date;
+  const monday=dayMs-((new Date(dayMs).getUTCDay()+6)%7)*86400000;
+  return Date.parse(r.date)>=monday&&Date.parse(r.date)<monday+7*86400000;
+ });
+ return '<div class="columns">'+card('Rekod masuk kelas',form('kawalan',fields(
+  select('Kelas','kelas',['1 Amanah','1 Bestari'],s.className,'id="kawalan-class"'),
+  select('Jenis sesi','kind',['PdP biasa','Relief'],s.type),input('Tarikh','date',s.date,'date','required'),
+  select('Waktu','period',[1,2,3,4,5,6],1),input('Subjek','subject','Matematik'),area('Topik PdP','topic','Pecahan dan perpuluhan',260)
+ )+help('Tanda murid yang hadir, kemudian simpan sesi.')+checks(roster.map(m=>m.id),roster.map(m=>m.id))+actions(submit('Simpan sesi'))),'form-card')+
+ card('Laporan kelas',form('kawalan-filter',fields(select('Tempoh laporan','filter',['Semua rekod','Tarikh dipilih','Minggu dipilih'],s.filter),
+  input('Tarikh rujukan','reportDate',s.date,'date','required'))+actions(submit('Tapis rekod')))+
+ displayRows(['Tarikh dan kelas','Sesi PdP','Tidak hadir'],visible.map(r=>[attr(r.date+' · '+r.kelas)+'<br>Waktu '+attr(r.period),
+ attr(r.subject+' · '+r.kind)+'<br>'+attr(r.topic),attr(r.absent.map(studentName).join(', ')||'Semua hadir')]))+actions(print()))+'</div>';
+};
+changes['kawalan-class']=control=>{state.kawalan.className=control.value;render();};
+submissions.kawalan=data=>{
+ const s=state.kawalan;
+ const kelas=get(data,'kelas'),date=get(data,'date'),period=get(data,'period'),topic=get(data,'topic'),subject=get(data,'subject');
+ must(validDate(date),'Pilih tarikh kelas yang sah.');mustText(topic,'Masukkan topik PdP.');mustText(subject,'Masukkan subjek.');
+ must(!s.records.some(row=>row.kelas===kelas&&row.date===date&&row.period===period),'Sesi kelas ini sudah direkod untuk waktu tersebut.');
+ s.type=get(data,'kind');s.date=date;
+ s.records.push({kelas,date,period,topic,subject,kind:s.type,absent:students.filter(m=>m.kelas===kelas&&!data.getAll('hadir').includes(m.id)).map(m=>m.id)});
+ render();show('Rekod masuk kelas disimpan.');
+};
+submissions['kawalan-filter']=data=>{state.kawalan.filter=get(data,'filter');state.kawalan.date=get(data,'reportDate');render();};
+
+const rooms=['Makmal Komputer','Bilik Seminar','Pusat Sumber'];
+modules.tempahan=()=>{
+ const s=state.tempahan;
+ const records=s.bookings.filter(r=>r.room===s.room&&r.date.startsWith(s.month));
+ return '<div class="columns">'+card('Buat tempahan bilik',form('tempahan',fields(
+  select('Bilik','room',rooms,s.room,'id="tempahan-room"'),input('Tarikh','date',s.date,'date','required'),
+  input('Masa mula','start','09:00','time','required'),input('Masa tamat','end','10:00','time','required'),
+  area('Tujuan tempahan','note','Latihan digital',180)
+ )+actions(submit('Tempah bilik')))+help('Makmal Komputer ada slot ASK tetap pada Isnin, 08:00 hingga 09:00.'),'form-card')+
+ card('Jadual '+attr(s.room),form('tempahan-filter',fields(input('Bulan laporan','month',s.month,'month','required'))+actions(submit('Lihat penggunaan bulanan')))+
+ displayRows(['Tarikh / masa','Tujuan','Status'],records.map(r=>[attr(r.date+' · '+r.start+'–'+r.end),attr(r.note),
+ r.locked?pill('Slot dikunci','warn'):pill('Ditempah','good')+' <button type="button" class="button alt small no-print" data-action="tempahan-cancel" data-id="'+r.id+'">Batal</button>']))+actions(print()))+'</div>';
+};
+changes['tempahan-room']=control=>{state.tempahan.room=control.value;render();};
+submissions.tempahan=data=>{
+ const room=get(data,'room'),date=get(data,'date'),start=get(data,'start'),end=get(data,'end'),note=get(data,'note');
+ must(validDate(date)&&isTime(start)&&isTime(end)&&start<end,'Tamat mesti selepas mula dan tarikh mesti sah.');
+ mustText(note,'Masukkan tujuan tempahan.');
+ const s=state.tempahan;
+ const monday=new Date(date+'T00:00:00Z').getUTCDay()===1;
+ must(!(room===rooms[0]&&monday&&start<'09:00'&&end>'08:00'),'Masa ini bertindih dengan slot ASK yang dikunci.');
+ const collision=s.bookings.find(r=>r.room===room&&r.date===date&&r.start<end&&start<r.end);
+ must(!collision,'Masa ini bertindih dengan tempahan sedia ada.');
+ s.date=date;s.room=room;s.month=date.slice(0,7);
+ s.bookings.push({id:makeId(),room,date,start,end,note,locked:false});
+ render();show('Tempahan bilik berjaya.');
+};
+submissions['tempahan-filter']=data=>{state.tempahan.month=get(data,'month');render();};
+handlers['tempahan-cancel']=clicked=>{
+ state.tempahan.bookings=state.tempahan.bookings.filter(r=>r.locked||r.id!==clicked.dataset.id);
+ render();show('Tempahan demo dibatalkan.');
+};
+const guardian={M001:'0000000001',M002:'0000000002',M003:'0000000003',M004:'0000000004'};
+const roleButton=(name,role,key)=>'<button type="button" class="button '+(name===role?'':'alt')+'" data-action="'+key+'" data-role="'+name+'" aria-pressed="'+(name===role)+'">'+name+'</button>';
+const workflowButton=(label,id,action)=>'<button type="button" class="button alt small no-print" data-action="'+action+'" data-id="'+id+'">'+label+'</button>';
+modules.outing=()=>{
+ const s=state.outing;
+ const who=actions(...['Penjaga','Warden','Kiosk'].map(name=>roleButton(name,s.role,'outing-role')));
+ let flow='';
+ if(s.role==='Penjaga')flow=form('outing',fields(select('Pelajar','student',studentOptions,'M001','id="outing-student"'),
+  input('Nombor penjaga demo','guardian',guardian.M001,'tel','required inputmode="numeric" maxlength="10"'),
+  input('Tarikh outing','date',dateDemo,'date','required'),input('Masa keluar','out','09:00','time','required'),
+  input('Masa pulang dijangka','back','11:30','time','required'),area('Sebab permohonan','note','Urusan keluarga',180)
+ )+actions(submit('Hantar permohonan demo')))+help('Nombor rekaan tersedia untuk pelajar yang dipilih.');
+ if(s.role==='Warden')flow=help('Semak permohonan yang menunggu. Pilih Lulus atau Tolak pada rekod pelajar.');
+ if(s.role==='Kiosk')flow=form('outing-kiosk',fields(
+  input('Kod kad pelajar','code','M001'),select('Tindakan kiosk','action',[['keluar','Rekod keluar'],['balik','Rekod balik']],'keluar'),
+  input('Masa sebenar','actual',s.kioskTime,'time','required')
+ )+actions(submit('Simpan rekod kiosk')))+help('Masukkan kod contoh M001 hingga M004. Demo ini menerima kod daripada papan kekunci.');
+ const recordRows=s.records.map(r=>[attr(studentName(r.student))+'<br><small>'+attr(r.student+' · '+r.date)+'</small>',
+  attr(r.note)+'<br><small>'+attr(r.out+'–'+r.back)+(r.actualOut?' · keluar '+attr(r.actualOut):'')+(r.actualBack?' · balik '+attr(r.actualBack):'')+'</small>',
+  pill(r.status,r.status==='Lewat balik'||r.status==='Menunggu'?'warn':'good'),
+  s.role==='Warden'&&r.status==='Menunggu'?workflowButton('Lulus',r.id,'outing-approve')+' '+workflowButton('Tolak',r.id,'outing-reject'):
+  r.status==='Diluluskan'||r.status==='Di luar'?workflowButton('Slip kebenaran',r.id,'outing-slip'):'—']);
+ const selected=s.records.find(r=>r.id===s.slip);
+ const detail=selected?'<article class="print-sheet"><h3>Slip kebenaran outing</h3><p>'+attr(studentName(selected.student))+' · '+attr(selected.date)+'</p><p>'+attr(selected.out+'–'+selected.back)+' · '+attr(selected.note)+'</p></article>':'';
+ return '<div class="columns">'+card('Peranan demo',who+flow,'form-card')+
+ card('Rekod outing',rowMetrics(metric('Permohonan',s.records.length),metric('Sedang di luar',s.records.filter(r=>r.status==='Di luar').length),metric('Lewat balik',s.records.filter(r=>r.status==='Lewat balik').length))+
+ displayRows(['Pelajar','Tempoh','Status','Tindakan'],recordRows)+detail+actions(print()))+'</div>';
+};
+handlers['outing-role']=clicked=>{state.outing.role=clicked.dataset.role;render();};
+changes['outing-student']=control=>{control.form.elements.guardian.value=guardian[control.value];};
+submissions.outing=data=>{
+ const student=get(data,'student'),phone=get(data,'guardian'),date=get(data,'date'),out=get(data,'out'),back=get(data,'back'),note=get(data,'note');
+ must(guardian[student]===phone,'Nombor penjaga demo tidak sepadan dengan pelajar.');
+ must(validDate(date)&&isTime(out)&&isTime(back)&&out<back,'Semak tarikh dan pastikan masa pulang selepas masa keluar.');
+ mustText(note,'Isi sebab permohonan.');
+ const s=state.outing;
+ must(!s.records.some(r=>r.student===student&&r.date===date&&r.out<back&&out<r.back&&!['Ditolak','Sudah balik','Lewat balik'].includes(r.status)),'Permohonan pelajar ini bertindih dengan rekod sedia ada.');
+ s.records.push({id:makeId(),student,date,out,back,note,status:'Menunggu'});render();show('Permohonan demo dihantar untuk semakan warden.');
+};
+for(const [key,status] of [['outing-approve','Diluluskan'],['outing-reject','Ditolak']]){
+ handlers[key]=clicked=>{
+  const r=state.outing.records.find(row=>row.id===clicked.dataset.id);
+  must(state.outing.role==='Warden'&&r?.status==='Menunggu','Permohonan ini tidak boleh disemak.');
+  r.status=status;render();show('Permohonan '+status.toLowerCase()+'.');
+ };
+}
+handlers['outing-slip']=clicked=>{state.outing.slip=clicked.dataset.id;render();};
+submissions['outing-kiosk']=data=>{
+ const s=state.outing;
+ const student=get(data,'code').toUpperCase(),action=get(data,'action'),actual=get(data,'actual');
+ must(isTime(actual),'Masukkan masa sebenar yang sah.');
+ const candidate=[...s.records].reverse().find(r=>r.student===student&&r.status===(action==='keluar'?'Diluluskan':'Di luar'));
+ must(candidate,'Tiada rekod outing yang layak untuk kod dan tindakan ini.');
+ if(action==='keluar'){
+  must(actual<candidate.back,'Masa keluar mesti sebelum masa pulang dijangka.');
+  candidate.actualOut=actual;candidate.status='Di luar';
+ }else{
+  must(actual>=candidate.actualOut,'Masa balik mesti selepas masa keluar.');
+  candidate.actualBack=actual;candidate.status=actual>candidate.back?'Lewat balik':'Sudah balik';
+ }
+ s.kioskTime=actual;render();show('Kiosk merekodkan status '+candidate.status.toLowerCase()+'.');
+};
+
+const dorms=['A1','B1'];
+const reportKinds=['Bertugas','Insiden','Rondaan'];
+const totalDorm=name=>students.filter(student=>student.dorm===name).length;
+modules.asrama=()=>{
+ const s=state.asrama;
+ const kind=s.kind;
+ const out=state.outing.records.filter(r=>r.status==='Di luar').length;
+ const detail=kind==='Bertugas'?fields(input('Bilangan penghuni hadir','present',1,'number','required min="0" max="99" step="1"'),input('Aktiviti bertugas','title','Pemeriksaan kebersihan')):kind==='Insiden'?
+  fields(select('Kategori insiden','category',['Kebajikan','Kesihatan','Kemudahan','Disiplin'],'Kebajikan'),input('Tajuk insiden','title','Pemeriksaan katil')) :
+  fields(select('Kawasan rondaan','area',['Blok Asrama','Dewan Makan','Pagar Utama'],'Blok Asrama'),input('Masa rondaan','time','21:00','time','required'),input('Tajuk rondaan','title','Rondaan malam'));
+ const left=card('Borang warden',actions(...['Warden','Ketua Warden'].map(name=>roleButton(name,s.role,'asrama-role')))+
+ (s.role==='Warden'?form('asrama',fields(select('Jenis laporan','kind',reportKinds,kind,'id="asrama-kind"'),
+ input('Tarikh','date',dateDemo,'date','required'),select('Dorm','dorm',dorms,'A1'))+detail+
+ fields(area('Catatan dan tindakan','note','Pemeriksaan selesai.',380),photoField('asrama-photo',3))+
+ '<div id="asrama-uploaded">'+gallery(s.photos,'asrama-remove')+'</div>'+actions(submit('Hantar laporan demo'))):help('Ketua warden menyemak laporan dan mengesahkan rekod yang menunggu.')),'form-card');
+ const records=s.records;
+ const r=records.find(item=>item.id===s.selected);
+ const detailView=r?'<article class="print-sheet"><div class="panel-label">Laporan Asrama · '+attr(r.kind)+'</div><h3>'+attr(r.title)+'</h3><p>'+attr(r.date+' · Dorm '+r.dorm)+'</p><p>'+attr(r.details)+'</p><p>'+attr(r.note)+'</p>'+gallery(r.photos)+'</article>':'';
+ return '<div class="columns">'+left+card('Rekod laporan asrama',
+ rowMetrics(metric('Laporan',records.length),metric('Menunggu semakan',records.filter(item=>item.status==='Menunggu semakan').length),...(entry==='11'?[metric('Keluar melalui outing',out)]:[]))+
+ displayRows(['Tarikh','Laporan','Status'],records.map(r=>[attr(r.date+' · '+r.dorm),attr(r.kind+' · '+r.title)+'<br>'+workflowButton('Buka laporan',r.id,'asrama-open'),
+ pill(r.status,r.status==='Disahkan'?'good':'warn')+(r.status==='Menunggu semakan'&&s.role==='Ketua Warden'?' '+workflowButton('Sahkan',r.id,'asrama-approve'):'')]))+
+ detailView+actions(print()))+'</div>';
+};
+handlers['asrama-role']=clicked=>{state.asrama.role=clicked.dataset.role;render();};
+changes['asrama-kind']=control=>{state.asrama.kind=control.value;render();};
+changes['asrama-photo']=async control=>{
+ const model=state.asrama;
+ const photos=await readPhotos(control,3,model.photos);
+ if(model===state.asrama&&active==='asrama'){model.photos=photos;document.getElementById('asrama-uploaded').innerHTML=gallery(photos,'asrama-remove');control.value='';show('Foto demo dilampirkan.');}
+};
+handlers['asrama-remove']=clicked=>{
+ state.asrama.photos.splice(Number(clicked.dataset.index),1);
+ document.getElementById('asrama-uploaded').innerHTML=gallery(state.asrama.photos,'asrama-remove');
+};
+submissions.asrama=data=>{
+ const s=state.asrama, kind=get(data,'kind'), title=get(data,'title'), note=get(data,'note'), dorm=get(data,'dorm'), date=get(data,'date');
+ must(s.role==='Warden'&&reportKinds.includes(kind),'Pilih peranan warden dan jenis laporan yang sah.');
+ must(validDate(date),'Pilih tarikh laporan yang sah.');mustText(title,'Isi tajuk laporan.');mustText(note,'Isi catatan laporan.');
+ let details='';
+ if(kind==='Bertugas'){
+  const count=Number(get(data,'present'));must(Number.isInteger(count)&&count>=0&&count<=totalDorm(dorm),'Bilangan hadir mesti antara 0 hingga '+totalDorm(dorm)+' untuk dorm ini.');
+  details=count+' daripada '+totalDorm(dorm)+' penghuni hadir.';
+ }else if(kind==='Insiden'){
+  details='Kategori: '+get(data,'category');
+ }else{
+  const time=get(data,'time');must(isTime(time),'Isi masa rondaan.');
+  details=get(data,'area')+' · '+time;
+ }
+ s.records.push({id:makeId(),kind,title,note,dorm,date,details,photos:s.photos,status:'Menunggu semakan'});
+ s.photos=[];render();show('Laporan '+kind.toLowerCase()+' dihantar untuk semakan.');
+};
+handlers['asrama-open']=clicked=>{state.asrama.selected=clicked.dataset.id;render();};
+handlers['asrama-approve']=clicked=>{
+ const s=state.asrama;
+ const r=s.records.find(row=>row.id===clicked.dataset.id);
+ must(s.role==='Ketua Warden'&&r?.status==='Menunggu semakan','Laporan ini tidak boleh disahkan.');
+ r.status='Disahkan';render();show('Laporan disahkan.');
+};
+render();
+if(product)listen();
+</script>
+</body></html>
