@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slip Peperiksaan · KotakSenni</title>
+<style>
+:root{color-scheme:light;--ink:#192d29;--muted:#4e645e;--green:#185e4c;--green-dark:#11483b;--line:#d6e4dd;--paper:#fff;--wash:#f4f8f5;--mint:#e4f1e8;--rust:#8b301e;--gold:#fdeac2;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--wash)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:3px}a{color:var(--green)}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}input,select,textarea{width:100%;border:1px solid #a5bdb1;border-radius:9px;padding:.58rem .7rem;background:#fff;min-height:42px}textarea{resize:vertical}label{display:block;font-size:.86rem;font-weight:650}label>span{display:block;margin-bottom:.27rem}.btn{border:1px solid var(--green);color:#fff;background:var(--green);border-radius:9px;padding:.55rem .9rem;min-height:42px;font-weight:670;text-decoration:none;white-space:normal}.btn:hover{background:var(--green-dark)}.btn.alt{background:white;color:var(--green);border-color:#a8bfb4}.btn.alt:hover{background:var(--mint)}.btn.quiet{background:transparent;color:var(--rust);border-color:#e8cec5}.btn.small{font-size:.85rem;padding:.35rem .6rem;min-height:35px}.site{max-width:1200px;margin:auto;padding-inline:clamp(1rem,4vw,2.15rem)}.header{background:#123c33;color:white}.header .site{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px}.brand{display:flex;align-items:center;gap:.7rem;line-height:1.2}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#c7eac9;color:#123c33;flex:none}.brand-mark svg{width:24px;height:24px}.brand small{display:block;color:#c9e1d5;font-size:.76rem;margin-top:.25rem}.status{font-size:.8rem;color:#e1f0e7;text-align:right}.mode{background:var(--gold);color:#513912;padding:.12rem .48rem;border-radius:5px;margin-left:.3rem;font-weight:750}.main{padding-top:1.45rem;padding-bottom:3rem}.head{display:flex;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:1rem}.head h1{font-size:clamp(1.6rem,4.8vw,2.65rem);margin:0;letter-spacing:-.045em;line-height:1.1}.head p{margin:.45rem 0 0;color:var(--muted)}.head select{min-width:160px}.nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.55rem}.nav button{background:transparent;border:0;border-radius:8px;color:var(--muted);padding:.55rem .74rem;font-weight:670;min-height:42px}.nav button[aria-current]{background:var(--mint);color:var(--green-dark)}.nav button:hover{background:#eaf3ed;color:var(--green-dark)}.stack{display:grid;gap:1rem}.card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:clamp(.95rem,2.5vw,1.35rem);min-width:0}.card h2,.card h3{margin:0 0 .4rem;line-height:1.2;letter-spacing:-.02em}.card h2{font-size:1.28rem}.card h3{font-size:1.02rem}.card p{margin:.35rem 0 .8rem;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:.75rem;align-items:start}.fields>label{min-width:0}.actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:.65rem}.metric{border:1px solid var(--line);border-radius:12px;padding:.8rem;background:#fbfdfb}.metric span{display:block;color:var(--muted);font-size:.83rem}.metric strong{font-size:1.52rem;line-height:1.4}.scroll{overflow:auto;margin-top:.6rem;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.58rem .65rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}thead th{background:#edf5ef;color:#224a3d}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}.matrix th,.matrix td{padding:.38rem .45rem}.matrix tbody th{min-width:140px}.matrix input{min-width:68px;padding:.4rem .5rem;font-variant-numeric:tabular-nums}.matrix td{min-width:96px}.matrix small{display:block;color:var(--muted);font-weight:normal;max-width:100px}.subgrid{display:grid;gap:.45rem}.subrow{display:flex;gap:.55rem;align-items:center}.subrow input{flex:1;min-width:0}.muted,.hint{color:var(--muted)}.hint{font-size:.85rem}.notice{padding:.68rem .84rem;border-radius:9px;background:var(--mint);margin-bottom:1rem;color:#1c4a37}.notice.error{background:#fae9e2;color:#772915}.notice[hidden]{display:none}.pill{display:inline-block;border-radius:999px;background:var(--mint);padding:.12rem .46rem;color:var(--green-dark);font-size:.78rem;font-weight:650}.warn{color:var(--rust)}.preview{max-width:690px;margin:.9rem auto 0;border:1px solid var(--line);padding:clamp(.65rem,3vw,1.6rem);border-radius:5px}.preview header{text-align:center;border-bottom:2px solid var(--green);padding-bottom:.6rem;margin-bottom:.6rem}.preview header img{max-width:120px;max-height:64px}.preview h3{margin:.3rem 0}.preview p{overflow-wrap:anywhere}.bars{display:grid;gap:.4rem;margin:.65rem 0}.bar{display:grid;grid-template-columns:3rem 1fr 3rem;gap:.5rem;align-items:center;font-size:.9rem}.bar meter{width:100%;height:1rem}.inline{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.tplain{margin-top:.45rem}.footer{border-top:1px solid var(--line);color:var(--muted);padding:.85rem 0;font-size:.8rem}.pdf-link[hidden]{display:none}@media(max-width:560px){.head{align-items:stretch;flex-direction:column}.status{max-width:135px}.nav{gap:.18rem}.nav button{padding:.45rem .57rem;font-size:.85rem}.preview th,.preview td{padding:.4rem}.actions .btn{flex-grow:0}}
+</style>
+</head>
+<body>
+<header class="header"><div class="site"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5"/></svg></span><div><strong>Slip Peperiksaan</strong><small>KotakSenni</small></div></div><div class="status" id="status" aria-live="polite">Memuatkan…</div></div></header>
+<main class="site main">
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<div id="app"></div>
+</main>
+<footer class="site footer">KotakSenni · Template Google Apps Script</footer>
+<script>
+'use strict';
+const app = document.getElementById('app');
+const notice = document.getElementById('notice');
+const statusBox = document.getElementById('status');
+const live = typeof google !== 'undefined' && !!google.script?.run;
+const text = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => crypto.randomUUID();
+const clone = value => JSON.parse(JSON.stringify(value));
+const num = value => Number(value);
+const mean = numbers => numbers.length ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length : null;
+const fmt = (value, digits = 2) => value == null ? '—' : value.toLocaleString('ms-MY', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const defaults = () => [
+  {label:'A',min:80,points:1},{label:'B',min:65,points:2},{label:'C',min:50,points:3},
+  {label:'D',min:40,points:4},{label:'E',min:0,points:5}
+];
+const blankExam = () => ({id:uid(),name:'',year:'',pass:40,classes:[],subjects:[{id:uid(),name:''}],grades:defaults(),students:[]});
+const titles = {ringkasan:'Ringkasan',murid:'Murid',markah:'Markah',analisis:'Analisis',slip:'Slip PDF',tetapan:'Tetapan'};
+let record;
+let examId = '';
+let className = '';
+let page = 'ringkasan';
+let studentId = '';
+let markFilter = '';
+let pending = false;
+let downloadUrl = '';
+
+function rpc(name, ...args) {
+  return new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve)
+    .withFailureHandler(error => reject(new Error(error.message || 'Sambungan gagal. Cuba lagi.')))[name](...args));
+}
+function demoData() {
+  const exam = blankExam();
+  exam.name = 'Peperiksaan Akhir Sesi';
+  exam.year = '2026';
+  exam.classes = ['2 Amanah','2 Bestari'];
+  exam.subjects = ['Bahasa Melayu','Bahasa Inggeris','Matematik','Sains','Sejarah'].map(name => ({name,id:uid()}));
+  const names = ['Alya Sofea','Haris Zikri','Mei Lin Tan','Arjun Ravi','Nur Insyirah','Irfan Danish','Nadia Hana','Daniel Lim'];
+  const values = [[82,77,91,87,80],[67,54,38,65,73],[92,88,97,90,80],[75,81,60,'TH',61],[45,56,38,52,46],[81,67,68,78,81],[69,88,73,80,69],[52,61,49,53,'TA']];
+  exam.students = names.map((name,index) => ({id:uid(),code:'D00'+(index+1),name,className:exam.classes[index < 4 ? 0 : 1],
+    marks:Object.fromEntries(exam.subjects.map((subject,i) => [subject.id, values[index][i]])),
+    note:index === 1 ? 'Fokus pada latihan Matematik dan semakan langkah pengiraan.' : ''}));
+  return {revision:0, school:{name:'SMK Seri Contoh',detail:'Data rekaan untuk demonstrasi',logo:''},exams:[exam]};
+}
+function tell(message, isError = false) {
+  notice.hidden = !message;
+  notice.textContent = message;
+  notice.classList.toggle('error', isError);
+  notice.setAttribute('role', isError ? 'alert' : 'status');
+  if (isError) notice.scrollIntoView({block:'nearest'});
+}
+function badge() {
+  statusBox.innerHTML = pending ? 'Sedang diproses…' : live ? 'Storan Google Sheet' : '<span class="mode">Demo</span>';
+}
+function examNow() { return record.exams.find(exam => exam.id === examId); }
+function chosen(exam) { return exam.students.filter(student => student.className === className); }
+function options(items, key, label, current) {
+  return items.map(item => '<option value="'+text(key(item))+'"'+(key(item) === current ? ' selected' : '')+'>'+text(label(item))+'</option>').join('');
+}
+function classes(exam, includeAll = false) {
+  return '<label><span>Kelas</span><select id="class-select">'+(includeAll ? '<option value="*">Semua kelas</option>' : '')+
+    options(exam.classes, x=>x,x=>x,className)+'</select></label>';
+}
+function button(label, action, style = '', attrs = '') {
+  return '<button type="button" class="btn '+style+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
+}
+function metric(label,value) { return '<div class="metric"><span>'+label+'</span><strong>'+text(value)+'</strong></div>'; }
+function scoreGrade(exam, value) {
+  return typeof value === 'number' ? [...exam.grades].sort((a,b) => b.min-a.min).find(grade => value >= grade.min) : null;
+}
+function scores(exam, students, subject) {
+  return students.map(student => student.marks[subject.id]);
+}
+function summarize(exam, students, subject) {
+  const values = scores(exam,students,subject);
+  const valid = values.filter(value => typeof value === 'number');
+  const points = valid.map(value => scoreGrade(exam,value).points);
+  return {count:valid.length, absent:values.filter(value=>value==='TH').length,
+    missing:values.filter(value=>value===undefined).length, exempt:values.filter(value=>value==='TA').length,
+    passed:valid.filter(value=>value>=exam.pass).length, avg:mean(valid), gradeMean:mean(points), points, valid};
+}
+function overall(exam, students) {
+  const summaries = exam.subjects.map(subject => summarize(exam,students,subject));
+  return {total:summaries.reduce((sum,s)=>sum+s.count,0), missing:summaries.reduce((sum,s)=>sum+s.missing,0),
+    gps:mean(summaries.flatMap(s=>s.points))};
+}
+function getDraft(next) {
+  return clone(next ?? record);
+}
+async function save(next, message) {
+  pending = true;
+  badge();
+  const controls = [...app.querySelectorAll('input,select,textarea,button')].filter(control => !control.disabled);
+  controls.forEach(control => control.disabled = true);
+  try {
+    record = live ? await rpc('simpanRekod',next,record.revision) : {...next,revision:record.revision+1};
+    render();
+    tell(message || 'Perubahan disimpan.');
+    return true;
+  } catch(error) {
+    tell(error.message, true);
+    return false;
+  } finally {
+    controls.forEach(control => control.disabled = false);
+    pending = false;
+    badge();
+  }
+}
+function render() {
+  const exam = examNow() ?? record.exams[0];
+  if (exam) {
+    examId = exam.id;
+    if ((!exam.classes.includes(className) && className !== '*') || (className === '*' && page !== 'analisis')) className = exam.classes[0];
+  }
+  app.innerHTML = '<div class="head"><div><h1>'+text(record.school.name || 'Sediakan sekolah anda')+'</h1><p>'+
+    text(exam ? exam.name+' · Sesi '+exam.year : 'Tambah maklumat sekolah dan peperiksaan untuk bermula.')+'</p></div>'+
+    (record.exams.length ? '<label><span>Peperiksaan aktif</span><select id="exam-select">'+options(record.exams,e=>e.id,e=>e.name+' · '+e.year,examId)+'</select></label>' : '')+'</div>'+
+    (!live ? '<div class="notice">Anda sedang mencuba data rekaan. Perubahan demo hilang apabila halaman dimuat semula. Gunakan nama rekaan sahaja.</div>' : '')+
+    '<nav aria-label="Menu utama" class="nav">'+Object.entries(titles).map(([id,title]) =>
+      '<button type="button" data-page="'+id+'"'+(page===id?' aria-current="page"':'')+'>'+title+'</button>').join('')+
+    '</nav><div class="stack" id="panel"></div>';
+  const panel = document.getElementById('panel');
+  if (page === 'tetapan') panel.innerHTML = settings(exam);
+  else if (!exam) panel.innerHTML = '<section class="card"><h2>Mulakan dengan satu peperiksaan</h2><p>Isi maklumat sekolah, kemudian tambah kelas, subjek dan julat gred.</p>'+button('Buka tetapan','settings')+'</section>';
+  else panel.innerHTML = {ringkasan:summary,murid:studentsPage,markah:marksPage,analisis:analysisPage,slip:slipPage}[page](exam);
+  if (page === 'tetapan') bindSettings();
+}
+function summary(exam) {
+  const totals = overall(exam,exam.students);
+  return '<section class="card"><h2>Status peperiksaan</h2><div class="metrics">'+
+    metric('Murid berdaftar',exam.students.length)+metric('Kelas',exam.classes.length)+metric('Markah direkod',totals.total)+
+    metric('Belum diisi',totals.missing)+metric('GPS',fmt(totals.gps))+'</div></section>'+
+    '<section class="card"><h2>Urus keputusan</h2><p>Daftar murid, isi markah, semak analisis dan muat turun slip.</p><div class="actions">'+
+    button('Daftar murid','go-murid')+button('Isi markah','go-markah','alt')+button('Jana slip','go-slip','alt')+'</div></section>';
+}
+function studentsPage(exam) {
+  const students = chosen(exam);
+  return '<section class="card"><div class="fields">'+classes(exam)+'</div>'+
+    '<form id="student-form"><h2 class="tplain">Tambah murid</h2><div class="fields"><label><span>ID murid</span><input name="code" maxlength="40" required></label>'+
+    '<label><span>Nama penuh</span><input name="name" maxlength="120" required></label></div><div class="actions"><button class="btn">Tambah murid</button></div></form>'+
+    '<details style="margin-top:1rem"><summary>Import senarai dari Excel atau Google Sheets</summary>'+
+    '<p>Salin dua lajur tanpa tajuk. Susunan lajur ialah ID Murid, kemudian Nama. Kelas akan ikut pilihan di atas.</p>'+
+    '<form id="import-form"><label><span>Senarai murid</span><textarea name="roster" rows="5" required placeholder="M001&#9;Alya Sofea"></textarea></label>'+
+    '<div class="actions"><button class="btn alt">Import senarai</button></div></form></details></section>'+
+    '<section class="card"><h2>Senarai '+text(className)+' <span class="pill">'+students.length+' murid</span></h2>'+
+    (students.length ? '<form id="edit-students"><div class="scroll" tabindex="0" aria-label="Jadual murid"><table><thead><tr><th>ID murid</th><th>Nama</th><th>Ulasan pada slip</th></tr></thead><tbody>'+
+      students.map(s=>'<tr data-student="'+s.id+'"><td><input aria-label="ID '+text(s.name)+'" name="code" value="'+text(s.code)+'" maxlength="40" required></td>'+
+      '<td><input aria-label="Nama '+text(s.code)+'" name="name" value="'+text(s.name)+'" maxlength="120" required></td>'+
+      '<td><textarea aria-label="Ulasan '+text(s.name)+'" name="note" rows="1" maxlength="300">'+text(s.note)+'</textarea></td></tr>').join('')+
+      '</tbody></table></div><div class="actions"><button class="btn">Simpan perubahan murid</button></div></form>' : '<p>Belum ada murid dalam kelas ini.</p>')+'</section>';
+}
+function marksPage(exam) {
+  const students = chosen(exam);
+  const subjects = markFilter ? exam.subjects.filter(s=>s.id===markFilter) : exam.subjects;
+  return '<section class="card"><div class="fields">'+classes(exam)+'<label><span>Subjek</span><select id="subject-filter"><option value="">Semua subjek</option>'+
+    options(exam.subjects,s=>s.id,s=>s.name,markFilter)+'</select></label></div>'+
+    '<p>Masukkan 0–100, <strong>TH</strong> untuk tidak hadir, atau <strong>TA</strong> untuk tidak ambil. Biarkan kosong jika belum diisi. Untuk salin terus dari Excel, klik petak pertama dan tampal blok markah.</p>'+
+    (students.length ? '<form id="marks-form"><div class="scroll" tabindex="0" aria-label="Jadual markah"><table class="matrix"><thead><tr><th scope="col">Murid</th>'+
+      subjects.map(s=>'<th scope="col">'+text(s.name)+'</th>').join('')+'</tr></thead><tbody>'+
+      students.map((student,row)=>'<tr><th scope="row">'+text(student.name)+'<small>'+text(student.code)+'</small></th>'+
+      subjects.map((subject,col)=>{const mark=student.marks[subject.id];return '<td><input autocomplete="off" spellcheck="false" maxlength="8" data-row="'+row+'" data-col="'+col+'" data-student="'+student.id+'" data-subject="'+subject.id+'" aria-label="'+text(student.name+' – '+subject.name)+'" value="'+text(mark)+'"><small>'+text(scoreGrade(exam,mark)?.label || '')+'</small></td>';}).join('')+'</tr>').join('')+
+      '</tbody></table></div><div class="actions"><button class="btn">Simpan markah</button></div></form>' : '<p>Tambah murid dalam kelas ini melalui menu Murid.</p>')+'</section>';
+}
+function analysisPage(exam) {
+  const students = className==='*' ? exam.students : chosen(exam);
+  const totals = overall(exam,students);
+  const data = exam.subjects.map(subject=>({subject,...summarize(exam,students,subject)}));
+  const allGrades = data.flatMap(item=>item.valid.map(mark=>scoreGrade(exam,mark).label));
+  const grades = [...exam.grades].sort((a,b)=>b.min-a.min).map(g=>[g.label,allGrades.filter(label=>label===g.label).length]);
+  const needs = students.map(student=>({student,subjects:exam.subjects.filter(subject=>{
+    const mark=student.marks[subject.id];
+    return typeof mark==='number' && mark<exam.pass;
+  })})).filter(item=>item.subjects.length);
+  return '<section class="card"><div class="fields">'+classes(exam,true)+'</div><div class="metrics" style="margin-top:.8rem">'+
+    metric(className==='*'?'GPS peperiksaan':'Purata mata gred kelas',fmt(totals.gps))+metric('Markah sah',totals.total)+metric('Belum diisi',totals.missing)+'</div>'+
+    '<p class="hint">GPS dan GPMP menggunakan purata mata gred bagi markah angka. Peratus lulus menggunakan markah angka sebagai penyebut. TH, TA dan markah kosong dikecualikan. Ambang lulus '+exam.pass+'%.</p>'+
+    '<div class="scroll" tabindex="0" aria-label="Analisis subjek"><table><thead><tr><th>Subjek</th><th>Sah</th><th>TH</th><th>TA</th><th>Kosong</th><th>Lulus</th><th>% Lulus</th><th>Purata</th><th>GPMP</th></tr></thead><tbody>'+
+    data.map(s=>'<tr><th scope="row">'+text(s.subject.name)+'</th>'+[s.count,s.absent,s.exempt,s.missing,s.passed,s.count?fmt(s.passed/s.count*100,1)+'%':'—',fmt(s.avg,1),fmt(s.gradeMean)].map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div></section><div class="split"><section class="card"><h2>Taburan gred</h2><div class="bars">'+
+    grades.map(([label,count])=>'<div class="bar"><span>'+text(label)+'</span><meter aria-label="Gred '+text(label)+'" value="'+count+'" min="0" max="'+Math.max(1,...grades.map(g=>g[1]))+'">'+count+'</meter><span>'+count+'</span></div>').join('')+
+    '</div></section><section class="card"><h2>Murid perlu perhatian</h2>'+
+    (needs.length ? '<ul>'+needs.map(item=>'<li><strong>'+text(item.student.name)+'</strong> <span class="muted">'+text(item.student.className)+' · '+text(item.subjects.map(s=>s.name).join(', '))+'</span></li>').join('')+'</ul>' :
+      '<p>Tiada markah di bawah ambang lulus bagi pilihan ini.</p>')+'</section></div>';
+}
+function slipPage(exam) {
+  const students = chosen(exam);
+  const student = students.find(s=>s.id===studentId) ?? students[0];
+  if (student) studentId = student.id;
+  return '<section class="card"><div class="fields">'+classes(exam)+(student ? '<label><span>Murid untuk pratonton</span><select id="slip-student">'+
+    options(students,s=>s.id,s=>s.name,studentId)+'</select></label>' : '')+'</div>'+
+    (!student ? '<p>Tiada murid untuk dijana dalam kelas ini.</p>' : '<div class="actions">'+
+      (live ? button('Jana PDF murid','pdf-student')+button('Jana PDF satu kelas','pdf-class','alt') : button('Cetak slip contoh','demo-print'))+
+      '<a class="btn alt pdf-link" id="pdf-link" hidden>Muat turun PDF</a></div>'+
+      '<article class="preview" id="slip-preview"><header>'+(record.school.logo ? '<img src="'+text(record.school.logo)+'" alt="Logo sekolah">' : '')+
+      '<h3>'+text(record.school.name)+'</h3><div>'+text(record.school.detail)+'</div></header><h3>Slip Keputusan Peperiksaan</h3><div>'+text(exam.name+' · '+exam.year)+'</div>'+
+      '<p><strong>Nama</strong> '+text(student.name)+'<br><strong>Kelas</strong> '+text(student.className)+'<br><strong>ID murid</strong> '+text(student.code)+'</p>'+
+      '<table><thead><tr><th>Mata pelajaran</th><th>Markah</th><th>Gred</th></tr></thead><tbody>'+
+      exam.subjects.map(subject=>{const mark=student.marks[subject.id];return '<tr><td>'+text(subject.name)+'</td><td>'+text(mark??'—')+'</td><td>'+text(scoreGrade(exam,mark)?.label??'—')+'</td></tr>';}).join('')+
+      '</tbody></table><p class="hint">TH = Tidak hadir · TA = Tidak ambil · — = Belum diisi</p><p><strong>Ulasan guru</strong><br>'+text(student.note||'—').replace(/\n/g,'<br>')+'</p></article>')+'</section>';
+}
+function settings(exam) {
+  const selected = exam && !editingNew ? exam : blankExam();
+  return '<section class="card"><h2>Maklumat sekolah</h2><form id="school-form"><div class="fields">'+
+    '<label><span>Nama sekolah</span><input name="name" maxlength="110" required value="'+text(record.school.name)+'"></label>'+
+    '<label><span>Alamat ringkas atau maklumat sekolah</span><input name="detail" maxlength="160" value="'+text(record.school.detail)+'"></label>'+
+    '<label><span>Logo sekolah (PNG/JPG, maks. 65 KB)</span><input type="file" name="logo" accept="image/png,image/jpeg"></label></div>'+
+    (record.school.logo ? '<label class="inline hint" style="margin-top:.7rem"><input type="checkbox" name="removeLogo" style="width:auto;min-height:20px"> Padam logo sedia ada</label>' : '')+
+    '<div class="actions"><button class="btn">Simpan maklumat sekolah</button></div></form></section>'+
+    '<section class="card"><div class="inline" style="justify-content:space-between"><h2>'+(selected.name?'Tetapan peperiksaan':'Tambah peperiksaan')+'</h2>'+
+    (exam&&!editingNew?button('Peperiksaan baharu','new-exam','alt small'):editingNew?button('Kembali ke peperiksaan aktif','edit-exam','alt small'):'')+'</div>'+
+    '<form id="exam-form" data-exam="'+selected.id+'"><div class="fields">'+
+    '<label><span>Nama peperiksaan</span><input name="name" maxlength="100" required value="'+text(selected.name)+'"></label>'+
+    '<label><span>Sesi atau tahun</span><input name="year" maxlength="30" required value="'+text(selected.year)+'"></label>'+
+    '<label><span>Markah lulus (%)</span><input type="number" name="pass" min="0" max="100" step="any" required value="'+text(selected.pass)+'"></label></div>'+
+    '<div class="split" style="margin-top:.9rem"><div><label><span>Kelas · satu nama setiap baris</span><textarea rows="5" name="classes" placeholder="2 Amanah&#10;2 Bestari" required>'+text(selected.classes.join('\n'))+'</textarea></label>'+
+    '<h3 class="tplain">Subjek</h3><div class="subgrid" id="subject-rows">'+selected.subjects.map(s=>subjectRow(s,selected.students.some(student=>student.marks[s.id]!=null))).join('')+'</div>'+
+    '<div class="actions">'+button('Tambah subjek','add-subject','alt small')+'</div></div>'+
+    '<div><h3>Julat dan mata gred</h3><p class="hint">Isi markah minimum setiap gred. Gred terendah mesti bermula pada 0. Nilai awal ialah contoh dan boleh diubah mengikut skema sekolah.</p>'+
+    '<div class="scroll"><table><thead><tr><th>Gred</th><th>Minimum</th><th>Mata</th><th><span aria-label="Tindakan"></span></th></tr></thead><tbody id="grade-rows">'+
+    selected.grades.map(gradeRow).join('')+'</tbody></table></div><div class="actions">'+button('Tambah gred','add-grade','alt small')+'</div></div></div>'+
+    '<div class="actions"><button class="btn">Simpan peperiksaan</button></div></form></section>';
+}
+function subjectRow(subject, hasMarks = false) {
+  return '<div class="subrow" data-subject="'+subject.id+'"><input name="subject" aria-label="Nama subjek" value="'+text(subject.name)+'" maxlength="60" required>'+
+    (hasMarks ? '' : button('Buang','remove-subject','quiet small'))+'</div>';
+}
+function gradeRow(item) {
+  return '<tr><td><input aria-label="Gred" name="label" value="'+text(item.label)+'" maxlength="8" required></td>'+
+    '<td><input aria-label="Markah minimum" name="min" type="number" min="0" max="100" step="any" value="'+text(item.min)+'" required></td>'+
+    '<td><input aria-label="Mata gred" name="points" type="number" min="0" max="100" step="any" value="'+text(item.points)+'" required></td>'+
+    '<td>'+button('Buang','remove-grade','quiet small')+'</td></tr>';
+}
+function bindSettings() {
+  for (const input of app.querySelectorAll('input[type=number]')) input.addEventListener('wheel',() => input.blur(),{passive:true});
+}
+let editingNew = false;
+let dirty = false;
+const asked = () => !dirty || confirm('Perubahan belum disimpan. Teruskan tanpa menyimpan?');
+function move(nextPage) {
+  if (!asked()) return;
+  dirty=false; tell(''); page=nextPage; render();
+}
+addEventListener('beforeunload', event => {
+  if (dirty && live) {event.preventDefault();event.returnValue='';}
+});
+function readLogo(file) {
+  return new Promise((resolve,reject)=>{
+    if (file.size > 65*1024 || !['image/png','image/jpeg'].includes(file.type)) {
+      reject(new Error('Pilih fail PNG atau JPG berukuran maksimum 65 KB.'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('Logo tidak dapat dibaca.'));
+    reader.readAsDataURL(file);
+  });
+}
+function ensureUnique(values,label) {
+  if (new Set(values.map(value=>String(value).toLowerCase())).size!==values.length) throw new Error(label+' tidak boleh berulang.');
+}
+function appendStudents(exam,rows) {
+  const additions=rows.map(([code,name])=>{
+    if (!code || !name || code.length>40 || name.length>120) throw new Error('Semak ID dan nama bagi semua murid.');
+    return {id:uid(),code,name,className,marks:{},note:''};
+  });
+  ensureUnique(exam.students.concat(additions).map(s=>s.code),'ID murid');
+  exam.students.push(...additions);
+}
+function saveForm(next,message) {
+  return save(next,message).then(saved=>{if(saved) dirty=false;});
+}
+app.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if (pending) return;
+  const form=event.target;
+  const next=getDraft();
+  const exam=next.exams.find(item=>item.id===examId);
+  const formData=new FormData(form);
+  const value=name=>String(formData.get(name)??'').trim();
+  try {
+    switch(form.id) {
+      case 'school-form': {
+        if (!value('name')) throw new Error('Isi nama sekolah dahulu.');
+        const file=formData.get('logo');
+        let logo=formData.has('removeLogo') ? '' : next.school.logo;
+        if (file?.size) logo=await readLogo(file);
+        next.school={name:value('name'),detail:value('detail'),logo};
+        await saveForm(next,'Maklumat sekolah disimpan.');
+        break;
+      }
+      case 'exam-form': {
+        if (!next.school.name) throw new Error('Simpan maklumat sekolah dahulu.');
+        const id=form.dataset.exam;
+        const current=next.exams.find(item=>item.id===id);
+        const classes=value('classes').split(/\r?\n/).map(name=>name.trim()).filter(Boolean);
+        const subjects=[...form.querySelectorAll('#subject-rows [data-subject]')].map(row=>({id:row.dataset.subject,name:row.querySelector('input').value.trim()}));
+        const grades=[...form.querySelectorAll('#grade-rows tr')].map(row=>({label:row.querySelector('[name=label]').value.trim(),
+          min:num(row.querySelector('[name=min]').value),points:num(row.querySelector('[name=points]').value)})).sort((a,b)=>b.min-a.min);
+        if (!value('name') || !value('year') || !classes.length || !subjects.length || subjects.some(subject=>!subject.name)) throw new Error('Lengkapkan nama peperiksaan, sesi, kelas dan subjek.');
+        if (classes.length>80 || classes.some(name=>name.length>50) || classes.includes('*')) throw new Error('Gunakan maksimum 80 kelas, nama maksimum 50 aksara dan elakkan nama *.'); 
+        if (subjects.length>18 || grades.length<2 || grades.length>20 || grades.some(grade=>!grade.label) || grades.at(-1).min!==0) {
+          throw new Error('Gunakan 1 hingga 18 subjek dan 2 hingga 20 gred. Gred terendah mesti bermula pada 0.');
+        }
+        ensureUnique(classes,'Kelas'); ensureUnique(subjects.map(subject=>subject.name),'Subjek');
+        ensureUnique(grades.map(grade=>grade.label),'Nama gred'); ensureUnique(grades.map(grade=>grade.min),'Markah minimum gred');
+        if (current?.students.some(student=>!classes.includes(student.className))) throw new Error('Kelas yang sudah mempunyai murid perlu dikekalkan.');
+        const result={id,name:value('name'),year:value('year'),pass:num(value('pass')),classes,subjects,grades,students:current?.students ?? []};
+        if (current) next.exams[next.exams.indexOf(current)]=result;
+        else next.exams.push(result);
+        const previousId=examId;
+        const previousMode=editingNew;
+        examId=id;editingNew=false;markFilter='';
+        if (!(await save(next,'Peperiksaan disimpan.'))) {examId=previousId;editingNew=previousMode;} else dirty=false;
+        break;
+      }
+      case 'student-form':
+      case 'import-form': {
+        const rows=form.id==='student-form' ? [[value('code'),value('name')]] :
+          value('roster').split(/\r?\n/).filter(line=>line.trim()).map((line,index)=>{
+            const cells=line.split('\t').map(cell=>cell.trim());
+            if(cells.length!==2) throw new Error('Baris '+(index+1)+' perlu ada dua lajur yang dipisahkan tab.');
+            return cells;
+          });
+        if (!rows.length) throw new Error('Masukkan sekurang-kurangnya satu murid.');
+        appendStudents(exam,rows);
+        await saveForm(next,rows.length+' murid ditambah.');
+        break;
+      }
+      case 'edit-students': {
+        const byId=new Map(exam.students.map(student=>[student.id,student]));
+        form.querySelectorAll('[data-student]').forEach(row=>{
+          const student=byId.get(row.dataset.student);
+          for (const field of ['name','code','note']) student[field]=row.querySelector('[name='+field+']').value.trim();
+          if (!student.name || !student.code) throw new Error('Nama dan ID murid mesti diisi.');
+        });
+        ensureUnique(exam.students.map(student=>student.code),'ID murid');
+        await saveForm(next,'Maklumat murid disimpan.');
+        break;
+      }
+      case 'marks-form': {
+        const byId=new Map(exam.students.map(student=>[student.id,student]));
+        form.querySelectorAll('[data-subject]').forEach(input=>{
+          const student=byId.get(input.dataset.student);
+          const mark=input.value.trim().toUpperCase();
+          const subject=input.dataset.subject;
+          if (!mark) delete student.marks[subject];
+          else if (mark==='TH' || mark==='TA') student.marks[subject]=mark;
+          else if (/^\d{1,3}(\.\d{1,4})?$/.test(mark) && num(mark)<=100) student.marks[subject]=num(mark);
+          else {
+            input.focus();
+            throw new Error('Semak markah '+input.getAttribute('aria-label')+'. Gunakan 0–100, TH atau TA.');
+          }
+        });
+        await saveForm(next,'Markah disimpan.');
+        break;
+      }
+    }
+  } catch(error) {tell(error.message,true);}
+});
+app.addEventListener('input',event=>{
+  if(event.target.closest('form')) dirty=true;
+});
+app.addEventListener('paste',event=>{
+  const first=event.target.closest('input[data-row][data-col]');
+  if(!first) return;
+  const clipboard=event.clipboardData.getData('text/plain').replace(/\r\n/g,'\n').replace(/\n$/,'');
+  if(!/[\n\t]/.test(clipboard)) return;
+  event.preventDefault();
+  const rows=clipboard.split('\n').map(row=>row.split('\t'));
+  const row=num(first.dataset.row);
+  const col=num(first.dataset.col);
+  const form=first.form;
+  const cells=rows.flatMap((marks,y)=>marks.map((mark,x)=>({
+    mark, input:form.querySelector('input[data-row="'+(row+y)+'"][data-col="'+(col+x)+'"]')
+  })));
+  if(cells.some(cell=>!cell.input)) return tell('Blok markah melebihi ruang jadual. Semak kelas dan pilihan subjek.',true);
+  cells.forEach(cell=>cell.input.value=cell.mark.trim());
+  dirty=true;
+  tell(cells.length+' petak ditampal. Semak dan klik Simpan markah.');
+});
+app.addEventListener('change',event=>{
+  const control=event.target;
+  const old={ 'exam-select':examId,'class-select':className,'subject-filter':markFilter,'slip-student':studentId }[control.id];
+  if(old===undefined) return;
+  if(!asked()) {control.value=old;return;}
+  dirty=false; tell('');
+  if(control.id==='exam-select') {examId=control.value;className='';markFilter='';studentId='';editingNew=false;}
+  if(control.id==='class-select') {className=control.value;studentId='';}
+  if(control.id==='subject-filter') markFilter=control.value;
+  if(control.id==='slip-student') studentId=control.value;
+  render();
+});
+app.addEventListener('click',async event=>{
+  const clicked=event.target.closest('button[data-page],button[data-action]');
+  if(!clicked || pending) return;
+  if(clicked.dataset.page) return move(clicked.dataset.page);
+  const action=clicked.dataset.action;
+  if(action==='settings') return move('tetapan');
+  if(action.startsWith('go-')) return move(action.slice(3));
+  if(action==='new-exam' || action==='edit-exam') {
+    if(!asked()) return;
+    dirty=false;editingNew=action==='new-exam';render();return;
+  }
+  if(action==='add-subject' || action==='add-grade') {
+    const isSubject=action==='add-subject';
+    const grid=document.getElementById(isSubject?'subject-rows':'grade-rows');
+    if(grid.children.length >= (isSubject?18:20)) return tell('Had bilangan '+(isSubject?'subjek':'gred')+' sudah dicapai.',true);
+    grid.insertAdjacentHTML('beforeend',isSubject ? subjectRow({id:uid(),name:''}) : gradeRow({label:'',min:'',points:''}));
+    grid.lastElementChild.querySelector('input').focus();
+    dirty=true;return;
+  }
+  if(action==='remove-subject' || action==='remove-grade') {
+    clicked.closest(action==='remove-subject'?'.subrow':'tr').remove();
+    dirty=true;return;
+  }
+  if(action==='demo-print') {
+    const preview=document.getElementById('slip-preview');
+    const printWindow=open('','_blank');
+    if(!printWindow) return tell('Benarkan tab timbul untuk membuka slip contoh.',true);
+    printWindow.document.write('<!doctype html><html lang="ms"><meta charset="utf-8"><title>Slip contoh KotakSenni</title><style>body{font:15px system-ui;margin:32px}header{text-align:center}table{width:100%;border-collapse:collapse}td,th{padding:6px;border:1px solid #909f98;text-align:left}</style>'+preview.outerHTML+'</html>');
+    printWindow.document.close();
+    printWindow.print();return;
+  }
+  if(action==='pdf-student' || action==='pdf-class') {
+    pending=true; badge();
+    const controls=[...app.querySelectorAll('button,select')];
+    controls.forEach(control=>control.disabled=true);
+    const link=document.getElementById('pdf-link');
+    link.hidden=true;
+    try {
+      const result=await rpc('janaPdf',examId,className,action==='pdf-student'?studentId:'');
+      const bytes=Uint8Array.from(atob(result.base64),character=>character.charCodeAt(0));
+      if(downloadUrl) URL.revokeObjectURL(downloadUrl);
+      downloadUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+      link.href=downloadUrl;link.download=result.name;link.hidden=false;link.focus();
+      try{link.click();}catch(error){/* Pautan manual kekal tersedia. */}
+      tell('PDF sedia. Klik pautan muat turun jika fail belum dimuat turun.');
+    } catch(error) {tell(error.message,true);}
+    finally {
+      pending=false; badge();
+      controls.forEach(control=>control.disabled=false);
+    }
+  }
+});
+(async function start(){
+  try {
+    record=live ? await rpc('muatRekod') : demoData();
+    badge();
+    if(!record) {
+      app.innerHTML='<section class="card"><h1>Sediakan storan dahulu</h1><p>Buka Google Sheet tempat template dipasang. Muat semula Google Sheet, pilih menu <strong>Slip KotakSenni → Sediakan storan</strong>, kemudian muat semula halaman ini.</p></section>';
+      return;
+    }
+    page=record.exams.length?'ringkasan':'tetapan';
+    render();
+  } catch(error){statusBox.textContent='Sambungan gagal';tell(error.message,true);}
+})();
+</script>
+</body>
+</html>
