@@ -272,3 +272,6 @@ a.kotak{display:block;transition:.2s}a.kotak:hover{border-color:var(--kuning);tr
 
 .kad-tindakan{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #slip-peperiksaan{scroll-margin-top:96px}
+
+img{max-width:100%}
+@media(min-width:901px){.langkah-3{grid-template-columns:repeat(3,1fr)}}
