@@ -10,7 +10,8 @@
 <meta property="og:description" content="Sistem digital untuk sekolah: guru ganti, jadual waktu, laporan dan banyak lagi. Guna terus dalam pelayar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204-sistem">
+<link rel="stylesheet" href="style.css?v=20261202b">
+<link rel="stylesheet" href="produk.css?v=20261208">
 </head>
 <body>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
@@ -21,11 +22,11 @@
         <span class="logo-mark" style="font-size:20px"><span class="logo-kotak">KOTAK</span><span class="logo-senni">SENNI</span></span>
         <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
       </a>
-      <div class="menu"><a href="./">Utama</a><a href="production">Production</a><a href="system" class="aktif" aria-current="page">Sistem</a><a href="digital">Digital</a></div>
+      <div class="menu"><a href="./">Utama</a><a href="system" class="aktif" aria-current="page">Sistem</a><a href="./#digital">Digital</a><a href="production">Portfolio</a></div>
       <a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" class="btn btn-kuning nav-cta" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
-  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./">Utama</a><a href="production">Production</a><a href="system" class="aktif" aria-current="page">Sistem</a><a href="digital">Digital</a></div>
+  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./">Utama</a><a href="system" class="aktif" aria-current="page">Sistem</a><a href="./#digital">Digital</a><a href="production">Portfolio</a></div>
 </header>
 <main id="utama">
   <!-- HERO -->
@@ -34,9 +35,9 @@
       <div>
         <div class="crumb"><a href="./">KotakSenni</a> / Sistem</div><span class="label">Dibina oleh guru, untuk sekolah</span>
         <h1>Urusan sekolah, <mark>siap guna.</mark></h1>
-        <p>Sistem digital untuk jadual waktu, guru ganti, peperiksaan, sahsiah, kokurikulum, asrama dan laporan. Semuanya boleh guna terus dalam pelayar. Kurang kerja admin, lebih masa untuk mengajar.</p>
+        <p>11 sistem untuk jadual waktu, guru ganti, sahsiah, kokurikulum, asrama dan laporan. Bayar sekali, guna terus dalam Google Sheets sekolah anda.</p>
         <div class="hero-btns">
-          <a href="#produk" class="btn btn-kuning">Lihat Produk →</a>
+          <a href="#produk" class="btn btn-kuning">Lihat 11 Sistem →</a>
           <a href="#cara-beli" class="btn btn-garis">Cara Beli</a>
         </div>
       </div>
@@ -49,9 +50,9 @@
 
   <div class="strip">
     <div class="wrap">
-      <div><b>Tanpa install</b><small>Guna terus dalam pelayar</small></div>
-      <div><b>Google Workspace</b><small>Berjalan atas akaun sekolah anda</small></div>
-      <div><b>Sokongan BM</b><small>Antara muka dan panduan Bahasa Melayu</small></div>
+      <div><b>Bayar sekali</b><small>Tiada yuran tahunan</small></div>
+      <div><b>Bantuan pemasangan percuma</b><small>Terus dengan pembangun melalui WhatsApp</small></div>
+      <div><b>Data milik sekolah</b><small>Disimpan dalam Google Drive anda sendiri</small></div>
     </div>
   </div>
 
@@ -59,13 +60,13 @@
   <section id="produk">
     <div class="wrap">
       <div class="head">
-        <h2>Produk Kami</h2>
-        <p>Setiap sistem ni lahir daripada masalah sebenar di sekolah, dan dah diuji di bilik guru.</p>
+        <h2>Semua Sistem</h2>
+        <p>Tekan <b>Lihat</b> untuk screenshot penuh, atau <b>Beli</b> untuk terus ke tempahan.</p>
       </div>
 
       <div class="promo" role="note"><b>HARGA PELANCARAN</b> Semua sistem sekolah, sehingga 31 Januari 2027 sahaja.</div>
-      <div class="tapis" id="tapis" role="tablist" aria-label="Tapis kategori"></div>
-      <div class="produk" id="senarai-produk"></div>
+      <div class="tapis-lekat" id="tapis" role="tablist" aria-label="Tapis kategori"></div>
+      <div class="pk-grid" id="senarai-produk"></div>
     </div>
   </section>
 
@@ -118,6 +119,11 @@
     <div class="wrap">
       <div class="head"><h2>Soalan Lazim</h2></div>
       <div class="faq">
+        <details open><summary>Sistem Jadual ni macam aSc Timetables ke?</summary><p>Konsepnya sama: isi guru, kelas, subjek dan bilangan waktu, kemudian sistem jana jadual tanpa guru atau kelas bertindih. Bezanya, ia berjalan dalam Google Sheets (tiada install), dibayar sekali, dan boleh disambung terus ke Sistem Auto Relief. aSc ada lebih banyak tetapan lanjutan untuk sekolah yang sangat kompleks.</p></details>
+        <details><summary>Boleh ubah ikut sekolah saya? (masa waktu, rehat, hari)</summary><p>Boleh. Masa setiap waktu, waktu rehat, bilangan waktu sehari dan hari persekolahan semuanya ditetapkan dalam tab Tetapan, dan boleh diubah bila-bila masa. Demo di laman ini hanya contoh ringkas.</p></details>
+        <details><summary>Bayar sekali atau tahunan?</summary><p>Bayar sekali sahaja. Tiada yuran tahunan. Lesen untuk satu sekolah.</p></details>
+        <details><summary>Boleh guna di telefon?</summary><p>Boleh untuk kegunaan harian (contoh: rekod, imbas QR, laporan). Untuk pemasangan kali pertama dan isi data, lebih mudah guna komputer.</p></details>
+        <details><summary>Saya tak pandai IT. Boleh ke?</summary><p>Boleh. Setiap pembelian disertakan panduan PDF langkah demi langkah dan bantuan pemasangan percuma melalui WhatsApp. Jika perlu, kami boleh bantu melalui video call.</p></details>
         <details><summary>Perlu install apa-apa ke?</summary><p>Tak perlu. Semua sistem berjalan atas Google Workspace dan boleh dibuka terus dalam pelayar, sama ada di komputer atau telefon.</p></details>
         <details><summary>Boleh guna akaun DELIMa sekolah?</summary><p>Boleh. Sistem akan disetup dalam akaun Google pilihan anda, termasuk akaun DELIMa.</p></details>
         <details><summary>Macam mana kalau ada masalah lepas beli?</summary><p>Hubungi kami melalui WhatsApp. Kami bantu selesaikan masalah teknikal dan setup.</p></details>
@@ -151,7 +157,7 @@
       </div>
       <div>
         <h4>Jelajah</h4>
-        <ul><li><a href="production">Production — Design & Video</a></li><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="digital">Digital — Bahan untuk Cikgu</a></li><li><a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener">Portfolio penuh ↗</a></li></ul>
+        <ul><li><a href="production">Production — Design & Video</a></li><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="./#digital">Digital — Kandungan</a></li><li><a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener">Portfolio penuh ↗</a></li></ul>
       </div>
       <div>
         <h4>Hubungi</h4>
@@ -162,94 +168,6 @@
   </div>
 </footer>
 <script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
-<script>
-/* ===== SENARAI PRODUK — edit di sini sahaja =====
-   status: "sedia" | "bina" | "akan"
-   gambar: path screenshot, contoh "assets/smart-relief.png" (biar kosong = placeholder)
-   harga : contoh "RM 99" (biar kosong = "RM —"); hargaAsal: harga sebelum promo (dipotong)
-   galeri: senarai screenshot tambahan (klik untuk besarkan) */
-const PRODUK = [
-  {nama:"Sistem Auto Relief", kod:"07", demo:"demo-sistem.html?produk=07", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
-   gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
-   ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
-   ciri:["Aplikasi relief sendiri, bukan sekadar sheet","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
-  {nama:"Sistem Jadual Guru", kod:"06", demo:"demo-sistem.html?produk=06", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
-   gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_isi_data.jpg","assets/app_isi_tampal.jpg","assets/app_jadual_siap.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
-   ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
-   ciri:["Aplikasi berwarna: ringkasan, jadual & cetak","Isi data dalam aplikasi, boleh tampal dari Excel","PDF jadual kelas, guru & induk"]},
-  {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, pita:"JIMAT RM89",
-   gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
-   ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
-   ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
-  {nama:"One Page Report", kod:"05", demo:"demo-sistem.html?produk=05", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
-   gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
-   ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
-   ciri:["Pratonton A4 langsung + meter muat 1 muka surat","Sehingga 6 gambar, dipotong kemas automatik","5 tema warna, logo sekolah & rekod semua laporan"]},
-  {nama:"Slip Peperiksaan KotakSenni", kod:"DG-SLIP", slug:"slip-peperiksaan", kat:"Pentadbiran", status:"sedia", harga:"RM29.90",
-   gambar:"assets/app_slip_ringkasan.jpg", galeri:["assets/app_slip_ringkasan.jpg","assets/app_slip_import.jpg","assets/app_slip_cetak.jpg"], demo:"demo-slip-peperiksaan.html",
-   ringkas:"Urus keputusan peperiksaan ikut kelas. Import murid dan markah terus daripada Excel, kemudian cetak semua slip kelas sekali gus.",
-   ciri:["Import pukal fail Excel .xlsx ikut kelas","Analisis GPS, GPMP dan kadar lulus","Cetak slip A4 sekelas atau simpan sebagai PDF"]},
-  {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kod:"01", demo:"demo-sistem.html?produk=01", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
-   gambar:"assets/app_shs_rekod.jpg", galeri:["assets/app_shs_rekod.jpg","assets/app_shs_mobile.jpg","assets/app_shs_papan.jpg","assets/app_shs_profil.jpg","assets/pdf_shs_qr.jpg","assets/pdf_shs_surat.jpg","assets/pdf_shs_kelas.jpg"],
-   ringkas:"Guru imbas kad QR murid dengan telefon dan rekod merit atau demerit dalam beberapa saat. Surat amaran dan laporan sahsiah dijana automatik.",
-   ciri:["Kad QR unik setiap murid, sedia cetak","Tahap amaran automatik + surat amaran PDF","Maklum ibu bapa melalui WhatsApp","Laporan sahsiah individu, kelas & bulanan"]},
-  {nama:"Sistem Kokurikulum", kod:"02", demo:"demo-sistem.html?produk=02", kat:"Pentadbiran", status:"sedia", harga:"RM79", hargaAsal:"RM119",
-   gambar:"assets/app_kk_pajsk.jpg", galeri:["assets/app_kk_pajsk.jpg","assets/app_kk_hadir.jpg","assets/app_kk_unit.jpg","assets/app_kk_pecahan.jpg","assets/pdf_kk_pajsk.jpg","assets/pdf_kk_unit.jpg"],
-   ringkas:"Kehadiran perjumpaan, jawatan, pencapaian dan penilaian ahli dalam satu sistem. Anggaran skor PAJSK dikira automatik.",
-   ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Naik tingkatan automatik setiap tahun"]},
-  {nama:"e-Kawalan Bilik Darjah", kod:"03", demo:"demo-sistem.html?produk=03", kat:"Pentadbiran", status:"sedia", harga:"RM49", hargaAsal:"RM79",
-   gambar:"assets/app_kwl_rekod.jpg", galeri:["assets/app_kwl_rekod.jpg","assets/app_kwl_mobile.jpg","assets/app_kwl_hari.jpg","assets/pdf_kwl_buku.jpg","assets/pdf_kwl_harian.jpg"],
-   ringkas:"Buku kawalan kelas digital. Guru rekod masuk kelas, topik PdP dan murid tidak hadir terus dari telefon.",
-   ciri:["Jadual kawalan harian semua kelas","Buku kawalan mingguan PDF","Laporan kehadiran murid & rekod PdP guru"]},
-  {nama:"Tempahan Bilik Khas", kod:"04", demo:"demo-sistem.html?produk=04", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
-   gambar:"assets/app_tph_jadual.jpg", galeri:["assets/app_tph_jadual.jpg","assets/app_tph_tempah.jpg","assets/app_tph_mobile.jpg","assets/pdf_tph_jadual.jpg","assets/pdf_tph_laporan.jpg"],
-   ringkas:"Tempah makmal dan bilik khas tanpa pertindihan. Slot subjek teras dikunci setiap minggu supaya tidak diambil orang lain.",
-   ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]},
-  {nama:"Sistem Outing Asrama", kod:"09", demo:"demo-sistem.html?produk=09", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
-   gambar:"assets/app_otg_utama.jpg", galeri:["assets/app_otg_utama.jpg","assets/app_otg_mobile.jpg","assets/app_otg_kiosk.jpg","assets/app_otg_kawal.jpg","assets/app_otg_butiran.jpg","assets/pdf_otg_poster.jpg","assets/pdf_otg_kad.jpg","assets/pdf_otg_harian.jpg"],
-   ringkas:"Ibu bapa mohon outing melalui pautan tanpa log masuk, warden lulus dan maklumkan melalui WhatsApp. Pelajar rekod keluar dan balik di kiosk asrama.",
-   ciri:["Borang ibu bapa disahkan dengan no. telefon berdaftar","Kiosk keluar/balik dengan kad QR pelajar","Pelajar lewat balik dikesan automatik","Rekod harian, laporan bulanan & slip kebenaran PDF"]},
-  {nama:"Sistem Pelaporan Asrama", kod:"10", demo:"demo-sistem.html?produk=10", kat:"Asrama", status:"sedia", harga:"RM59", hargaAsal:"RM89",
-   gambar:"assets/app_asr_papan.jpg", galeri:["assets/app_asr_papan.jpg","assets/app_asr_mobile.jpg","assets/app_asr_harian.jpg","assets/app_asr_insiden.jpg","assets/app_asr_rondaan.jpg","assets/pdf_asr_harian.jpg","assets/pdf_asr_insiden.jpg","assets/pdf_asr_bulanan.jpg"],
-   ringkas:"Warden hantar laporan bertugas harian, laporan insiden bergambar dan rekod rondaan dari telefon. Ketua warden pantau dashboard dan sahkan laporan.",
-   ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
-  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, pita:"JIMAT RM79",
-   gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
-   ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
-   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat RM79 berbanding harga normal"]}
-];
-const LABEL={sedia:["Sedia dijual","s-sedia"],bina:["Dalam pembinaan","s-bina"],akan:["Akan datang","s-tidak"]};
-const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function lukis(kat){
-  const box=document.getElementById('senarai-produk');
-  box.innerHTML=PRODUK.filter(p=>kat==="Semua"||p.kat===kat).map(p=>{
-    const [lbl,cls]=LABEL[p.status]||LABEL.bina;
-    const gambar=p.gambar?`<img class="shot" src="${esc(p.gambar)}" alt="Paparan ${esc(p.nama)}" loading="lazy">`
-                         :`<div class="shot">[ Screenshot ${esc(p.nama)} ]</div>`;
-    const btn=p.status==="sedia"?(p.harga?"Beli":"Tanya"):"Daftar Minat";
-    const wa=(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:"https://wa.me/601126948623?text="+encodeURIComponent("Salam KotakSenni, saya berminat dengan "+p.nama);
-    const gal=(p.galeri||[]).length>1?`<div class="galeri-mini" role="group" aria-label="Contoh lain untuk ${esc(p.nama)}">${p.galeri.map((g,i)=>`<a href="${esc(g)}" data-preview aria-label="Lihat skrin ${i+1} ${esc(p.nama)}"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join("")}</div>`:"";
-    const gmb=p.gambar?`<a href="${esc(p.gambar)}" class="shot-btn" data-preview aria-label="Lihat contoh ${esc(p.nama)}">${gambar}<span>Lihat contoh</span></a>`:gambar;
-    return `<article class="kad${p.bundle?" kad-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?'<span class="pita">'+esc(p.pita||"JIMAT")+'</span>':""}${gmb}${gal}<div class="kad-isi">
-      <span class="status ${cls}">${lbl}</span><div class="kat">${esc(p.kat)}</div>
-      <h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
-      <ul class="ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-      <div class="kad-kaki"><div class="harga">${p.hargaAsal?`<s class="asal">${esc(p.hargaAsal)}</s> `:""}${esc(p.harga||"RM —")}<small>${p.harga?(p.hargaAsal?"harga pelancaran":"sekali bayar"):"harga akan dikemas kini"}</small></div>
-      ${p.demo?'<div class="kad-tindakan"><a class="btn btn-garis" href="'+esc(p.demo)+'">Cuba demo</a>':""}
-      <a href="${p.status==="sedia"?wa:"#hubungi"}" ${p.status==="sedia"?'target="_blank" rel="noopener"':""} class="btn btn-kuning">${btn}</a>${p.demo?"</div>":""}</div></div></article>`;
-  }).join("");
-}
-const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];
-const tapis=document.getElementById('tapis');
-tapis.innerHTML=kats.map((k,i)=>`<button role="tab" aria-selected="${i===0}">${k}</button>`).join("");
-tapis.addEventListener('click',e=>{
-  if(e.target.tagName!=="BUTTON")return;
-  tapis.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===e.target));
-  lukis(e.target.textContent);
-});
-lukis("Semua");
-</script>
-<script src="pratonton.js?v=20261203d" defer></script>
+<script src="produk.js?v=20261208"></script>
 </body>
 </html>

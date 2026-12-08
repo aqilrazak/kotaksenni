@@ -1,0 +1,88 @@
+const PRODUK = [
+  {nama:"Sistem Auto Relief", kod:"07", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
+   gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
+   ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
+   ciri:["Aplikasi relief sendiri, bukan sekadar sheet","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
+  {nama:"Sistem Jadual Guru", kod:"06", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
+   gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_isi_data.jpg","assets/app_isi_tampal.jpg","assets/app_jadual_siap.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
+   ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
+   ciri:["Aplikasi berwarna: ringkasan, jadual & cetak","Isi data dalam aplikasi, boleh tampal dari Excel","PDF jadual kelas, guru & induk"]},
+  {nama:"Bundle Jadual + Relief", kod:"08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, pita:"JIMAT RM89",
+   gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
+   ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
+   ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
+  {nama:"One Page Report", kod:"05", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
+   gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
+   ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
+   ciri:["Pratonton A4 langsung + meter muat 1 muka surat","Sehingga 6 gambar, dipotong kemas automatik","5 tema warna, logo sekolah & rekod semua laporan"]},
+  {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kod:"01", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+   gambar:"assets/app_shs_rekod.jpg", galeri:["assets/app_shs_rekod.jpg","assets/app_shs_mobile.jpg","assets/app_shs_papan.jpg","assets/app_shs_profil.jpg","assets/pdf_shs_qr.jpg","assets/pdf_shs_surat.jpg","assets/pdf_shs_kelas.jpg"],
+   ringkas:"Guru imbas kad QR murid dengan telefon dan rekod merit atau demerit dalam beberapa saat. Surat amaran dan laporan sahsiah dijana automatik.",
+   ciri:["Kad QR unik setiap murid, sedia cetak","Tahap amaran automatik + surat amaran PDF","Maklum ibu bapa melalui WhatsApp","Laporan sahsiah individu, kelas & bulanan"]},
+  {nama:"Sistem Kokurikulum", kod:"02", kat:"Pentadbiran", status:"sedia", harga:"RM79", hargaAsal:"RM119",
+   gambar:"assets/app_kk_pajsk.jpg", galeri:["assets/app_kk_pajsk.jpg","assets/app_kk_hadir.jpg","assets/app_kk_unit.jpg","assets/app_kk_pecahan.jpg","assets/pdf_kk_pajsk.jpg","assets/pdf_kk_unit.jpg"],
+   ringkas:"Kehadiran perjumpaan, jawatan, pencapaian dan penilaian ahli dalam satu sistem. Anggaran skor PAJSK dikira automatik.",
+   ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Naik tingkatan automatik setiap tahun"]},
+  {nama:"e-Kawalan Bilik Darjah", kod:"03", kat:"Pentadbiran", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+   gambar:"assets/app_kwl_rekod.jpg", galeri:["assets/app_kwl_rekod.jpg","assets/app_kwl_mobile.jpg","assets/app_kwl_hari.jpg","assets/pdf_kwl_buku.jpg","assets/pdf_kwl_harian.jpg"],
+   ringkas:"Buku kawalan kelas digital. Guru rekod masuk kelas, topik PdP dan murid tidak hadir terus dari telefon.",
+   ciri:["Jadual kawalan harian semua kelas","Buku kawalan mingguan PDF","Laporan kehadiran murid & rekod PdP guru"]},
+  {nama:"Tempahan Bilik Khas", kod:"04", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
+   gambar:"assets/app_tph_jadual.jpg", galeri:["assets/app_tph_jadual.jpg","assets/app_tph_tempah.jpg","assets/app_tph_mobile.jpg","assets/pdf_tph_jadual.jpg","assets/pdf_tph_laporan.jpg"],
+   ringkas:"Tempah makmal dan bilik khas tanpa pertindihan. Slot subjek teras dikunci setiap minggu supaya tidak diambil orang lain.",
+   ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]},
+  {nama:"Sistem Outing Asrama", kod:"09", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+   gambar:"assets/app_otg_utama.jpg", galeri:["assets/app_otg_utama.jpg","assets/app_otg_mobile.jpg","assets/app_otg_kiosk.jpg","assets/app_otg_kawal.jpg","assets/app_otg_butiran.jpg","assets/pdf_otg_poster.jpg","assets/pdf_otg_kad.jpg","assets/pdf_otg_harian.jpg"],
+   ringkas:"Ibu bapa mohon outing melalui pautan tanpa log masuk, warden lulus dan maklumkan melalui WhatsApp. Pelajar rekod keluar dan balik di kiosk asrama.",
+   ciri:["Borang ibu bapa disahkan dengan no. telefon berdaftar","Kiosk keluar/balik dengan kad QR pelajar","Pelajar lewat balik dikesan automatik","Rekod harian, laporan bulanan & slip kebenaran PDF"]},
+  {nama:"Sistem Pelaporan Asrama", kod:"10", kat:"Asrama", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+   gambar:"assets/app_asr_papan.jpg", galeri:["assets/app_asr_papan.jpg","assets/app_asr_mobile.jpg","assets/app_asr_harian.jpg","assets/app_asr_insiden.jpg","assets/app_asr_rondaan.jpg","assets/pdf_asr_harian.jpg","assets/pdf_asr_insiden.jpg","assets/pdf_asr_bulanan.jpg"],
+   ringkas:"Warden hantar laporan bertugas harian, laporan insiden bergambar dan rekod rondaan dari telefon. Ketua warden pantau dashboard dan sahkan laporan.",
+   ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
+  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, pita:"JIMAT RM79",
+   gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
+   ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
+   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat RM79 berbanding harga normal"]}
+];
+const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
+const WA="601126948623";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const urlBeli=p=>(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
+const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+function kadHTML(p,i){
+  return `<article class="pk${p.bundle?" pk-bundle":""}">${p.bundle?`<span class="pk-pita">${esc(p.pita||"JIMAT")}</span>`:""}
+  <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(p.gambar)}" alt="" loading="lazy"></button>
+  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
+  <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
+  <div class="pk-btn"><button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button><a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
+}
+function lukisProduk(kat){
+  const box=document.getElementById('senarai-produk'); if(!box)return;
+  box.innerHTML=PRODUK.map((p,i)=>(kat==="Semua"||!kat||p.kat===kat)?kadHTML(p,i):"").join("");
+}
+function bukaProduk(i){
+  const p=PRODUK[i],m=document.getElementById('pk-modal');
+  m.querySelector('.pkm-isi').innerHTML=`<div class="pkm-gal">${(p.galeri||[p.gambar]).map(g=>`<img src="${esc(g)}" alt="Screenshot ${esc(p.nama)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join("")}</div>
+  <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
+  <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
+  <ul class="pkm-ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+  <ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
+  <div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b><small>harga pelancaran</small></div>
+  <a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya nak tanya tentang "+p.nama)}" target="_blank" rel="noopener">Tanya</a>
+  <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div>`;
+  m.hidden=false; document.body.style.overflow="hidden"; m.querySelector('.pkm-tutup').focus();
+}
+function tutupProduk(){document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.insertAdjacentHTML('beforeend',`<div id="pk-modal" class="pkm" hidden onclick="if(event.target===this)tutupProduk()"><div class="pkm-kotak" role="dialog" aria-modal="true"><button type="button" class="pkm-tutup" onclick="tutupProduk()" aria-label="Tutup">✕</button><div class="pkm-isi"></div></div></div>
+  <a class="wa-apung" href="${waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah")}" target="_blank" rel="noopener" aria-label="WhatsApp KotakSenni"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>`);
+  const tapis=document.getElementById('tapis');
+  if(tapis){
+    const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];
+    tapis.innerHTML=kats.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===0}">${k} <small>${k==="Semua"?PRODUK.length:PRODUK.filter(p=>p.kat===k).length}</small></button>`).join("");
+    tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(kats[[...tapis.children].indexOf(b)]);});
+  }
+  lukisProduk("Semua");
+  const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id); if(i>=0)bukaProduk(i);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupProduk();});
