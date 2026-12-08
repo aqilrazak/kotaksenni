@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     tapis.innerHTML=kats.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===0}">${k} <small>${k==="Semua"?PRODUK.length:PRODUK.filter(p=>p.kat===k).length}</small></button>`).join("");
     tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(kats[[...tapis.children].indexOf(b)]);});
   }
+  const setHdr=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hdr',(h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px');};setHdr();addEventListener('resize',setHdr);
   lukisProduk("Semua");
   const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id); if(i>=0)bukaProduk(i);}
 });
