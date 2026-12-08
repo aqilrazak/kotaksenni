@@ -53,3 +53,4 @@ body:has(.pkm:not([hidden])) .wa-apung{display:none}
 .pk-grid{padding-bottom:8px}
 body{padding-bottom:70px}
 .pkm-demo{display:block;text-align:center;background:var(--hitam);color:var(--kuning);font-weight:700;border-radius:12px;padding:12px;margin:12px 0}
+.lembaran-pautan{margin-top:14px;font-size:14px}.lembaran-pautan a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
