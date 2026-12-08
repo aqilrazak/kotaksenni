@@ -58,7 +58,7 @@ function kadHTML(p,i){
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(p.gambar)}" alt="" loading="lazy"></button>
   <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
-  <div class="pk-btn"><button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button><a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
+  <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
 }
 function lukisProduk(kat){
   const box=document.getElementById('senarai-produk'); if(!box)return;
