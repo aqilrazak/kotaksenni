@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Pinjaman Aset", kod:"13", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+   gambar:"assets/app_pjm_utama.jpg", galeri:["assets/app_pjm_utama.jpg"],
+   ringkas:"Pinjam dan pulang projektor, kamera dan peralatan sekolah dengan kod QR. Tahu siapa pinjam apa, dan siapa yang lewat pulang.",
+   ciri:["Kod QR pada setiap aset: imbas, masukkan PIN, terus pinjam atau pulang","Senarai lewat pulang (merah) dengan butang peringatan WhatsApp","Log penuh pinjaman + laporan PDF bulanan dan label QR siap cetak"]},
   {nama:"Sistem Auto Relief", kod:"07", demo:"demo-sistem.html?produk=07", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
    gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
    ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
