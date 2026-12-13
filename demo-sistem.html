@@ -38,7 +38,8 @@ const names={
  '14':['Sistem Agihan Tugas Guru','Agih jawatan kepada guru dan lihat beban tugas setiap guru secara automatik.','tugas'],
  '15':['Sistem PIBG Digital','Rekod bayaran yuran PIBG, sahkan resit dan lihat kutipan mengikut kelas.','pibg'],
  '16':['Sistem Kehadiran Program & Sijil','Daftar masuk peserta, semak senarai hadir, terbitkan sijil dan muat turun sijil ikut IC atau no. murid.','hadir'],
- '17':['Sistem Bilik Peperiksaan','Susun tempat duduk calon, agih pengawas dengan adil dan semak jadual mengawas sendiri.','periksa']
+ '17':['Sistem Bilik Peperiksaan','Susun tempat duduk calon, agih pengawas dengan adil dan semak jadual mengawas sendiri.','periksa'],
+ '18':['Sistem Rekod Perkembangan Murid','Lihat murid yang perlu perhatian, catat perkembangan, isi markah dan cetak profil untuk Temu Waris.','perkembangan']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -94,6 +95,10 @@ function createState(){
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
   tugas:{jawatan:[['J01','Setiausaha Kurikulum','Kurikulum',5],['J02','Ketua Panitia Sains','Kurikulum',4],['J03','Guru Kelas','HEM',3],['J04','Penyelaras SPBT','HEM',4],['J05','Setiausaha Sukan','Kokurikulum',4],['J06','Penasihat Kelab Robotik','Kokurikulum',2],['J07','Penyelaras Data','Pentadbiran',5],['J08','Ketua Bidang Teknik','Kurikulum',5]],agih:{J01:'G01',J03:'G02',J05:'G02'}},
+  perkembangan:{pilih:'P3',murid:[
+    {id:'P1',nama:'Alya Hana',penjaga:'Puan Salmah (Ibu)',markah:[72,75,78],hadir:96,nota:[{kat:'Kokurikulum',jenis:'Positif',teks:'Johan pidato peringkat daerah.',susulan:''}]},
+    {id:'P2',nama:'Mei Lin',penjaga:'Encik Tan (Bapa)',markah:[64,66,69],hadir:92,nota:[]},
+    {id:'P3',nama:'Haris Daniel',penjaga:'Encik Kamal (Bapa)',markah:[71,64,48],hadir:78,nota:[{kat:'Sahsiah',jenis:'Negatif',teks:'Tidur di dalam kelas, kelihatan letih.',susulan:'Jumpa kaunselor'},{kat:'Akademik',jenis:'Negatif',teks:'Kerja kursus belum dihantar.',susulan:'Tempoh seminggu'},{kat:'Kehadiran',jenis:'Negatif',teks:'Lewat tiga hari berturut-turut.',susulan:'Hubungi penjaga'}]}]},
   periksa:{susun:false,agih:false,saya:'Cikgu Hana'},
   hadir:{buka:true,terbit:false,semak:'',lihat:null,peserta:[{nama:'ALYA HANA',no:'100101120001',kum:'1 Amanah',kat:'Murid',masa:'07:52'},{nama:'HARIS DANIEL',no:'100305120002',kum:'1 Amanah',kat:'Murid',masa:'07:55'},{nama:'CIKGU RIZAL',no:'850912125511',kum:'SMK Contoh',kat:'Guru',masa:'08:01'}]},
   pibg:{bayar:[{id:'p1',murid:'Alya Hana',kelas:'1 Amanah',jumlah:50,status:'Disahkan'},{id:'p2',murid:'Haris Daniel',kelas:'1 Amanah',jumlah:50,status:'Menunggu semakan'}],ahli:[['Alya Hana','1 Amanah'],['Haris Daniel','1 Amanah'],['Mei Lin','1 Bestari'],['Arjun Kumar','1 Bestari'],['Siti Aisyah','2 Amanah']]}
@@ -648,6 +653,33 @@ modules.periksa=()=>{
 handlers['pe-susun']=()=>{state.periksa.susun=true;render();show('20 calon disusun, tiada rakan sekelas bersebelahan.');};
 handlers['pe-agih']=()=>{state.periksa.agih=true;render();show('Jadual pengawas diagih.');};
 submissions.periksa=data=>{state.periksa.saya=get(data,'saya');show();render();};
+/* ===== Rekod Perkembangan Murid (contoh ringkas) ===== */
+const pkUjian=['Ujian 1','Pertengahan Tahun','Ujian 2'];
+function pkAmaran(m){
+ const a=[],n=m.markah.length,beza=n>1?m.markah[n-1]-m.markah[n-2]:0,neg=m.nota.filter(x=>x.jenis==='Negatif').length;
+ if(beza<=-10)a.push('Markah turun '+(-beza));
+ if(m.hadir<85)a.push('Kehadiran '+m.hadir+'%');
+ if(neg>=3)a.push(neg+' catatan negatif');
+ return a;
+}
+function pkGraf(v){
+ const x=i=>v.length<2?200:40+i*320/(v.length-1),y=n=>130-n*1.1;
+ return '<svg viewBox="0 0 400 160" style="width:100%;max-width:560px" role="img" aria-label="Graf trend markah"><polyline fill="none" stroke="#E0A800" stroke-width="3" points="'+v.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>'+
+  v.map((n,i)=>'<circle cx="'+x(i)+'" cy="'+y(n)+'" r="5" fill="'+(i&&n<v[i-1]?'#C53030':'#231F20')+'"/><text x="'+x(i)+'" y="'+(y(n)-9)+'" text-anchor="middle" font-size="12" font-weight="bold">'+n+'</text><text x="'+x(i)+'" y="152" text-anchor="middle" font-size="10">'+attr(pkUjian[i]??'Ujian '+(i+1))+'</text>').join('')+'</svg>';
+}
+modules.perkembangan=()=>{
+ const s=state.perkembangan,m=s.murid.find(x=>x.id===s.pilih),a=pkAmaran(m);
+ return rowMetrics(metric('Murid',s.murid.length),metric('Perlu perhatian',s.murid.filter(x=>pkAmaran(x).length).length),metric('Catatan',s.murid.reduce((n,x)=>n+x.nota.length,0)))+'<div class="stack">'+
+ card('1. Senarai murid',displayRows(['Nama','Purata','Kehadiran','Amaran',''],s.murid.map(x=>[attr(x.nama),attr(x.markah.at(-1)),attr(x.hadir+'%'),pkAmaran(x).map(t=>pill(t,'warn')).join(' ')||'-','<button type="button" class="button alt small no-print" data-action="pk-buka" data-id="'+x.id+'">Buka</button>'])))+
+ card('2. Profil: '+attr(m.nama),'<p>Kelas 4 Amanah · Penjaga: '+attr(m.penjaga)+'</p>'+(a.length?'<p><b>Perlu perhatian:</b> '+a.map(attr).join(' · ')+'</p>':'')+pkGraf(m.markah)+
+  displayRows(['Kategori','Jenis','Catatan','Tindakan susulan'],m.nota.map(n=>[attr(n.kat),attr(n.jenis),attr(n.teks),attr(n.susulan||'-')]))+actions(print()))+
+ '<div class="columns">'+card('3. Catat perkembangan',form('pk-nota',fields(select('Kategori','kat',['Akademik','Sahsiah','Kesihatan','Kokurikulum','Kehadiran'],'Akademik'),select('Jenis','jenis',['Positif','Negatif','Makluman'],'Positif'),input('Catatan','teks','Aktif menjawab dalam kelas.'),input('Tindakan susulan','susulan','','text','maxlength="125"'))+actions(submit('Simpan catatan'))),'form-card')+
+ card('4. Markah ujian baharu',form('pk-markah',fields(input('Purata markah (0-100)','markah','60','number','required min="0" max="100"'))+actions(submit('Simpan markah')))+help('Graf dan amaran dikemas kini terus.'),'form-card')+'</div></div>';
+};
+const pkDipilih=()=>state.perkembangan.murid.find(x=>x.id===state.perkembangan.pilih);
+handlers['pk-buka']=clicked=>{state.perkembangan.pilih=clicked.dataset.id;show();render();};
+submissions['pk-nota']=data=>{const teks=get(data,'teks');mustText(teks,'Tulis catatan.');pkDipilih().nota.unshift({kat:get(data,'kat'),jenis:get(data,'jenis'),teks,susulan:get(data,'susulan')});render();show('Catatan disimpan.');};
+submissions['pk-markah']=data=>{const n=Number(get(data,'markah'));must(get(data,'markah')!==''&&n>=0&&n<=100,'Markah mesti 0 hingga 100.');const m=pkDipilih();if(m.markah.length>=4)m.markah.pop();m.markah.push(n);render();show('Markah disimpan.');};
 render();
 if(product)listen();
 </script>

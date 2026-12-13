@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Rekod Perkembangan Murid", kod:"18", demo:"demo-sistem.html?produk=18", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+   gambar:"assets/app_prk_profil.jpg", galeri:["assets/app_prk_profil.jpg","assets/app_prk_papan.jpg","assets/app_prk_catat.jpg","assets/app_prk_pdf.jpg"],
+   ringkas:"Profil, catatan dan markah setiap murid di satu tempat. Amaran automatik bila markah jatuh atau kehadiran rendah, dan PDF siap untuk Hari Temu Waris.",
+   ciri:["Profil murid: kelas, penjaga dan maklumat kesihatan","Catatan akademik, sahsiah, kesihatan, kokurikulum dan kehadiran dengan tindakan susulan","Graf trend markah setiap murid","Amaran automatik: markah menurun, kehadiran rendah, banyak catatan negatif","PDF profil individu untuk Temu Waris dan laporan ringkas kelas"]},
   {nama:"Sistem Bilik Peperiksaan", kod:"17", demo:"demo-sistem.html?produk=17", kat:"Pentadbiran", status:"sedia", harga:"RM49",
    gambar:"assets/app_bp_duduk.jpg", galeri:["assets/app_bp_duduk.jpg","assets/app_bp_awas.jpg","assets/app_bp_saya.jpg","assets/app_bp_pdf.jpg"],
    ringkas:"Susunan tempat duduk calon dan jadual pengawas dijana automatik. Pelan bilik, label meja dan senarai kehadiran siap cetak.",
