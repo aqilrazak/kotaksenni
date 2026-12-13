@@ -1,13 +1,13 @@
 const PRODUK = [
-  {nama:"Sistem PIBG Digital", kod:"15", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem PIBG Digital", kod:"15", demo:"demo-sistem.html?produk=15", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
    gambar:"assets/app_pbg_papan.jpg", galeri:["assets/app_pbg_papan.jpg","assets/app_pbg_semakan.jpg","assets/app_pbg_kelas.jpg","assets/app_pbg_ibu.jpg","assets/app_pbg_memo.jpg","assets/app_pbg_mesyuarat.jpg","assets/app_pbg_hadir.jpg","assets/app_pbg_laporan.jpg"],
    ringkas:"Kutip yuran dan sumbangan PIBG tanpa buku resit. Ibu bapa bayar melalui QR DuitNow, bendahari sahkan, resit PDF terus dijana. Siap dengan e-Memo, e-Consent dan mesyuarat.",
    ciri:["Portal ibu bapa: masuk guna no. telefon, bayar melalui QR DuitNow dan muat naik resit","Bendahari sahkan bayaran, resit rasmi PDF bernombor dijana automatik","Senarai bayaran ikut kelas + peringatan WhatsApp satu klik kepada yang belum bayar","e-Memo dan e-Consent: ibu bapa setuju atau tidak setuju bagi setiap anak","Mesyuarat: kehadiran imbas QR, undian satu orang satu undi, minit PDF","Laporan kutipan PDF dengan senarai tunggakan"]},
-  {nama:"Sistem Agihan Tugas Guru", kod:"14", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem Agihan Tugas Guru", kod:"14", demo:"demo-sistem.html?produk=14", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
    gambar:"assets/app_agh_dashboard.jpg", galeri:["assets/app_agh_dashboard.jpg","assets/app_agh_agihan.jpg","assets/app_agh_cadang.jpg","assets/pdf_agh_senarai.jpg","assets/pdf_agh_slip.jpg","assets/pdf_agh_dashboard.jpg"],
    ringkas:"Agih jawatan dan tugas guru dengan adil. Cadangan automatik ikut beban terendah, dashboard sedia untuk mesyuarat, dan slip tugas PDF setiap guru.",
    ciri:["Lebih 140 jawatan sekolah siap diisi mengikut unit, lengkap dengan skor beban","Cadangan automatik: agih jawatan kepada guru yang bebannya paling ringan","Tahap beban setiap guru (Ringan, Sederhana, Tinggi, Sangat Tinggi) dan dashboard mesyuarat","PDF senarai agihan, slip tugas setiap guru dan laporan dashboard; guru semak tugas sendiri dengan PIN"]},
-  {nama:"Sistem Pinjaman Aset", kod:"13", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+  {nama:"Sistem Pinjaman Aset", kod:"13", demo:"demo-sistem.html?produk=13", kat:"Pentadbiran", status:"sedia", harga:"RM39",
    gambar:"assets/app_pjm_utama.jpg", galeri:["assets/app_pjm_utama.jpg"],
    ringkas:"Pinjam dan pulang projektor, kamera dan peralatan sekolah dengan kod QR. Tahu siapa pinjam apa, dan siapa yang lewat pulang.",
    ciri:["Kod QR pada setiap aset: imbas, masukkan PIN, terus pinjam atau pulang","Senarai lewat pulang (merah) dengan butang peringatan WhatsApp","Log penuh pinjaman + laporan PDF bulanan dan label QR siap cetak"]},
@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const setHdr=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hdr',(h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px');};setHdr();addEventListener('resize',setHdr);
   lukisProduk("Semua");
+  document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=PRODUK.length);
   const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id||p.slug===id); if(i>=0)bukaProduk(i);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupProduk();});

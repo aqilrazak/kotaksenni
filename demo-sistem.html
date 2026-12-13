@@ -33,7 +33,10 @@ const names={
  '08':['Bundle Jadual + Relief','Jana jadual dahulu, kemudian gunakan jadual itu untuk agihan relief.','jadual','relief'],
  '09':['Sistem Outing Asrama','Cuba aliran penjaga, warden dan kiosk untuk permohonan keluar masuk pelajar.','outing'],
  '10':['Sistem Pelaporan Asrama','Isi laporan bertugas, insiden atau rondaan dan semak sebagai ketua warden.','asrama'],
- '11':['Bundle Asrama (Outing + Pelaporan)','Cuba proses outing dan pelaporan warden dalam satu sesi.','outing','asrama']
+ '11':['Bundle Asrama (Outing + Pelaporan)','Cuba proses outing dan pelaporan warden dalam satu sesi.','outing','asrama'],
+ '13':['Sistem Pinjaman Aset','Pinjam dan pulang aset sekolah dengan PIN. Lihat aset yang lewat dipulangkan.','aset'],
+ '14':['Sistem Agihan Tugas Guru','Agih jawatan kepada guru dan lihat beban tugas setiap guru secara automatik.','tugas'],
+ '15':['Sistem PIBG Digital','Rekod bayaran yuran PIBG, sahkan resit dan lihat kutipan mengikut kelas.','pibg']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -86,7 +89,10 @@ function createState(){
   kawalan:{className:'1 Amanah',date:dateDemo,type:'PdP biasa',filter:'Semua rekod',records:[]},
   tempahan:{room:'Makmal Komputer',date:dateDemo,month:'2027-01',bookings:[{id:'kunci',room:'Makmal Komputer',date:dateDemo,start:'08:00',end:'09:00',note:'ASK 2 Amanah',locked:true}]},
   outing:{role:'Penjaga',records:[],kioskTime:'11:40'},
-  asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]}
+  asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
+  aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
+  tugas:{jawatan:[['J01','Setiausaha Kurikulum','Kurikulum',5],['J02','Ketua Panitia Sains','Kurikulum',4],['J03','Guru Kelas','HEM',3],['J04','Penyelaras SPBT','HEM',4],['J05','Setiausaha Sukan','Kokurikulum',4],['J06','Penasihat Kelab Robotik','Kokurikulum',2],['J07','Penyelaras Data','Pentadbiran',5],['J08','Ketua Bidang Teknik','Kurikulum',5]],agih:{J01:'G01',J03:'G02',J05:'G02'}},
+  pibg:{bayar:[{id:'p1',murid:'Alya Hana',kelas:'1 Amanah',jumlah:50,status:'Disahkan'},{id:'p2',murid:'Haris Daniel',kelas:'1 Amanah',jumlah:50,status:'Menunggu semakan'}],ahli:[['Alya Hana','1 Amanah'],['Haris Daniel','1 Amanah'],['Mei Lin','1 Bestari'],['Arjun Kumar','1 Bestari'],['Siti Aisyah','2 Amanah']]}
  };
 }
 const makeId=()=>crypto.randomUUID();
@@ -534,6 +540,62 @@ handlers['asrama-approve']=clicked=>{
  must(s.role==='Ketua Warden'&&r?.status==='Menunggu semakan','Laporan ini tidak boleh disahkan.');
  r.status='Disahkan';render();show('Laporan disahkan.');
 };
+
+/* ===== Pinjaman Aset ===== */
+modules.aset=()=>{
+ const s=state.aset,ada=s.items.filter(i=>i.status==='Ada');
+ const lewat=s.items.filter(i=>i.status==='Dipinjam'&&i.pulang<dateDemo).length;
+ return rowMetrics(metric('Jumlah aset',s.items.length),metric('Sedang dipinjam',s.items.length-ada.length),metric('Lewat dipulangkan',lewat))+'<div class="columns">'+
+ card('Pinjam aset',form('aset',fields(select('Aset','kod',ada.map(i=>[i.kod,i.kod+' · '+i.nama]),''),select('Guru','guru',namesGuru,'G01'),input('Tarikh pulang','pulang','2027-01-15','date','required'),input('PIN guru','pin','','password','required maxlength="6" placeholder="Demo: 1234"'))+actions(submit('Sahkan pinjaman')))+help('Dalam sistem sebenar, guru juga boleh imbas QR pada aset.'),'form-card')+
+ card('Senarai aset',displayRows(['Aset','Status','Tindakan'],s.items.map(i=>[attr(i.kod+' · '+i.nama),
+  i.status==='Ada'?pill('Ada','good'):pill(i.pulang<dateDemo?'LEWAT · '+i.oleh:'Dipinjam · '+i.oleh,i.pulang<dateDemo?'bad':'warn')+'<br><small>Pulang: '+attr(i.pulang)+'</small>',
+  i.status==='Ada'?'':'<button type="button" class="button alt small no-print" data-action="aset-pulang" data-id="'+i.kod+'">Pulangkan</button>']))+
+  (s.log.length?help('Log: '+s.log.join(' · ')):'')+actions(print()))+'</div>';
+};
+submissions.aset=data=>{
+ const kod=get(data,'kod'),pin=get(data,'pin'),pulang=get(data,'pulang');
+ must(kod,'Tiada aset yang boleh dipinjam.');must(pin==='1234','PIN salah. Untuk demo, guna 1234.');must(validDate(pulang)&&pulang>=dateDemo,'Tarikh pulang tidak sah.');
+ const i=state.aset.items.find(x=>x.kod===kod);Object.assign(i,{status:'Dipinjam',oleh:teacherName(get(data,'guru')),pulang});
+ state.aset.log.unshift(i.nama+' dipinjam oleh '+i.oleh);render();show('Pinjaman direkodkan.');
+};
+handlers['aset-pulang']=clicked=>{const i=state.aset.items.find(x=>x.kod===clicked.dataset.id);state.aset.log.unshift(i.nama+' dipulangkan');Object.assign(i,{status:'Ada',oleh:'',pulang:''});render();show('Aset dipulangkan.');};
+
+/* ===== Agihan Tugas Guru ===== */
+const tahap=n=>n>=10?['Sangat tinggi','bad']:n>=7?['Tinggi','warn']:n>=4?['Sederhana','']:['Ringan','good'];
+modules.tugas=()=>{
+ const s=state.tugas,beban={};scenarios.guru.forEach(g=>beban[g.kod]=0);
+ s.jawatan.forEach(([k,,,skor])=>{if(s.agih[k])beban[s.agih[k]]+=skor;});
+ const kosong=s.jawatan.filter(j=>!s.agih[j[0]]);
+ const vals=Object.values(beban),purata=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+ return rowMetrics(metric('Jumlah guru',vals.length),metric('Purata skor',purata),metric('Jawatan belum diisi',kosong.length))+'<div class="columns">'+
+ card('Agih jawatan',displayRows(['Jawatan','Unit / skor','Guru'],s.jawatan.map(([k,n,u,sk])=>[attr(n),attr(u)+' · '+sk,
+  '<select class="no-print" id="tugas-'+k+'" data-k="'+k+'"><option value="">— Belum diisi —</option>'+options(namesGuru,s.agih[k]||'')+'</select>']))+
+  actions('<button type="button" class="button" data-action="tugas-auto">Cadangan automatik</button>'),'form-card')+
+ card('Beban guru',displayRows(['Guru','Skor','Tahap'],scenarios.guru.map(g=>{const t=tahap(beban[g.kod]);return [attr(g.nama),String(beban[g.kod]),pill(t[0],t[1])];}))+actions(print()))+'</div>';
+};
+content.addEventListener('change',e=>{const k=e.target.dataset?.k;if(product&&k&&state.tugas){if(e.target.value)state.tugas.agih[k]=e.target.value;else delete state.tugas.agih[k];render();show('Agihan dikemas kini.');}});
+handlers['tugas-auto']=()=>{
+ const s=state.tugas,beban={};scenarios.guru.forEach(g=>beban[g.kod]=0);
+ s.jawatan.forEach(([k,,,sk])=>{if(s.agih[k])beban[s.agih[k]]+=sk;});
+ let n=0;s.jawatan.filter(j=>!s.agih[j[0]]).sort((a,b)=>b[3]-a[3]).forEach(([k,,,sk])=>{const g=Object.keys(beban).sort((a,b)=>beban[a]-beban[b])[0];s.agih[k]=g;beban[g]+=sk;n++;});
+ render();show(n?n+' jawatan diagih kepada guru paling ringan beban.':'Semua jawatan sudah diisi.');
+};
+
+/* ===== PIBG Digital ===== */
+modules.pibg=()=>{
+ const s=state.pibg,sah=s.bayar.filter(b=>b.status==='Disahkan');
+ const kutipan=sah.reduce((a,b)=>a+b.jumlah,0),sudah=new Set(sah.map(b=>b.murid));
+ return rowMetrics(metric('Kutipan disahkan','RM'+kutipan.toFixed(2)),metric('Menunggu semakan',s.bayar.length-sah.length),metric('Belum bayar',s.ahli.filter(a=>!sudah.has(a[0])).length))+'<div class="columns">'+
+ card('Ibu bapa: bayar yuran',form('pibg',fields(select('Anak','murid',s.ahli.map(a=>[a[0],a[0]+' · '+a[1]]),'Mei Lin'),input('Jumlah (RM)','jumlah','50','number','required min="1"'),field('Resit bayaran','<input type="file" accept="image/*" name="resit">'))+actions(submit('Hantar bayaran')))+help('Resit dimuat naik selepas imbas QR DuitNow sekolah.'),'form-card')+
+ card('Bendahari: semakan',displayRows(['Murid','Jumlah','Status'],s.bayar.map(b=>[attr(b.murid+' · '+b.kelas),'RM'+b.jumlah,
+  b.status==='Disahkan'?pill('Disahkan · resit dijana','good'):pill('Menunggu','warn')+' <button type="button" class="button alt small no-print" data-action="pibg-sah" data-id="'+b.id+'">Sahkan</button>']))+
+  help('Belum bayar: '+(s.ahli.filter(a=>!sudah.has(a[0])).map(a=>a[0]).join(', ')||'tiada'))+actions(print()))+'</div>';
+};
+submissions.pibg=data=>{
+ const m=get(data,'murid'),j=Number(get(data,'jumlah'));must(j>0,'Masukkan jumlah bayaran.');
+ const a=state.pibg.ahli.find(x=>x[0]===m);state.pibg.bayar.push({id:makeId(),murid:m,kelas:a[1],jumlah:j,status:'Menunggu semakan'});render();show('Bayaran dihantar. Bendahari akan menyemak.');
+};
+handlers['pibg-sah']=clicked=>{const b=state.pibg.bayar.find(x=>x.id===clicked.dataset.id);b.status='Disahkan';render();show('Bayaran disahkan. Resit PDF dijana dan dihantar kepada ibu bapa.');};
 render();
 if(product)listen();
 </script>
