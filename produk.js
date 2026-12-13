@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Bilik Peperiksaan", kod:"17", demo:"demo-sistem.html?produk=17", kat:"Pentadbiran", status:"sedia", harga:"RM49",
+   gambar:"assets/app_bp_duduk.jpg", galeri:["assets/app_bp_duduk.jpg","assets/app_bp_awas.jpg","assets/app_bp_saya.jpg","assets/app_bp_pdf.jpg"],
+   ringkas:"Susunan tempat duduk calon dan jadual pengawas dijana automatik. Pelan bilik, label meja dan senarai kehadiran siap cetak.",
+   ciri:["Susun tempat duduk ikut angka giliran; kelas diselang-seli","Jadual pengawas adil: tiada pertindihan, guru tidak awas subjek sendiri","PDF pelan tempat duduk setiap bilik dan label meja","PDF jadual pengawas dan senarai kehadiran calon","Guru semak jadual mengawas sendiri dengan PIN"]},
   {nama:"Sistem Kehadiran Program & Sijil", kod:"16", demo:"demo-sistem.html?produk=16", kat:"Pentadbiran", status:"sedia", harga:"RM29",
    gambar:"assets/app_hdr_program.jpg", galeri:["assets/app_hdr_program.jpg","assets/app_hdr_senarai.jpg","assets/app_hdr_daftar.jpg","assets/app_hdr_sijil.jpg"],
    ringkas:"Peserta imbas QR untuk daftar hadir, sijil PDF dijana automatik dan boleh dihantar ke emel. Tiada lagi kertas kehadiran dan taip nama satu per satu.",
