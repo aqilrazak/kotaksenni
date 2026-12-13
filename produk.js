@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Kehadiran Program & Sijil", kod:"16", demo:"demo-sistem.html?produk=16", kat:"Pentadbiran", status:"sedia", harga:"RM29",
+   gambar:"assets/app_hdr_program.jpg", galeri:["assets/app_hdr_program.jpg","assets/app_hdr_senarai.jpg","assets/app_hdr_daftar.jpg","assets/app_hdr_sijil.jpg"],
+   ringkas:"Peserta imbas QR untuk daftar hadir, sijil PDF dijana automatik dan boleh dihantar ke emel. Tiada lagi kertas kehadiran dan taip nama satu per satu.",
+   ciri:["Pautan dan QR daftar masuk untuk murid, guru dan peserta luar; daftar dua kali dihalang","Senarai kehadiran langsung dengan eksport PDF","Sijil PDF automatik (logo, nama, program, tarikh, tandatangan) + hantar ke emel","Peserta semak dan muat turun sijil guna no. KP atau no. murid","Laporan PDF setiap program: jumlah hadir dan pecahan ikut kategori"]},
   {nama:"Sistem PIBG Digital", kod:"15", demo:"demo-sistem.html?produk=15", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
    gambar:"assets/app_pbg_papan.jpg", galeri:["assets/app_pbg_papan.jpg","assets/app_pbg_semakan.jpg","assets/app_pbg_kelas.jpg","assets/app_pbg_ibu.jpg","assets/app_pbg_memo.jpg","assets/app_pbg_mesyuarat.jpg","assets/app_pbg_hadir.jpg","assets/app_pbg_laporan.jpg"],
    ringkas:"Kutip yuran dan sumbangan PIBG tanpa buku resit. Ibu bapa bayar melalui QR DuitNow, bendahari sahkan, resit PDF terus dijana. Siap dengan e-Memo, e-Consent dan mesyuarat.",

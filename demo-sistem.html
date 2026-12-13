@@ -36,7 +36,8 @@ const names={
  '11':['Bundle Asrama (Outing + Pelaporan)','Cuba proses outing dan pelaporan warden dalam satu sesi.','outing','asrama'],
  '13':['Sistem Pinjaman Aset','Pinjam dan pulang aset sekolah dengan PIN. Lihat aset yang lewat dipulangkan.','aset'],
  '14':['Sistem Agihan Tugas Guru','Agih jawatan kepada guru dan lihat beban tugas setiap guru secara automatik.','tugas'],
- '15':['Sistem PIBG Digital','Rekod bayaran yuran PIBG, sahkan resit dan lihat kutipan mengikut kelas.','pibg']
+ '15':['Sistem PIBG Digital','Rekod bayaran yuran PIBG, sahkan resit dan lihat kutipan mengikut kelas.','pibg'],
+ '16':['Sistem Kehadiran Program & Sijil','Daftar masuk peserta, semak senarai hadir, terbitkan sijil dan muat turun sijil ikut IC atau no. murid.','hadir']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -92,6 +93,7 @@ function createState(){
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
   tugas:{jawatan:[['J01','Setiausaha Kurikulum','Kurikulum',5],['J02','Ketua Panitia Sains','Kurikulum',4],['J03','Guru Kelas','HEM',3],['J04','Penyelaras SPBT','HEM',4],['J05','Setiausaha Sukan','Kokurikulum',4],['J06','Penasihat Kelab Robotik','Kokurikulum',2],['J07','Penyelaras Data','Pentadbiran',5],['J08','Ketua Bidang Teknik','Kurikulum',5]],agih:{J01:'G01',J03:'G02',J05:'G02'}},
+  hadir:{buka:true,terbit:false,semak:'',lihat:null,peserta:[{nama:'ALYA HANA',no:'100101120001',kum:'1 Amanah',kat:'Murid',masa:'07:52'},{nama:'HARIS DANIEL',no:'100305120002',kum:'1 Amanah',kat:'Murid',masa:'07:55'},{nama:'CIKGU RIZAL',no:'850912125511',kum:'SMK Contoh',kat:'Guru',masa:'08:01'}]},
   pibg:{bayar:[{id:'p1',murid:'Alya Hana',kelas:'1 Amanah',jumlah:50,status:'Disahkan'},{id:'p2',murid:'Haris Daniel',kelas:'1 Amanah',jumlah:50,status:'Menunggu semakan'}],ahli:[['Alya Hana','1 Amanah'],['Haris Daniel','1 Amanah'],['Mei Lin','1 Bestari'],['Arjun Kumar','1 Bestari'],['Siti Aisyah','2 Amanah']]}
  };
 }
@@ -596,6 +598,23 @@ submissions.pibg=data=>{
  const a=state.pibg.ahli.find(x=>x[0]===m);state.pibg.bayar.push({id:makeId(),murid:m,kelas:a[1],jumlah:j,status:'Menunggu semakan'});render();show('Bayaran dihantar. Bendahari akan menyemak.');
 };
 handlers['pibg-sah']=clicked=>{const b=state.pibg.bayar.find(x=>x.id===clicked.dataset.id);b.status='Disahkan';render();show('Bayaran disahkan. Resit PDF dijana dan dihantar kepada ibu bapa.');};
+/* ===== Kehadiran Program & Sijil ===== */
+modules.hadir=()=>{
+ const s=state.hadir,kira=k=>s.peserta.filter(p=>p.kat===k).length,jumpa=s.peserta.find(p=>p.no===s.semak);
+ return rowMetrics(metric('Jumlah hadir',s.peserta.length),metric('Murid',kira('Murid')),metric('Guru',kira('Guru')),metric('Peserta luar',kira('Peserta Luar')))+'<div class="columns">'+
+ card('Peserta: daftar masuk (imbas QR)',(s.buka?form('hadir',fields(select('Jenis peserta','kat',['Murid','Guru','Peserta Luar'],'Murid'),input('Nama penuh','nama','Mei Lin'),input('No. KP / no. murid','no','100909120003'),input('Sekolah / kelas','kum','1 Bestari'))+actions(submit('Daftar hadir'))):empty('Pendaftaran telah ditutup.'))+help('Cuba daftar dua kali dengan nombor yang sama: sistem akan halang.'),'form-card')+
+ card('Penganjur: senarai hadir langsung',displayRows(['Nama','Kumpulan','Masa'],s.peserta.map(p=>[attr(p.nama),attr(p.kat+' · '+p.kum),attr(p.masa)]))+actions(button(s.buka?'Tutup pendaftaran':'Buka pendaftaran','hadir-buka','alt small no-print'),button(s.terbit?'Tarik balik sijil':'Terbitkan sijil','hadir-terbit','small no-print'),print()))+
+ card('Semak sijil',form('hadir-semak',fields(input('No. KP / no. murid','no',s.semak||'100101120001'))+actions(submit('Semak')))+(!s.semak?'':!jumpa?empty('Tiada rekod untuk nombor ini.'):!s.terbit?help('Rekod dijumpai, tetapi sijil belum diterbitkan oleh penganjur.'):
+  '<div style="border:6px solid #FFC20E;outline:1px solid #231F20;outline-offset:-10px;padding:26px 16px;text-align:center;margin-top:12px"><b>SMK CONTOH BANDAR</b><h3 style="letter-spacing:3px;color:#9A6B00">SIJIL PENYERTAAN</h3><p>Dengan ini diperakui bahawa</p><h3>'+attr(jumpa.nama)+'</h3><p>telah menyertai <b>Hari Kerjaya</b></p><p>'+attr(jumpa.kum)+' · 11 Januari 2027</p></div>'+actions(print())),'form-card')+'</div>';
+};
+submissions.hadir=data=>{
+ const no=get(data,'no').toUpperCase().replace(/[^A-Z0-9]/g,''),nama=get(data,'nama').toUpperCase();
+ mustText(nama,'Isi nama penuh.');mustText(no,'Isi no. kad pengenalan atau no. murid.');must(!state.hadir.peserta.some(p=>p.no===no),'No. '+no+' sudah didaftarkan untuk program ini.');
+ state.hadir.peserta.push({nama,no,kum:get(data,'kum'),kat:get(data,'kat'),masa:new Date().toTimeString().slice(0,5)});render();show('Kehadiran direkod.');
+};
+submissions['hadir-semak']=data=>{state.hadir.semak=get(data,'no').toUpperCase().replace(/[^A-Z0-9]/g,'');show();render();};
+handlers['hadir-buka']=()=>{state.hadir.buka=!state.hadir.buka;show();render();};
+handlers['hadir-terbit']=()=>{state.hadir.terbit=!state.hadir.terbit;render();show(state.hadir.terbit?'Sijil diterbitkan. Peserta boleh semak sekarang.':'Terbitan sijil ditarik balik.');};
 render();
 if(product)listen();
 </script>
