@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Aduan Kerosakan", kod:"19", demo:"demo-sistem.html?produk=19", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+   gambar:"assets/app_adu_utama.jpg", galeri:["assets/app_adu_utama.jpg","assets/app_adu_borang.jpg","assets/app_adu_agih.jpg","assets/app_adu_dash.jpg"],
+   ringkas:"Imbas QR di bilik, adu dengan gambar. Admin agih kepada tukang, pengadu semak status, dan laporan PDF siap sendiri.",
+   ciri:["Kod QR setiap bilik, borang aduan dengan gambar tanpa log masuk","Status Baru, Dalam tindakan, Selesai atau Ditolak dengan no. rujukan","Agih kepada pegawai / tukang (PIN) dengan butang WhatsApp","Dashboard aduan tertunggak, purata hari selesai dan lokasi paling kerap rosak","PDF laporan bulanan, senarai tertunggak dan poster QR"]},
   {nama:"Sistem Rekod Perkembangan Murid", kod:"18", demo:"demo-sistem.html?produk=18", kat:"Pentadbiran", status:"sedia", harga:"RM59",
    gambar:"assets/app_prk_profil.jpg", galeri:["assets/app_prk_profil.jpg","assets/app_prk_papan.jpg","assets/app_prk_catat.jpg","assets/app_prk_pdf.jpg"],
    ringkas:"Profil, catatan dan markah setiap murid di satu tempat. Amaran automatik bila markah jatuh atau kehadiran rendah, dan PDF siap untuk Hari Temu Waris.",

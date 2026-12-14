@@ -39,7 +39,8 @@ const names={
  '15':['Sistem PIBG Digital','Rekod bayaran yuran PIBG, sahkan resit dan lihat kutipan mengikut kelas.','pibg'],
  '16':['Sistem Kehadiran Program & Sijil','Daftar masuk peserta, semak senarai hadir, terbitkan sijil dan muat turun sijil ikut IC atau no. murid.','hadir'],
  '17':['Sistem Bilik Peperiksaan','Susun tempat duduk calon, agih pengawas dengan adil dan semak jadual mengawas sendiri.','periksa'],
- '18':['Sistem Rekod Perkembangan Murid','Lihat murid yang perlu perhatian, catat perkembangan, isi markah dan cetak profil untuk Temu Waris.','perkembangan']
+ '18':['Sistem Rekod Perkembangan Murid','Lihat murid yang perlu perhatian, catat perkembangan, isi markah dan cetak profil untuk Temu Waris.','perkembangan'],
+ '19':['Sistem Aduan Kerosakan','Buat aduan, agih kepada tukang, tandakan selesai dan semak status dengan no. rujukan.','aduan']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -84,6 +85,7 @@ const mustText=(value,text)=>must(value.length>0,text);
 let state=createState();
 function createState(){
  return {
+  aduan:{semak:'AD-101',aduan:[{ruj:'AD-101',lokasi:'5 Amanah',kat:'Elektrik',teks:'Dua kipas tidak berpusing.',status:'Selesai',peg:'En. Rahim',nota:'Kapasitor kipas diganti.'},{ruj:'AD-102',lokasi:'Makmal Komputer',kat:'ICT',teks:'Projektor tiada paparan.',status:'Dalam tindakan',peg:'Cikgu Farah',nota:''},{ruj:'AD-103',lokasi:'Tandas Lelaki',kat:'Paip',teks:'Paip sinki bocor.',status:'Baru',peg:'',nota:''}]},
   plan:{key:'asal',ready:false,view:'kelas',filter:'1 Amanah'},
   relief:{day:'Isnin',teacher:'G01',scope:'semua',result:null},
   opr:{theme:'nila',title:'Bengkel Kreativiti Digital',date:dateDemo,place:'Makmal Komputer',objective:'Meningkatkan kemahiran menghasilkan poster digital.',activity:'Murid reka poster keselamatan digital secara berkumpulan.',impact:'Setiap kumpulan menyiapkan satu poster dan menerangkan pilihan rekaannya.',photos:[],records:[],editing:null},
@@ -680,6 +682,23 @@ const pkDipilih=()=>state.perkembangan.murid.find(x=>x.id===state.perkembangan.p
 handlers['pk-buka']=clicked=>{state.perkembangan.pilih=clicked.dataset.id;show();render();};
 submissions['pk-nota']=data=>{const teks=get(data,'teks');mustText(teks,'Tulis catatan.');pkDipilih().nota.unshift({kat:get(data,'kat'),jenis:get(data,'jenis'),teks,susulan:get(data,'susulan')});render();show('Catatan disimpan.');};
 submissions['pk-markah']=data=>{const n=Number(get(data,'markah'));must(get(data,'markah')!==''&&n>=0&&n<=100,'Markah mesti 0 hingga 100.');const m=pkDipilih();if(m.markah.length>=4)m.markah.pop();m.markah.push(n);render();show('Markah disimpan.');};
+/* ===== Aduan Kerosakan (contoh ringkas) ===== */
+const adWarna={'Baru':'warn','Dalam tindakan':'','Selesai':'','Ditolak':''};
+const adBuka=a=>a.status==='Baru'||a.status==='Dalam tindakan';
+modules.aduan=()=>{
+ const s=state.aduan,buka=s.aduan.filter(adBuka),r=s.aduan.find(a=>a.ruj===s.semak);
+ const pilih=buka.map(a=>[a.ruj,a.ruj+' · '+a.lokasi]);
+ return rowMetrics(metric('Tertunggak',buka.length),metric('Selesai',s.aduan.filter(a=>a.status==='Selesai').length),metric('Jumlah aduan',s.aduan.length))+'<div class="stack">'+
+ '<div class="columns">'+card('1. Adu kerosakan (imbas QR bilik)',form('ad-baru',fields(select('Lokasi','lokasi',['5 Amanah','Makmal Komputer','Tandas Lelaki','Dewan Utama'],'5 Amanah'),select('Kategori','kat',['Elektrik','Paip','Perabot','ICT','Bangunan'],'Elektrik'),area('Apa yang rosak?','teks','Lampu depan tidak menyala.',200))+actions(submit('Hantar aduan')))+help('Sistem sebenar membenarkan pengadu lampirkan gambar.'),'form-card')+
+ (pilih.length?card('2. Agih atau tutup (admin)',form('ad-urus',fields(select('Aduan','ruj',pilih,pilih[0][0]),select('Tukang / pegawai','peg',['En. Rahim','Cikgu Farah'],'En. Rahim'),select('Tindakan','buat',[['agih','Agih kepada tukang'],['siap','Tanda selesai'],['tolak','Tolak aduan']],'agih'),input('Catatan / sebab','nota','','text','maxlength="125"'))+actions(submit('Simpan'))),'form-card'):card('2. Agih atau tutup (admin)',empty('Tiada aduan tertunggak.')))+'</div>'+
+ card('3. Senarai aduan',displayRows(['Rujukan','Lokasi','Kategori','Kerosakan','Status','Pegawai'],s.aduan.map(a=>[attr(a.ruj),attr(a.lokasi),attr(a.kat),attr(a.teks),pill(a.status,adWarna[a.status]),attr(a.peg||'-')])))+
+ card('4. Semak status (pengadu)',form('ad-semak',fields(input('No. rujukan','ruj',s.semak))+actions(submit('Semak')))+(r?'<p><b>'+attr(r.lokasi)+'</b> · '+attr(r.status)+(r.peg?' · '+attr(r.peg):'')+(r.nota?'<br>Catatan: '+attr(r.nota):'')+'</p>':empty('No. rujukan tidak dijumpai.')))+'</div>';
+};
+submissions['ad-baru']=data=>{const s=state.aduan,teks=get(data,'teks');mustText(teks,'Terangkan kerosakan.');const ruj='AD-'+(101+s.aduan.length);s.aduan.unshift({ruj,lokasi:get(data,'lokasi'),kat:get(data,'kat'),teks,status:'Baru',peg:'',nota:''});s.semak=ruj;render();show('Aduan diterima. No. rujukan '+ruj+'.');};
+submissions['ad-urus']=data=>{const s=state.aduan,a=s.aduan.find(x=>x.ruj===get(data,'ruj')),buat=get(data,'buat'),nota=get(data,'nota');
+ if(buat==='agih'){a.peg=get(data,'peg');a.status='Dalam tindakan';}else{mustText(nota,buat==='siap'?'Isi catatan tindakan.':'Isi sebab ditolak.');if(buat==='siap'){must(a.peg,'Agih kepada tukang dahulu.');a.status='Selesai';}else a.status='Ditolak';a.nota=nota;}
+ s.semak=a.ruj;render();show(a.ruj+': '+a.status+'.');};
+submissions['ad-semak']=data=>{state.aduan.semak=get(data,'ruj').toUpperCase();render();show();};
 render();
 if(product)listen();
 </script>
