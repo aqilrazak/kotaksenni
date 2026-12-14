@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Stok Panitia & Bilik Sumber", kod:"20", demo:"demo-sistem.html?produk=20", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+   gambar:"assets/app_stk_utama.jpg", galeri:["assets/app_stk_utama.jpg","assets/app_stk_qr.jpg","assets/app_stk_beli.jpg","assets/app_stk_pdf.jpg"],
+   ringkas:"Rekod barang keluar masuk, imbas QR untuk ambil dengan PIN, amaran stok rendah, dan PDF kad stok, laporan bulanan serta senarai perlu beli.",
+   ciri:["Senarai barang ikut panitia / bilik: kod, unit, stok, paras minimum dan lokasi","Stok masuk (pembelian / sumbangan) dan keluar dengan PIN serta tujuan","Amaran automatik bila stok bawah paras minimum","Label QR barang: imbas untuk rekod keluar","PDF kad stok, laporan penggunaan bulanan dan senarai perlu beli"]},
   {nama:"Sistem Aduan Kerosakan", kod:"19", demo:"demo-sistem.html?produk=19", kat:"Pentadbiran", status:"sedia", harga:"RM39",
    gambar:"assets/app_adu_utama.jpg", galeri:["assets/app_adu_utama.jpg","assets/app_adu_borang.jpg","assets/app_adu_agih.jpg","assets/app_adu_dash.jpg"],
    ringkas:"Imbas QR di bilik, adu dengan gambar. Admin agih kepada tukang, pengadu semak status, dan laporan PDF siap sendiri.",

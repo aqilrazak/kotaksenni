@@ -40,7 +40,8 @@ const names={
  '16':['Sistem Kehadiran Program & Sijil','Daftar masuk peserta, semak senarai hadir, terbitkan sijil dan muat turun sijil ikut IC atau no. murid.','hadir'],
  '17':['Sistem Bilik Peperiksaan','Susun tempat duduk calon, agih pengawas dengan adil dan semak jadual mengawas sendiri.','periksa'],
  '18':['Sistem Rekod Perkembangan Murid','Lihat murid yang perlu perhatian, catat perkembangan, isi markah dan cetak profil untuk Temu Waris.','perkembangan'],
- '19':['Sistem Aduan Kerosakan','Buat aduan, agih kepada tukang, tandakan selesai dan semak status dengan no. rujukan.','aduan']
+ '19':['Sistem Aduan Kerosakan','Buat aduan, agih kepada tukang, tandakan selesai dan semak status dengan no. rujukan.','aduan'],
+ '20':['Sistem Stok Panitia & Bilik Sumber','Ambil barang, rekod stok masuk dan lihat senarai perlu beli bila stok rendah.','stok']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -85,6 +86,7 @@ const mustText=(value,text)=>must(value.length>0,text);
 let state=createState();
 function createState(){
  return {
+  stok:{barang:[{kod:'BS001',nama:'Kertas A4 70gsm',unit:'rim',min:10,stok:17},{kod:'BS002',nama:'Marker Papan Putih',unit:'batang',min:24,stok:16},{kod:'BS003',nama:'Kad Manila',unit:'helai',min:50,stok:90},{kod:'SN001',nama:'Kertas Turas',unit:'kotak',min:5,stok:3}],rekod:[{kod:'BS002',jenis:'Keluar',q:12,guru:'Cikgu Aina',nota:'Kegunaan kelas'}]},
   aduan:{semak:'AD-101',aduan:[{ruj:'AD-101',lokasi:'5 Amanah',kat:'Elektrik',teks:'Dua kipas tidak berpusing.',status:'Selesai',peg:'En. Rahim',nota:'Kapasitor kipas diganti.'},{ruj:'AD-102',lokasi:'Makmal Komputer',kat:'ICT',teks:'Projektor tiada paparan.',status:'Dalam tindakan',peg:'Cikgu Farah',nota:''},{ruj:'AD-103',lokasi:'Tandas Lelaki',kat:'Paip',teks:'Paip sinki bocor.',status:'Baru',peg:'',nota:''}]},
   plan:{key:'asal',ready:false,view:'kelas',filter:'1 Amanah'},
   relief:{day:'Isnin',teacher:'G01',scope:'semua',result:null},
@@ -699,6 +701,18 @@ submissions['ad-urus']=data=>{const s=state.aduan,a=s.aduan.find(x=>x.ruj===get(
  if(buat==='agih'){a.peg=get(data,'peg');a.status='Dalam tindakan';}else{mustText(nota,buat==='siap'?'Isi catatan tindakan.':'Isi sebab ditolak.');if(buat==='siap'){must(a.peg,'Agih kepada tukang dahulu.');a.status='Selesai';}else a.status='Ditolak';a.nota=nota;}
  s.semak=a.ruj;render();show(a.ruj+': '+a.status+'.');};
 submissions['ad-semak']=data=>{state.aduan.semak=get(data,'ruj').toUpperCase();render();show();};
+modules.stok=()=>{
+ const s=state.stok,beli=s.barang.filter(b=>b.stok<b.min),pilih=s.barang.map(b=>[b.kod,b.nama]);
+ return rowMetrics(metric('Jumlah barang',s.barang.length),metric('Perlu beli',beli.length),metric('Rekod',s.rekod.length))+'<div class="stack">'+
+ '<div class="columns">'+card('1. Ambil barang (imbas QR)',form('stk-keluar',fields(select('Barang','kod',pilih,'BS001'),select('Guru','guru',['Cikgu Aina','Cikgu Lim','Cikgu Hafiz'],'Cikgu Aina'),input('Kuantiti','q','8','number','required min="1" max="999"'),input('Tujuan','nota','Ujian bulanan'))+actions(submit('Rekod keluar'))),'form-card')+
+ card('2. Stok masuk (pentadbir)',form('stk-masuk',fields(select('Barang','kod',pilih,'BS002'),select('Sumber','nota',['Pembelian','Sumbangan'],'Pembelian'),input('Kuantiti','q','20','number','required min="1" max="999"'))+actions(submit('Rekod masuk'))),'form-card')+'</div>'+
+ card('3. Senarai stok',displayRows(['Kod','Barang','Baki','Minimum','Status'],s.barang.map(b=>[attr(b.kod),attr(b.nama),attr(b.stok+' '+b.unit),attr(b.min),pill(b.stok<=0?'Habis':b.stok<b.min?'Stok rendah':'Cukup',b.stok<b.min?'warn':'good')])))+
+ card('4. Perlu beli',beli.length?displayRows(['Barang','Cadangan beli'],beli.map(b=>[attr(b.nama),attr(Math.max(b.min*2-b.stok,1)+' '+b.unit)])):empty('Semua stok mencukupi.'))+
+ card('5. Rekod keluar masuk',displayRows(['Barang','Jenis','Kuantiti','Oleh','Tujuan / sumber'],s.rekod.map(r=>[attr(r.kod),pill(r.jenis,r.jenis==='Masuk'?'good':''),attr(r.q),attr(r.guru),attr(r.nota)])))+'</div>';
+};
+const stkRekod=(data,masuk)=>{const s=state.stok,b=s.barang.find(x=>x.kod===get(data,'kod')),q=Number(get(data,'q')),nota=get(data,'nota');must(Number.isInteger(q)&&q>0&&q<=999,'Isi kuantiti 1 hingga 999.');mustText(nota,'Isi tujuan.');if(!masuk)must(q<=b.stok,'Stok tidak mencukupi. Baki '+b.stok+' '+b.unit+'.');b.stok+=masuk?q:-q;s.rekod.unshift({kod:b.kod,jenis:masuk?'Masuk':'Keluar',q,guru:masuk?'Pentadbir':get(data,'guru'),nota});render();show(b.nama+': baki '+b.stok+' '+b.unit+(b.stok<b.min?' (bawah paras minimum).':'.'));};
+submissions['stk-keluar']=data=>stkRekod(data,false);
+submissions['stk-masuk']=data=>stkRekod(data,true);
 render();
 if(product)listen();
 </script>
