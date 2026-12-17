@@ -1,4 +1,8 @@
 const PRODUK = [
+  {nama:"Sistem Headcount", kod:"21", demo:"demo-sistem.html?produk=21", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+   gambar:"assets/app_hc_papan.jpg", galeri:["assets/app_hc_papan.jpg","assets/app_hc_isi.jpg","assets/app_hc_intervensi.jpg","assets/app_hc_pdf.jpg"],
+   ringkas:"Tetapkan sasaran setiap murid ikut subjek (TOV, ETR, OTI) dan pantau keputusan sepanjang tahun. Status hijau, kuning, merah, GPMP, GPS dan senarai intervensi. Ganti Excel panitia.",
+   ciri:["Aliran TOV, ETR, OTI1, AR1, OTI2, AR2 dan AR; nama peperiksaan dan sasaran boleh diubah","Gred auto ikut skala SPM, PT3, sekolah rendah atau skala sendiri, termasuk GPMP dan GPS","ETR dicadang auto (naik 1 gred) dan boleh ubah; OTI diagih antara TOV dan ETR","Dashboard GPMP subjek, GPS, % lulus, bilangan A dan trend; senarai intervensi ikut kelas atau subjek","Guru isi markah ikut kelas dengan PIN atau tampal dari Excel; PDF laporan guru, panitia dan sekolah (1 halaman)"]},
   {nama:"Sistem Stok Panitia & Bilik Sumber", kod:"20", demo:"demo-sistem.html?produk=20", kat:"Pentadbiran", status:"sedia", harga:"RM39",
    gambar:"assets/app_stk_utama.jpg", galeri:["assets/app_stk_utama.jpg","assets/app_stk_qr.jpg","assets/app_stk_beli.jpg","assets/app_stk_pdf.jpg"],
    ringkas:"Rekod barang keluar masuk, imbas QR untuk ambil dengan PIN, amaran stok rendah, dan PDF kad stok, laporan bulanan serta senarai perlu beli.",
