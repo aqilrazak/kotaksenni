@@ -43,7 +43,8 @@ const names={
  '18':['Sistem Rekod Perkembangan Murid','Lihat murid yang perlu perhatian, catat perkembangan, isi markah dan cetak profil untuk Temu Waris.','perkembangan'],
  '19':['Sistem Aduan Kerosakan','Buat aduan, agih kepada tukang, tandakan selesai dan semak status dengan no. rujukan.','aduan'],
  '20':['Sistem Stok Panitia & Bilik Sumber','Ambil barang, rekod stok masuk dan lihat senarai perlu beli bila stok rendah.','stok'],
- '21':['Sistem Headcount','Isi markah, lihat status sasaran setiap murid (hijau, kuning, merah), GPMP subjek dan senarai intervensi.','headcount']
+ '21':['Sistem Headcount','Isi markah, lihat status sasaran setiap murid (hijau, kuning, merah), GPMP subjek dan senarai intervensi.','headcount'],
+ '22':['Sistem PBD','Pilih kelas, subjek dan standard pembelajaran, isi TP1 hingga TP6 setiap murid, lihat taburan TP serta senarai murid TP1-TP2 yang perlu intervensi.','pbd']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -105,6 +106,7 @@ function createState(){
     {id:'P1',nama:'Alya Hana',penjaga:'Puan Salmah (Ibu)',markah:[72,75,78],hadir:96,nota:[{kat:'Kokurikulum',jenis:'Positif',teks:'Johan pidato peringkat daerah.',susulan:''}]},
     {id:'P2',nama:'Mei Lin',penjaga:'Encik Tan (Bapa)',markah:[64,66,69],hadir:92,nota:[]},
     {id:'P3',nama:'Haris Daniel',penjaga:'Encik Kamal (Bapa)',markah:[71,64,48],hadir:78,nota:[{kat:'Sahsiah',jenis:'Negatif',teks:'Tidur di dalam kelas, kelihatan letih.',susulan:'Jumpa kaunselor'},{kat:'Akademik',jenis:'Negatif',teks:'Kerja kursus belum dihantar.',susulan:'Tempoh seminggu'},{kat:'Kehadiran',jenis:'Negatif',teks:'Lewat tiga hari berturut-turut.',susulan:'Hubungi penjaga'}]}]},
+  pbd:{sp:'1.1.1',murid:[{nama:'Alya Hana',tp:{'1.1.1':5,'1.1.2':4}},{nama:'Mei Lin',tp:{'1.1.1':3,'1.1.2':3}},{nama:'Haris Daniel',tp:{'1.1.1':2,'1.1.2':1}},{nama:'Arjun Kumar',tp:{'1.1.1':4}},{nama:'Siti Aisyah',tp:{'1.1.1':6,'1.1.2':5}},{nama:'Wei Jie',tp:{}}],sps:[['1.1.1','Membaca dan menulis nombor hingga 100 000'],['1.1.2','Menyatakan nilai tempat dan nilai digit']]},
   headcount:{rows:[{nama:'Alya Hana',tov:62,ar1:68},{nama:'Mei Lin',tov:48,ar1:50},{nama:'Haris Daniel',tov:71,ar1:64},{nama:'Arjun Kumar',tov:55,ar1:57},{nama:'Siti Aisyah',tov:83,ar1:84},{nama:'Wei Jie',tov:41,ar1:''}]},
   periksa:{susun:false,agih:false,saya:'Cikgu Hana'},
   hadir:{buka:true,terbit:false,semak:'',lihat:null,peserta:[{nama:'ALYA HANA',no:'100101120001',kum:'1 Amanah',kat:'Murid',masa:'07:52'},{nama:'HARIS DANIEL',no:'100305120002',kum:'1 Amanah',kat:'Murid',masa:'07:55'},{nama:'CIKGU RIZAL',no:'850912125511',kum:'SMK Contoh',kat:'Guru',masa:'08:01'}]},
@@ -733,6 +735,15 @@ modules.headcount=()=>{
  card('3. Senarai intervensi',bawah.length?displayRows(['Murid','Sasaran','Semasa'],bawah.map(x=>[attr(x[0].nama),attr(x[1].oti),attr(x[1].ar)])):empty('Semua murid mencapai sasaran.'))+'</div></div>';
 };
 submissions['hc-isi']=data=>{const n=Number(get(data,'markah'));must(get(data,'markah')!==''&&n>=0&&n<=100,'Markah mesti 0 hingga 100.');state.headcount.rows.find(x=>x.nama===get(data,'nama')).ar1=n;render();show('Markah disimpan.');};
+modules.pbd=()=>{
+ const s=state.pbd,tp=x=>x.tp[s.sp],isi=s.murid.filter(x=>tp(x)),lulus=isi.filter(x=>tp(x)>=3),rendah=isi.filter(x=>tp(x)<=2),taburan=[1,2,3,4,5,6].map(n=>[n,isi.filter(x=>tp(x)===n).length]);
+ return rowMetrics(metric('Murid dinilai',isi.length+'/'+s.murid.length),metric('% murid TP3 ke atas',isi.length?Math.round(lulus.length/isi.length*100)+'%':'-'),metric('Perlu intervensi',rendah.length))+'<div class="stack">'+
+ card('1. Taburan TP: Matematik 1 Amanah, SP '+s.sp,displayRows(['TP','Bilangan murid'],taburan.map(x=>['TP'+x[0],attr(x[1])]))+help('TP3 ke atas dikira menguasai. Kaedah TP keseluruhan boleh dipilih dalam Tetapan: terkini, mod atau purata.'))+
+ '<div class="columns">'+card('2. Isi TP murid',form('pbd-isi',fields(select('Murid','nama',s.murid.map(x=>x.nama),s.murid[5].nama),select('Tahap Penguasaan','tp',['1','2','3','4','5','6'],'3'))+actions(submit('Simpan TP'))),'form-card')+
+ card('3. Senarai intervensi (TP1-TP2)',rendah.length?displayRows(['Murid','TP'],rendah.map(x=>[attr(x.nama),pill('TP'+tp(x),'bad')])):empty('Tiada murid TP1-TP2.'))+'</div>'+
+ card('4. Murid dan TP semasa',displayRows(['Murid','TP semasa'],s.murid.map(x=>[attr(x.nama),tp(x)?pill('TP'+tp(x),tp(x)>=3?'good':'bad'):'Belum diisi'])))+'</div>';
+};
+submissions['pbd-isi']=data=>{const n=Number(get(data,'tp'));must(n>=1&&n<=6,'TP mesti 1 hingga 6.');state.pbd.murid.find(x=>x.nama===get(data,'nama')).tp[state.pbd.sp]=n;render();show('TP disimpan.');};
 render();
 if(product)listen();
 </script>
