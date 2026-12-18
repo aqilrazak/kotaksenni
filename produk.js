@@ -1,10 +1,10 @@
 const PRODUK = [
 {nama:"Sistem Kejohanan Sukan", kod:"23", demo:"demo-sistem.html?produk=23", kat:"Kokurikulum", status:"sedia", harga:"RM59",
-gambar:"assets/app_sukan_papan.jpg", galeri:["assets/app_sukan_papan.jpg","assets/app_sukan_keputusan.jpg","assets/app_sukan_awam.jpg"],
+gambar:"assets/app_sukan_papan.jpg?v=20261218", galeri:["assets/app_sukan_papan.jpg?v=20261218","assets/app_sukan_keputusan.jpg?v=20261218","assets/app_sukan_awam.jpg?v=20261218"],
 ringkas:"Daftar penyertaan, undi lorong, borang hakim, keputusan dan papan markah langsung untuk kejohanan olahraga sekolah. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri, tiada yuran langganan.",
 ciri:["Ketua rumah daftar atlet sendiri; had acara setiap atlet dan setiap rumah disemak oleh sistem","Undi lorong automatik, saringan ke akhir (yang terpantas masuk akhir) dan borang hakim PDF setiap acara","Urus setia isi keputusan dengan PIN; kedudukan, mata rumah dan rekod baharu dikira automatik","Papan markah langsung untuk TV atau projektor: kedudukan rumah, keputusan terkini dan acara seterusnya","Statistik, olahragawan dan olahragawati, PDF keputusan, keputusan keseluruhan dan sijil pemenang"]},
   {nama:"Sistem PBD", kod:"22", demo:"demo-sistem.html?produk=22", kat:"Pentadbiran", status:"sedia", harga:"RM59",
-gambar:"assets/app_pbd_papan.jpg", galeri:["assets/app_pbd_papan.jpg","assets/app_pbd_isi.jpg"],
+gambar:"assets/app_pbd_papan.jpg?v=20261218", galeri:["assets/app_pbd_papan.jpg?v=20261218","assets/app_pbd_isi.jpg?v=20261218"],
 ringkas:"Rekod Tahap Penguasaan TP1 hingga TP6 setiap murid ikut subjek dan standard pembelajaran. Guru isi di telefon, papan pemuka dan laporan PDF siap sendiri. Ganti borang Excel panitia.",
 ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hingga TP6 untuk semua murid dalam satu skrin","Guru hanya nampak kelas dan subjek sendiri; log masuk dengan PIN","TP keseluruhan setiap subjek: terkini, mod atau purata dibundarkan (pilih dalam Tetapan)","Papan pemuka: taburan TP, % murid TP3 ke atas, senarai intervensi TP1-TP2 dan % standard belum diisi","PDF laporan individu untuk ibu bapa, PDF kelas, ringkasan panitia / sekolah dan eksport ringkas untuk sistem KPM"]},
   {nama:"Sistem Headcount", kod:"21", demo:"demo-sistem.html?produk=21", kat:"Pentadbiran", status:"sedia", harga:"RM59",
