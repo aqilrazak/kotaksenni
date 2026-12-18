@@ -1,4 +1,8 @@
 const PRODUK = [
+{nama:"Sistem PBD", kod:"22", demo:"demo-sistem.html?produk=22", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+gambar:"assets/app_pbd_papan.jpg", galeri:["assets/app_pbd_papan.jpg","assets/app_pbd_isi.jpg"],
+ringkas:"Rekod Tahap Penguasaan TP1 hingga TP6 setiap murid ikut subjek dan standard pembelajaran. Guru isi di telefon, papan pemuka dan laporan PDF siap sendiri. Ganti borang Excel panitia.",
+ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hingga TP6 untuk semua murid dalam satu skrin","Guru hanya nampak kelas dan subjek sendiri; log masuk dengan PIN","TP keseluruhan setiap subjek: terkini, mod atau purata dibundarkan (pilih dalam Tetapan)","Papan pemuka: taburan TP, % murid TP3 ke atas, senarai intervensi TP1-TP2 dan % standard belum diisi","PDF laporan individu untuk ibu bapa, PDF kelas, ringkasan panitia / sekolah dan eksport ringkas untuk sistem KPM"]},
   {nama:"Sistem Headcount", kod:"21", demo:"demo-sistem.html?produk=21", kat:"Pentadbiran", status:"sedia", harga:"RM59",
    gambar:"assets/app_hc_papan.jpg", galeri:["assets/app_hc_papan.jpg","assets/app_hc_isi.jpg","assets/app_hc_intervensi.jpg","assets/app_hc_pdf.jpg"],
    ringkas:"Tetapkan sasaran setiap murid ikut subjek (TOV, ETR, OTI) dan pantau keputusan sepanjang tahun. Status hijau, kuning, merah, GPMP, GPS dan senarai intervensi. Ganti Excel panitia.",
