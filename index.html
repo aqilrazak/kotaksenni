@@ -21,33 +21,23 @@
 <meta name="twitter:image" content="https://aqilrazak.github.io/kotaksenni/assets/og-kotaksenni.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="produk.css?v=20261219f">
+<link rel="stylesheet" href="produk.css?v=20261219g">
 <link rel="stylesheet" href="style.css?v=20261208">
 </head>
 <body>
 <div id="ks-intro" aria-hidden="true">
-  <div class="ki-kad">
-    <div class="ki-atas"><small>Tugasan cikgu</small><b>Hari ini</b></div>
-    <ul>
-      <li style="--i:0"><span>Jana jadual waktu</span><em>✓</em></li>
-      <li style="--i:1"><span>Agih guru ganti</span><em>✓</em></li>
-      <li style="--i:2"><span>Cetak slip peperiksaan</span><em>✓</em></li>
-      <li style="--i:3"><span>Rekod merit &amp; demerit</span><em>✓</em></li>
-      <li style="--i:4"><span>Hantar laporan PBD</span><em>✓</em></li>
-    </ul>
-    <div class="ki-siap"><span>KOTAK</span><span>SENNI</span><i>Semua siap, dalam satu Sheets.</i></div>
-  </div>
-  <button type="button" class="ki-langkau" onclick="ksIntroTutup()">Langkau</button>
+  <div class="ki-pintu ki-atas"></div><div class="ki-pintu ki-bawah"></div>
+  <div class="ki-logo"><span class="ki-k">KOTAK</span><span class="ki-s">SENNI</span></div>
+  <p class="ki-tag">Sistem sekolah, siap guna.</p>
 </div>
 <script>
-(function(){var d=document.documentElement,el=document.getElementById('ks-intro');
-var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,dah=false;
+(function(){var d=document.documentElement,el=document.getElementById('ks-intro'),dah=false;
+var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{dah=sessionStorage.getItem('ksIntro')==='1';}catch(e){}
-window.ksIntroTutup=function(){if(!el||el.classList.contains('ki-tutup'))return;el.classList.add('ki-tutup');d.classList.remove('ki-kunci');setTimeout(function(){el&&el.remove();},500);};
-if(dah||kurang||location.hash){el.remove();return;}
+function tutup(){if(!el)return;d.classList.remove('ki-kunci');el.remove();el=null;}
+if(dah||kurang||location.hash){tutup();return;}
 try{sessionStorage.setItem('ksIntro','1');}catch(e){}
-d.classList.add('ki-kunci');setTimeout(ksIntroTutup,3400);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')ksIntroTutup();},{once:true});})();
+d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,2500);})();
 </script>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
 <header>
