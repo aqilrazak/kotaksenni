@@ -45,7 +45,8 @@ const names={
  '20':['Sistem Stok Panitia & Bilik Sumber','Ambil barang, rekod stok masuk dan lihat senarai perlu beli bila stok rendah.','stok'],
  '21':['Sistem Headcount','Isi markah, lihat status sasaran setiap murid (hijau, kuning, merah), GPMP subjek dan senarai intervensi.','headcount'],
  '22':['Sistem PBD','Pilih kelas, subjek dan standard pembelajaran, isi TP1 hingga TP6 setiap murid, lihat taburan TP serta senarai murid TP1-TP2 yang perlu intervensi.','pbd'],
- '23':['Sistem Kejohanan Sukan','Isi keputusan acara, lihat kedudukan rumah sukan, mata dikira automatik dan rekod baharu dikesan sendiri.','sukan']
+ '23':['Sistem Kejohanan Sukan','Isi keputusan acara, lihat kedudukan rumah sukan, mata dikira automatik dan rekod baharu dikesan sendiri.','sukan'],
+ '24':['Sistem Portal Eviden SK@S','Hantar eviden ikut standard, semak dan luluskan sebagai admin, kemudian lihat peratus kelengkapan setiap standard naik serta-merta.','eviden']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -108,6 +109,8 @@ function createState(){
     {id:'P2',nama:'Mei Lin',penjaga:'Encik Tan (Bapa)',markah:[64,66,69],hadir:92,nota:[]},
     {id:'P3',nama:'Haris Daniel',penjaga:'Encik Kamal (Bapa)',markah:[71,64,48],hadir:78,nota:[{kat:'Sahsiah',jenis:'Negatif',teks:'Tidur di dalam kelas, kelihatan letih.',susulan:'Jumpa kaunselor'},{kat:'Akademik',jenis:'Negatif',teks:'Kerja kursus belum dihantar.',susulan:'Tempoh seminggu'},{kat:'Kehadiran',jenis:'Negatif',teks:'Lewat tiga hari berturut-turut.',susulan:'Hubungi penjaga'}]}]},
   sukan:{rumah:['Merah','Biru','Hijau','Kuning'],acara:[{nama:'100 Meter Lelaki B15',rekod:12.8},{nama:'Lompat Jauh Perempuan B15',rekod:4.1,padang:true}],atlet:[['Danial','Merah'],['Irfan','Biru'],['Haris','Hijau'],['Aiman','Kuning'],['Farhan','Merah'],['Hakim','Biru']],keputusan:[{acara:'100 Meter Lelaki B15',nama:'Danial',rumah:'Merah',c:12.61},{acara:'100 Meter Lelaki B15',nama:'Irfan',rumah:'Biru',c:12.95},{acara:'100 Meter Lelaki B15',nama:'Haris',rumah:'Hijau',c:13.2},{acara:'Lompat Jauh Perempuan B15',nama:'Nur Aisyah',rumah:'Hijau',c:4.25,atlet:1}]},
+  eviden:{unit:[['1.1.1','Standard 1: Kepemimpinan','Visi dan misi sekolah',1],['1.1.2','Standard 1: Kepemimpinan','Pelan strategik',1],['2.1.1','Standard 2: Organisasi','Carta organisasi',1],['2.2.1','Standard 2: Organisasi','Pengurusan kewangan',1],['3.1.1','Standard 3: Pengurusan Program','Pelaksanaan kurikulum',2],['3.2.1','Standard 3: Pengurusan Program','Aktiviti kokurikulum',1]],
+    eviden:[{id:1,kod:'1.1.1',tajuk:'Visi dan Misi Sekolah 2026',oleh:'Cikgu Aina',status:'LULUS'},{id:2,kod:'1.1.2',tajuk:'Pelan Strategik 2026-2028',oleh:'Cikgu Aina',status:'DIHANTAR'},{id:3,kod:'2.1.1',tajuk:'Carta Organisasi 2026',oleh:'Cikgu Lim',status:'LULUS'},{id:4,kod:'3.1.1',tajuk:'Jadual Waktu Sesi 2026',oleh:'Cikgu Lim',status:'DIPULANG'}],n:5},
   pbd:{sp:'1.1.1',murid:[{nama:'Alya Hana',tp:{'1.1.1':5,'1.1.2':4}},{nama:'Mei Lin',tp:{'1.1.1':3,'1.1.2':3}},{nama:'Haris Daniel',tp:{'1.1.1':2,'1.1.2':1}},{nama:'Arjun Kumar',tp:{'1.1.1':4}},{nama:'Siti Aisyah',tp:{'1.1.1':6,'1.1.2':5}},{nama:'Wei Jie',tp:{}}],sps:[['1.1.1','Membaca dan menulis nombor hingga 100 000'],['1.1.2','Menyatakan nilai tempat dan nilai digit']]},
   headcount:{rows:[{nama:'Alya Hana',tov:62,ar1:68},{nama:'Mei Lin',tov:48,ar1:50},{nama:'Haris Daniel',tov:71,ar1:64},{nama:'Arjun Kumar',tov:55,ar1:57},{nama:'Siti Aisyah',tov:83,ar1:84},{nama:'Wei Jie',tov:41,ar1:''}]},
   periksa:{susun:false,agih:false,saya:'Cikgu Hana'},
@@ -747,6 +750,18 @@ modules.sukan=()=>{
  card('3. Keputusan terkini',s.keputusan.length?displayRows(['Acara','Atlet','Catatan','Tempat'],s.keputusan.slice().reverse().map(x=>[attr(x.acara),attr(x.nama)+' ('+attr(x.rumah)+')',attr(String(x.c)),(x.kd?String(x.kd):'-')+(x.rekod?' ★ rekod':'')])):empty('Belum ada keputusan.'))+'</div></div>';
 };
 submissions['sukan-isi']=data=>{const a=get(data,'atlet').match(/^(.*) \((.*)\)$/),c=Number(get(data,'c').replace(',','.'));must(a,'Pilih atlet.');must(c>0,'Catatan tidak sah.');const n=get(data,'acara');must(!state.sukan.keputusan.some(x=>x.acara===n&&x.nama===a[1]),'Atlet ini sudah ada keputusan untuk acara tersebut.');state.sukan.keputusan.push({acara:n,nama:a[1],rumah:a[2],c});render();show('Keputusan disimpan. Kedudukan dan mata rumah dikira semula.');};
+modules.eviden=()=>{
+ const s=state.eviden,kod=u=>s.eviden.filter(e=>e.kod===u[0]),lulus=u=>kod(u).filter(e=>e.status==='LULUS').length,pc=u=>Math.min(1,lulus(u)/u[3]);
+ const std=[...new Set(s.unit.map(u=>u[1]))].map(n=>{const us=s.unit.filter(u=>u[1]===n);return [n,Math.round(us.reduce((a,u)=>a+pc(u),0)/us.length*100),us.filter(u=>!kod(u).length).length];});
+ const jum=Math.round(s.unit.reduce((a,u)=>a+pc(u),0)/s.unit.length*100),tunggu=s.eviden.filter(e=>e.status==='DIHANTAR');
+ return rowMetrics(metric('Kelengkapan',jum+'%'),metric('Unit tanpa eviden',s.unit.filter(u=>!kod(u).length).length),metric('Menunggu semakan',tunggu.length))+'<div class="stack">'+
+ card('1. Kelengkapan setiap standard',displayRows(['Standard','Kelengkapan','Tanpa eviden'],std.map(x=>[attr(x[0]),pill(x[1]+'%',x[1]>=100?'good':''),String(x[2])]))+help('Hanya eviden berstatus Lulus dikira. Setiap unit ada sasaran minimum.'))+
+ '<div class="columns">'+card('2. PIC muat naik eviden',form('ev-muat',fields(select('Unit standard (PIC)','unit',s.unit.map(u=>u[0]+' '+u[2]),s.unit[3][0]+' '+s.unit[3][2]),input('Tajuk eviden','tajuk','Laporan kewangan Jan-Jun','text','required maxlength="80"'))+actions(submit('Hantar untuk semakan'))),'form-card')+
+ card('3. Semakan admin',tunggu.length?form('ev-semak',fields(select('Eviden menunggu','id',tunggu.map(e=>e.id+' '+e.tajuk)),select('Keputusan','kep',['Lulus','Pulang dengan catatan']))+actions(submit('Simpan semakan'))):empty('Tiada eviden menunggu semakan.'),'form-card')+'</div>'+
+ card('4. Eviden terkini',displayRows(['Unit','Tajuk','Status'],s.eviden.slice().reverse().map(e=>[attr(e.kod),attr(e.tajuk)+' <small>'+attr(e.oleh)+'</small>',pill({LULUS:'Lulus',DIHANTAR:'Menunggu semakan',DIPULANG:'Dipulang'}[e.status],e.status==='LULUS'?'good':'')])))+'</div>';
+};
+submissions['ev-muat']=data=>{const u=get(data,'unit').split(' ')[0],t=get(data,'tajuk').trim();must(t.length>2,'Isi tajuk eviden.');state.eviden.eviden.push({id:state.eviden.n++,kod:u,tajuk:t,oleh:'Anda (PIC)',status:'DIHANTAR'});render();show('Eviden dihantar. Admin akan semak dan luluskan.');};
+submissions['ev-semak']=data=>{const e=state.eviden.eviden.find(x=>x.id===Number(get(data,'id').split(' ')[0]));must(e,'Pilih eviden.');e.status=get(data,'kep')==='Lulus'?'LULUS':'DIPULANG';render();show(e.status==='LULUS'?'Diluluskan. Peratus kelengkapan dikemas kini.':'Dipulangkan kepada PIC.');};
 modules.pbd=()=>{
  const s=state.pbd,tp=x=>x.tp[s.sp],isi=s.murid.filter(x=>tp(x)),lulus=isi.filter(x=>tp(x)>=3),rendah=isi.filter(x=>tp(x)<=2),taburan=[1,2,3,4,5,6].map(n=>[n,isi.filter(x=>tp(x)===n).length]);
  return rowMetrics(metric('Murid dinilai',isi.length+'/'+s.murid.length),metric('% murid TP3 ke atas',isi.length?Math.round(lulus.length/isi.length*100)+'%':'-'),metric('Perlu intervensi',rendah.length))+'<div class="stack">'+
