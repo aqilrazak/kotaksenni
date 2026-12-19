@@ -1,6 +1,6 @@
 const PRODUK = [
 {nama:"Sistem Portal Eviden SK@S", kod:"24", demo:"demo-sistem.html?produk=24", kat:"Pentadbiran", status:"sedia", harga:"RM39",
-gambar:"assets/app_eviden_papan.jpg", galeri:["assets/app_eviden_papan.jpg"],
+gambar:"assets/app_eviden_papan.jpg", galeri:["assets/app_eviden_papan.jpg","assets/app_eviden_dashboard.jpg","assets/app_eviden_muatnaik.jpg","assets/app_eviden_pemantau.jpg"],
 ringkas:"Kumpul dan susun eviden SK@S ikut standard dan aspek. PIC muat naik, admin semak dan lulus, dashboard tunjuk peratus kelengkapan, dan pemantau boleh lihat melalui portal baca sahaja. Ganti folder Drive yang berselerak. Bayar sekali, data kekal dalam Google Sheets dan Drive sekolah sendiri.",
 ciri:["Standard, aspek dan elemen boleh ditampal dan diubah sendiri oleh sekolah; sasaran eviden setiap unit boleh ditetapkan","PIC muat naik fail (folder standard dalam Drive dicipta automatik) atau tampal pautan; hanya PIC standard berkenaan boleh muat naik, disemak di pelayan","Aliran semakan: PIC hantar, admin lulus atau pulangkan dengan catatan penyemak","Portal Standard › Aspek › Eviden dengan carian dan tapis tahun; mod baca sahaja untuk pemantau/nazir dengan kod akses","Dashboard % kelengkapan setiap standard, standard tanpa eviden dan eviden menunggu semakan","PDF senarai semak setiap standard (dengan pautan) dan ringkasan kelengkapan sekolah; fail Drive dikongsi kepada pengguna sekolah sahaja, bukan awam"]},
   {nama:"Sistem Kejohanan Sukan", kod:"23", demo:"demo-sistem.html?produk=23", kat:"Kokurikulum", status:"sedia", harga:"RM59",
