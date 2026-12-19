@@ -108,9 +108,17 @@ function kadHTML(p,i){
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
 }
+let KAT_AKTIF="Semua",CARI="";
+const normal=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function lukisProduk(kat){
   const box=document.getElementById('senarai-produk'); if(!box)return;
-  box.innerHTML=PRODUK.map((p,i)=>(kat==="Semua"||!kat||p.kat===kat)?kadHTML(p,i):"").join("");
+  if(kat!==undefined)KAT_AKTIF=kat||"Semua";
+  const kata=normal(CARI).split(/\s+/).filter(Boolean);
+  const html=PRODUK.map((p,i)=>{
+    if(KAT_AKTIF!=="Semua"&&p.kat!==KAT_AKTIF)return "";
+    if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,(p.ciri||[]).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
+    return kadHTML(p,i);}).join("");
+  box.innerHTML=html||`<p class="cari-kosong">Tiada sistem untuk "${esc(CARI)}". Cuba kata lain, atau <a href="${waUrl("Salam KotakSenni, saya cari sistem: "+CARI)}" target="_blank" rel="noopener">tanya kami di WhatsApp</a>.</p>`;
 }
 function bukaProduk(i){
   const p=PRODUK[i],m=document.getElementById('pk-modal');
@@ -131,8 +139,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const tapis=document.getElementById('tapis');
   if(tapis){
     const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];
-    tapis.innerHTML=kats.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===0}">${k} <small>${k==="Semua"?PRODUK.length:PRODUK.filter(p=>p.kat===k).length}</small></button>`).join("");
-    tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(kats[[...tapis.children].indexOf(b)]);});
+    tapis.innerHTML=`<label class="cari-sistem"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="cari-sistem" placeholder="Cari sistem…" aria-label="Cari sistem" autocomplete="off"></label>`+kats.map((k,i)=>`<button type="button" role="tab" data-kat="${esc(k)}" aria-selected="${i===0}">${k} <small>${k==="Semua"?PRODUK.length:PRODUK.filter(p=>p.kat===k).length}</small></button>`).join("");
+    tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(b.dataset.kat);});
+    const cari=document.getElementById('cari-sistem');let tm;
+    cari.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{CARI=cari.value.trim();lukisProduk();},120);});
   }
   const setHdr=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hdr',(h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px');};setHdr();addEventListener('resize',setHdr);
   lukisProduk("Semua");

@@ -54,3 +54,10 @@ body:has(.pkm:not([hidden])) .wa-apung{display:none}
 body{padding-bottom:70px}
 .pkm-demo{display:block;text-align:center;background:var(--hitam);color:var(--kuning);font-weight:700;border-radius:12px;padding:12px;margin:12px 0}
 .lembaran-pautan{margin-top:14px;font-size:14px}.lembaran-pautan a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+.cari-sistem{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1.5px solid var(--garis);background:#fff;border-radius:999px;padding:0 14px;color:#777;min-width:210px}
+.cari-sistem:focus-within{border-color:var(--hitam);color:var(--hitam)}
+.cari-sistem input{border:0;outline:0;background:transparent;font:500 14px Inter,sans-serif;padding:9px 0;width:100%;min-width:0;color:var(--hitam)}
+.cari-kosong{grid-column:1/-1;text-align:center;padding:40px 10px;color:#666}
+.cari-kosong a{color:var(--hitam);font-weight:700}
+@media(max-width:640px){.cari-sistem{min-width:170px}}
