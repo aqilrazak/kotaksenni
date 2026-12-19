@@ -47,6 +47,8 @@ const names={
  '22':['Sistem PBD','Pilih kelas, subjek dan standard pembelajaran, isi TP1 hingga TP6 setiap murid, lihat taburan TP serta senarai murid TP1-TP2 yang perlu intervensi.','pbd'],
  '23':['Sistem Kejohanan Sukan','Isi keputusan acara, lihat kedudukan rumah sukan, mata dikira automatik dan rekod baharu dikesan sendiri.','sukan'],
  '24':['Sistem Portal Eviden SK@S','Hantar eviden ikut standard, semak dan luluskan sebagai admin, kemudian lihat peratus kelengkapan setiap standard naik serta-merta.','eviden'],
+ '26':['Sistem Merentas Desa','Catat tempat penamat dengan menaip no. bib, lihat keputusan individu dan skor pasukan rumah dikira automatik.','merentas'],
+ '27':['Bundle Sukan Tahunan','Isi keputusan olahraga dan catat penamat merentas desa dalam satu sistem; kedudukan rumah dikira automatik.','sukantahunan'],
  '25':['Sistem Pinjaman Buku Teks (SPBT)','Agih set buku ikut tingkatan kepada satu kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta tunggakan gantian dikira ikut harga.','spbt']
 };
 const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
@@ -109,6 +111,7 @@ function createState(){
     {id:'P1',nama:'Alya Hana',penjaga:'Puan Salmah (Ibu)',markah:[72,75,78],hadir:96,nota:[{kat:'Kokurikulum',jenis:'Positif',teks:'Johan pidato peringkat daerah.',susulan:''}]},
     {id:'P2',nama:'Mei Lin',penjaga:'Encik Tan (Bapa)',markah:[64,66,69],hadir:92,nota:[]},
     {id:'P3',nama:'Haris Daniel',penjaga:'Encik Kamal (Bapa)',markah:[71,64,48],hadir:78,nota:[{kat:'Sahsiah',jenis:'Negatif',teks:'Tidur di dalam kelas, kelihatan letih.',susulan:'Jumpa kaunselor'},{kat:'Akademik',jenis:'Negatif',teks:'Kerja kursus belum dihantar.',susulan:'Tempoh seminggu'},{kat:'Kehadiran',jenis:'Negatif',teks:'Lewat tiga hari berturut-turut.',susulan:'Hubungi penjaga'}]}]},
+  merentas:{rumah:['Merah','Biru','Hijau','Kuning'],atlet:[[1001,'Aiman','Merah'],[1002,'Hafiz','Biru'],[1003,'Zikri','Hijau'],[1004,'Irfan','Kuning'],[1005,'Danish','Merah'],[1006,'Firdaus','Biru'],[1007,'Haikal','Hijau'],[1008,'Syafiq','Kuning'],[1009,'Adib','Merah'],[1010,'Naim','Biru'],[1011,'Amir','Hijau'],[1012,'Razif','Kuning']],penamat:[1003,1001,1002,1004,1005]},
   sukan:{rumah:['Merah','Biru','Hijau','Kuning'],acara:[{nama:'100 Meter Lelaki B15',rekod:12.8},{nama:'Lompat Jauh Perempuan B15',rekod:4.1,padang:true}],atlet:[['Danial','Merah'],['Irfan','Biru'],['Haris','Hijau'],['Aiman','Kuning'],['Farhan','Merah'],['Hakim','Biru']],keputusan:[{acara:'100 Meter Lelaki B15',nama:'Danial',rumah:'Merah',c:12.61},{acara:'100 Meter Lelaki B15',nama:'Irfan',rumah:'Biru',c:12.95},{acara:'100 Meter Lelaki B15',nama:'Haris',rumah:'Hijau',c:13.2},{acara:'Lompat Jauh Perempuan B15',nama:'Nur Aisyah',rumah:'Hijau',c:4.25,atlet:1}]},
   spbt:(()=>{const buku=[['BM1','Bahasa Melayu Tingkatan 1',9.8,12],['MT1','Matematik Tingkatan 1',10.2,12],['SN1','Sains Tingkatan 1',12.6,12],['SJ1','Sejarah Tingkatan 1',8.9,12]],murid=['Ahmad Danial','Farah Nabilah','Lee Jia Hao','Muhammad Irfan','Nur Aisyah','Siti Aminah'],pjm=[];
     murid.slice(0,4).forEach((m,i)=>buku.forEach((b,j)=>pjm.push({murid:m,kod:b[0],status:'DIPINJAM',siri:b[0]+'-'+String(i*0+pjm.length%12+1).padStart(4,'0')})));
@@ -754,6 +757,17 @@ modules.sukan=()=>{
  card('3. Keputusan terkini',s.keputusan.length?displayRows(['Acara','Atlet','Catatan','Tempat'],s.keputusan.slice().reverse().map(x=>[attr(x.acara),attr(x.nama)+' ('+attr(x.rumah)+')',attr(String(x.c)),(x.kd?String(x.kd):'-')+(x.rekod?' ★ rekod':'')])):empty('Belum ada keputusan.'))+'</div></div>';
 };
 submissions['sukan-isi']=data=>{const a=get(data,'atlet').match(/^(.*) \((.*)\)$/),c=Number(get(data,'c').replace(',','.'));must(a,'Pilih atlet.');must(c>0,'Catatan tidak sah.');const n=get(data,'acara');must(!state.sukan.keputusan.some(x=>x.acara===n&&x.nama===a[1]),'Atlet ini sudah ada keputusan untuk acara tersebut.');state.sukan.keputusan.push({acara:n,nama:a[1],rumah:a[2],c});render();show('Keputusan disimpan. Kedudukan dan mata rumah dikira semula.');};
+modules.merentas=()=>{
+ const s=state.merentas,N=3,at=b=>s.atlet.find(a=>a[0]===b);
+ const sk=s.rumah.map(r=>{const t=s.penamat.map((b,i)=>[at(b),i+1]).filter(x=>x[0][2]===r).map(x=>x[1]).slice(0,N);return [r,t.length>=N?t.reduce((a,b)=>a+b,0):null,t.length];}).sort((a,b)=>(a[1]===null)-(b[1]===null)||a[1]-b[1]);
+ return rowMetrics(metric('Pelari',s.atlet.length),metric('Dah tamat',s.penamat.length),metric('Belum tamat',s.atlet.length-s.penamat.length))+'<div class="stack">'+
+ card('1. Garisan penamat (kategori L15)',form('md-catat',fields(input('No. bib pelari','bib','cth 1006','text','required maxlength="6" inputmode="numeric"'))+actions(submit('Catat penamat'),'<button class="button alt" type="button" data-action="md-asal">Buat asal</button>'))+help('Tempat diberi ikut urutan bib dimasukkan. Bib berulang atau bukan kategori ini ditolak.'),'form-card')+
+ card('2. Keputusan individu',s.penamat.length?displayRows(['Tempat','Bib','Nama','Rumah'],s.penamat.map((b,i)=>[String(i+1),String(b),attr(at(b)[1]),attr(at(b)[2])])):empty('Belum ada penamat.'))+
+ card('3. Skor pasukan rumah (3 pelari terbaik)',displayRows(['Rumah','Pelari tamat','Skor'],sk.map((x,i)=>[attr(x[0]),String(x[2]),x[1]===null?'Belum layak':pill(String(x[1]),i===0?'good':'')]))+help('Jumlah tempat 3 pelari terbaik; paling rendah menang. Rumah kurang 3 pelari ditanda tidak layak.'))+'</div>';
+};
+submissions['md-catat']=data=>{const b=Number(get(data,'bib').replace(/\D/g,''));const a=state.merentas.atlet.find(x=>x[0]===b);must(a,'No. bib tidak dijumpai.');must(!state.merentas.penamat.includes(b),'Bib '+b+' sudah dicatat.');state.merentas.penamat.push(b);render();show('Bib '+b+' direkod di tempat ke-'+state.merentas.penamat.length+'.');};
+handlers['md-asal']=()=>{const x=state.merentas.penamat.pop();render();show(x?'Bib '+x+' dibuat asal.':'Tiada rekod untuk dibuat asal.');};
+modules.sukantahunan=()=>modules.sukan()+modules.merentas();
 modules.spbt=()=>{
  const s=state.spbt,bk=k=>s.buku.find(b=>b[0]===k),denda=p=>p.status==='ROSAK'?bk(p.kod)[2]*s.kadarR/100:p.status==='HILANG'?bk(p.kod)[2]*s.kadarH/100:0;
  const cnt=(k,st)=>s.pjm.filter(p=>p.kod===k&&p.status===st).length,rm=x=>'RM '+x.toFixed(2),belum=s.murid.filter(m=>!s.pjm.some(p=>p.murid===m)),jumD=s.pjm.reduce((a,p)=>a+denda(p),0);
