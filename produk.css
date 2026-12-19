@@ -104,3 +104,26 @@ body{padding-bottom:70px}
 .km-kini b{color:var(--kuning)}
 @media(max-width:860px){.km-grid{grid-template-columns:1fr}.ks-masalah{padding:50px 0}}
 @media(max-width:600px){.ks-anim{height:265px;margin-top:6px}.ka-sheet{width:268px}.ka-baris{padding:8px 2px;font-size:13px}.ka-kacau{font-size:12px;max-width:165px;padding:7px 10px}.ka-k3{top:120px}.ka-k4{top:140px}.ka-t3{bottom:20px}.ka-t4{bottom:6px}}
+
+/* Intro pembukaan */
+.ki-kunci{overflow:hidden}
+#ks-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at center,#3a3220 0%,#231F20 60%);transition:opacity .45s ease,visibility .45s}
+#ks-intro.ki-tutup{opacity:0;visibility:hidden}
+.ki-kad{width:min(360px,86vw);background:#FAF7F2;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:kiMasuk .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kiMasuk{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.ki-atas{background:#231F20;padding:16px 20px}
+.ki-atas small{display:block;color:#FFC20E;font:600 12px Inter,sans-serif}
+.ki-atas b{color:#fff;font:900 22px Archivo,sans-serif}
+.ki-kad ul{list-style:none;margin:0;padding:14px 16px 6px}
+.ki-kad li{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee7da;border-radius:12px;padding:10px 12px;margin-bottom:8px;font:600 14px Inter,sans-serif;color:#231F20;opacity:0;animation:kiItem .4s calc(.35s + var(--i)*.22s) ease both}
+@keyframes kiItem{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.ki-kad li em{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#eee;color:transparent;animation:kiTanda .35s calc(1.5s + var(--i)*.2s) ease both}
+@keyframes kiTanda{to{background:#1e8e3e;color:#fff;transform:scale(1.08)}}
+.ki-kad li span{transition:color .3s}
+.ki-siap{display:flex;align-items:center;flex-wrap:wrap;gap:0;padding:6px 16px 18px;opacity:0;animation:kiItem .45s 2.55s ease both}
+.ki-siap span{font:900 15px Archivo,sans-serif;padding:3px 9px}
+.ki-siap span:first-child{background:#FFC20E;border-radius:6px 0 0 6px}
+.ki-siap span:nth-child(2){background:#231F20;color:#fff;border-radius:0 6px 6px 0}
+.ki-siap i{font:600 13px Inter,sans-serif;font-style:normal;color:#555;margin-left:10px}
+.ki-langkau{position:absolute;top:18px;right:18px;background:transparent;border:1.5px solid rgba(255,194,14,.6);color:#FFC20E;font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.ki-langkau:hover{background:rgba(255,194,14,.12)}
