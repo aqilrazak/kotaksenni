@@ -29,3 +29,12 @@
 .kai-hero .hero-lede{margin:0 0 28px}
 .hero-actions{margin:0 0 30px}
 @media(max-width:900px){.kai-hero{grid-template-columns:1fr;gap:10px;padding-top:50px}.hero-art{justify-self:center}}
+/* Empat modul: grid 2 × 2 yang lebih padat dan seimbang. */
+.use-heading{margin:24px 0 20px;align-items:center}
+.use-heading h2{font-size:clamp(34px,3.8vw,48px);line-height:1.08;max-width:680px}
+.use-heading>p{max-width:250px;font-size:13px}
+.use-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.use-card{min-height:225px;padding:20px 22px 17px;border-radius:var(--r)}
+.use-card h3{font-size:clamp(21px,2vw,25px);margin-bottom:8px}
+.use-card>div:nth-child(2)>p:last-child{max-width:440px}
+@media(max-width:700px){.use-heading{margin:24px 0 17px}.use-heading h2{font-size:38px}.use-heading>p{margin-top:10px;max-width:320px}.use-grid{grid-template-columns:1fr;gap:10px}.use-card{min-height:205px;padding:18px}.use-card h3{font-size:24px}}
