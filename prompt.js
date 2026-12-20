@@ -51,7 +51,7 @@ const U = {
   empty_hist: T('Belum ada sejarah. Prompt yang anda salin akan muncul di sini.', 'No history yet. Prompts you copy will appear here.'),
   it_copy: T('Salin', 'Copy'), it_open: T('Buka', 'Open'), it_del: T('Padam', 'Delete'),
   clear: T('Padam semua', 'Clear all'),
-  promo_b: T('Jimat masa lagi dengan sistem sekolah KotakSenni →', 'Save even more time with KotakSenni school systems →'),
+  promo_b: T('Jimat masa lagi dengan sistem sekolah KotakSenni', 'Save even more time with KotakSenni school systems'),
   promo_s: T('Jadual waktu, guru ganti, sahsiah, PBD dan banyak lagi dalam Google Sheets.', 'Timetables, relief, discipline, assessment and more in Google Sheets.'),
   promo_go: T('Lihat sistem', 'See systems'),
   ai_aria: T('Salin dan buka', 'Copy and open')
@@ -290,7 +290,7 @@ function renderRoles() {
 function renderGrid() {
   const l = L(), q = S.q.trim().toLowerCase();
   const list = TPL.filter(t => (S.role === 'semua' || t.role === S.role) && (!q || [t.title.ms, t.title.en, t.desc.ms, t.desc.en, U['r_' + t.role].ms, U['r_' + t.role].en].join(' ').toLowerCase().includes(q)));
-  el.grid.innerHTML = list.map(t => '<button type="button" class="tpl" data-id="' + t.id + '"><span class="tag t-' + t.role + '">' + esc(U['r_' + t.role][l]) + '</span><h3>' + esc(t.title[l]) + '</h3><p>' + esc(t.desc[l]) + '</p><span class="go">' + esc(U.use[l]) + '</span></button>').join('');
+  el.grid.innerHTML = list.map(t => '<button type="button" class="tpl" data-id="' + t.id + '"><span class="tpl-top"><span class="tpl-ik" aria-hidden="true">' + (IKON[t.id] || '✨') + '</span><span class="tag t-' + t.role + '">' + esc(U['r_' + t.role][l]) + '</span></span><h3>' + esc(t.title[l]) + '</h3><p>' + esc(t.desc[l]) + '</p><span class="go">' + esc(U.use[l]) + '</span></button>').join('');
   el.none.hidden = list.length > 0;
 }
 function show(v) { el.vTpl.hidden = v !== 'tpl'; el.vFree.hidden = v !== 'free'; el.vEd.hidden = v !== 'ed'; }
@@ -364,7 +364,9 @@ function openAI(url) {
   addHist();
 }
 function itemTitle(it) { const t = getTpl(it.id); return t ? t.title[L()] : U.free_title[L()]; }
+const IKON = {rph:'📝',pak21:'🧩',lembaran:'📄',aras:'❓',skema:'✅',rapor:'💬',surat:'✉️',minit:'🗒️',kertas:'📋',opr:'📊',ucapan:'🎤',ulangkaji:'📚',suratguru:'💌',jadualrumah:'🗓️',nota:'🗂️',latihan:'✏️',terangkan:'💡'};
 function renderStore() {
+  const sw = document.querySelector('.store'); if (sw) sw.hidden = !store.fav.length && !store.hist.length;
   const l = L(), arr = S.tab === 'fav' ? store.fav : store.hist;
   $$('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === S.tab)));
   if (!arr.length) { el.list.innerHTML = '<p class="kosong">' + esc(U[S.tab === 'fav' ? 'empty_fav' : 'empty_hist'][l]) + '</p>'; return; }
