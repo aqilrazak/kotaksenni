@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjana Prompt Percuma — KotakSenni</title>
+<meta name="description" content="Penjana prompt AI percuma untuk guru, pentadbir, ibu bapa dan murid. RPH, surat rasmi, soalan KBAT dan banyak lagi. Salin ke ChatGPT, Gemini atau Claude. Tiada daftar.">
+<meta name="theme-color" content="#FFC20E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KotakSenni">
+<meta property="og:title" content="Penjana Prompt Percuma — KotakSenni">
+<meta property="og:description" content="Templat prompt AI untuk guru, pentadbir, ibu bapa dan murid. BM / EN, salin terus ke ChatGPT, Gemini atau Claude. Percuma, tiada daftar.">
+<meta property="og:url" content="https://aqilrazak.github.io/kotaksenni/prompt">
+<meta property="og:image" content="https://aqilrazak.github.io/kotaksenni/assets/og-prompt.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Penjana Prompt Percuma — KotakSenni">
+<meta name="twitter:description" content="Templat prompt AI untuk guru, pentadbir, ibu bapa dan murid. BM / EN. Percuma, tiada daftar.">
+<meta name="twitter:image" content="https://aqilrazak.github.io/kotaksenni/assets/og-prompt.jpg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261208">
+<link rel="stylesheet" href="prompt.css?v=1">
+</head>
+<body>
+<a class="skip" href="#utama">Langkau ke kandungan</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Navigasi utama">
+      <a href="./" class="logo" aria-label="KotakSenni — laman utama">
+        <span class="logo-mark" style="font-size:20px"><span class="logo-kotak">KOTAK</span><span class="logo-senni">SENNI</span></span>
+        <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
+      </a>
+      <div class="menu"><a href="./">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="prompt" class="aktif" aria-current="page">Prompt Percuma</a><a href="production">Portfolio</a></div>
+      <a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" class="btn btn-kuning nav-cta" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="prompt" class="aktif" aria-current="page">Prompt Percuma</a><a href="production">Portfolio</a></div>
+</header>
+<main id="utama">
+  <section class="hero pg-hero">
+    <div class="wrap">
+      <span class="label">100% percuma · tiada daftar</span>
+      <h1 data-i="h1">Penjana Prompt <mark>Percuma</mark></h1>
+      <p data-i="sub">Pilih templat atau taip keperluan sendiri. Dapat prompt AI yang tersusun untuk ChatGPT, Gemini dan Claude. Tiada daftar, tiada emel.</p>
+    </div>
+  </section>
+
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-bar">
+        <div class="seg" role="group" aria-label="Mod">
+          <button type="button" data-mode="tpl" aria-pressed="true" data-i="mode_tpl">Templat</button>
+          <button type="button" data-mode="free" aria-pressed="false" data-i="mode_free">Bebas</button>
+        </div>
+        <div class="pg-opts">
+          <label class="sel-bhs"><span data-i="lbl_out">Bahasa prompt</span>
+            <select id="outLang"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></label>
+          <div class="seg kecil" id="uiLang" role="group" data-ia="lbl_ui" aria-label="Bahasa antara muka">
+            <button type="button" data-v="ms" aria-pressed="true">BM</button><button type="button" data-v="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="roles" role="group" data-ia="roles_aria" aria-label="Tapis mengikut peranan"></div>
+      <p class="nota" id="roleNote" data-i="note_murid" hidden>Prompt murid direka supaya AI membimbing anda belajar, bukan menyiapkan kerja rumah.</p>
+
+      <div id="v-tpl">
+        <input type="search" id="q" class="cari" data-ip="search" placeholder="Cari templat… cth: RPH, surat, rubrik" aria-label="Cari templat">
+        <div class="tpl-grid" id="grid"></div>
+        <p class="kosong" id="none" data-i="none" hidden>Tiada templat sepadan.</p>
+      </div>
+
+      <div id="v-free" hidden>
+        <div class="card" style="max-width:720px">
+          <h2 data-i="free_h">Apa yang anda perlukan?</h2>
+          <p data-i="free_p"></p>
+          <div class="fld"><textarea id="freeText" rows="5" data-ip="free_ph" aria-labelledby="freeLbl"></textarea></div>
+          <span id="freeLbl" hidden>Keperluan</span>
+          <button type="button" class="btn btn-kuning" id="freeGo" data-i="free_go">Tanya soalan susulan →</button>
+        </div>
+      </div>
+
+      <div id="v-ed" hidden>
+        <button type="button" class="back" id="back" data-i="back">← Kembali</button>
+        <div class="ed">
+          <div class="card">
+            <h2 id="edTitle"></h2>
+            <p id="edDesc"></p>
+            <div id="fields"></div>
+            <p class="priv" id="priv" data-i="priv"></p>
+          </div>
+          <div class="out-card">
+            <h3 data-i="out_h">Prompt anda</h3>
+            <div class="out" id="out" aria-live="polite"></div>
+            <div class="acts">
+              <button type="button" class="btn btn-kuning" id="btnCopy" data-i="copy">Salin prompt</button>
+              <button type="button" class="btn btn-garis" id="btnFav" aria-pressed="false" data-i="fav_add">☆ Simpan</button>
+              <div class="buka"><span data-i="open_in">Buka di:</span>
+                <button type="button" class="btn btn-garis" data-ai="https://chatgpt.com/">ChatGPT</button>
+                <button type="button" class="btn btn-garis" data-ai="https://gemini.google.com/app">Gemini</button>
+                <button type="button" class="btn btn-garis" data-ai="https://claude.ai/new">Claude</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="store">
+        <h2 data-i="store_h">Prompt tersimpan</h2>
+        <div class="seg kecil store-tabs" role="group">
+          <button type="button" data-tab="fav" aria-pressed="true" data-i="tab_fav">Kegemaran</button>
+          <button type="button" data-tab="hist" aria-pressed="false" data-i="tab_hist">Sejarah (10 terakhir)</button>
+        </div>
+        <div id="list"></div>
+        <p class="priv" data-i="store_note"></p>
+      </div>
+
+      <aside class="promo">
+        <div><b data-i="promo_b">Jimat masa lagi dengan sistem sekolah KotakSenni →</b><span data-i="promo_s"></span></div>
+        <a class="btn" href="system" data-i="promo_go">Lihat sistem</a>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="kaki-grid">
+      <div>
+        <span class="logo">
+          <span class="logo-mark" style="font-size:18px"><span class="logo-kotak">KOTAK</span><span class="logo-senni" style="background:#3a3739">SENNI</span></span>
+          <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
+        </span>
+        <p style="margin-top:14px">Design, sistem dan kandungan digital.</p>
+      </div>
+      <div>
+        <h4>Jelajah</h4>
+        <ul><li><a href="production">Production — Design & Video</a></li><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="digital">Digital — Bahan untuk Cikgu</a></li><li><a href="prompt">Prompt Percuma — Penjana Prompt AI</a></li><li><a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener">Portfolio penuh ↗</a></li></ul>
+      </div>
+      <div>
+        <h4>Hubungi</h4>
+        <ul><li><a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" target="_blank" rel="noopener">WhatsApp: 011-2694 8623</a></li><li><a href="https://www.threads.net/@ts.aqilrazak" target="_blank" rel="noopener">Threads @ts.aqilrazak</a></li><li><a href="https://www.tiktok.com/@tsaqilrazak" target="_blank" rel="noopener">TikTok @tsaqilrazak</a></li></ul>
+      </div>
+    </div>
+    <div class="hak">© <span class="tahun">2026</span> KotakSenni. Hak cipta terpelihara.</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="prompt.js?v=1"></script>
+</body>
+</html>
