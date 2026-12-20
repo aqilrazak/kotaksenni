@@ -38,3 +38,12 @@
 .use-card h3{font-size:clamp(21px,2vw,25px);margin-bottom:8px}
 .use-card>div:nth-child(2)>p:last-child{max-width:440px}
 @media(max-width:700px){.use-heading{margin:24px 0 17px}.use-heading h2{font-size:38px}.use-heading>p{margin-top:10px;max-width:320px}.use-grid{grid-template-columns:1fr;gap:10px}.use-card{min-height:205px;padding:18px}.use-card h3{font-size:24px}}
+/* Seimbangkan tajuk dan senarai dalam bahagian prinsip. */
+.principles.section-pad{padding-top:72px;padding-bottom:72px}
+.principles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:stretch}
+.principles-head{display:flex;flex-direction:column;align-self:stretch}
+.principles-head h2{font-size:clamp(38px,4vw,50px);line-height:1.08;max-width:560px;margin:auto 0 0}
+.principle-list{display:flex;flex-direction:column;justify-content:space-between;margin-top:0}
+.principle-list article{padding:14px 0}
+@media(max-width:850px){.principles{gap:24px}.principles-head h2{font-size:38px}}
+@media(max-width:700px){.principles.section-pad{padding-top:58px;padding-bottom:58px}.principles{grid-template-columns:1fr;gap:25px}.principles-head h2{font-size:42px;margin:18px 0 0}.principle-list{margin-top:0}.principle-list article{padding:14px 0}}
