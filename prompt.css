@@ -125,3 +125,14 @@ input.cari{max-width:none;padding-left:40px;background:var(--putih) url("data:im
 }
 @media(max-width:560px){.pg-opts{flex-wrap:nowrap;gap:8px}.sel-bhs{gap:6px;font-size:12px;min-width:0}.sel-bhs select{max-width:140px}}
 @media(max-width:560px){.sel-bhs>span{white-space:nowrap}.sel-bhs select{max-width:118px;padding:6px 8px}}
+/* Penjajaran tengah (20 Dis, v3) */
+.promo>div{min-width:0}
+.promo b,.promo span{margin:0;padding:0}
+@media(max-width:560px){
+  .promo{text-align:center;align-items:center}
+  .promo>div{width:100%}
+  .promo b{font-size:18px;margin-bottom:6px}
+  .promo span{display:block}
+  .tpl-grid>.tpl:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+}
+.promo .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
