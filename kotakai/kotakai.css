@@ -47,3 +47,12 @@
 .principle-list article{padding:14px 0}
 @media(max-width:850px){.principles{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px}.principles-head h2{font-size:34px}}
 @media(max-width:700px){.principles.section-pad{padding-top:58px;padding-bottom:58px}.principles{grid-template-columns:1fr;gap:25px}.principles-head h2{font-size:42px;margin:18px 0 0}.principle-list{margin-top:0}.principle-list article{padding:14px 0}}
+
+/* Beli */
+.kai-syot{margin:24px auto;max-width:900px}.kai-syot img{width:100%;height:auto;border-radius:18px;display:block}.kai-syot figcaption{font-size:13px;text-align:center;margin-top:8px;opacity:.7}
+.kai-pelan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:900px;margin:0 auto}
+.kai-pelan{background:#fff;color:#231F20;border:2px solid #231F20;border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.kai-pelan h3{margin:0}.kai-pelan ul{padding-left:18px;line-height:1.6;flex:1}.kai-pelan .btn{justify-content:center;text-align:center}
+.kai-harga{display:flex;gap:10px;align-items:baseline;margin:10px 0}.kai-harga b{font-size:38px}.kai-harga s{opacity:.55}
+.kai-banding{max-width:900px;margin:28px auto 0}.kai-banding div{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(35,31,32,.2)}.kai-banding dt{font-weight:700}.kai-banding dd{margin:0}
+@media(max-width:560px){.kai-banding div{grid-template-columns:1fr;gap:2px}}
