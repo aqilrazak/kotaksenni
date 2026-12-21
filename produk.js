@@ -1,5 +1,5 @@
 const PRODUK = [
-{nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", harga:"RM79", hargaAsal:"RM98", bundle:true, pita:"JIMAT RM19",
+{nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", harga:"RM79", hargaAsal:"RM98", bundle:true, gabung:["23","26"],
 gambar:"assets/app_bs_johan.jpg?v=20261220", galeri:["assets/app_bs_johan.jpg?v=20261220","assets/app_bs_ringkasan.jpg?v=20261220","assets/app_bs_garisan.jpg?v=20261220","assets/app_sukan_papan.jpg?v=20261218"],
 ringkas:"Satu Google Sheets untuk seluruh Hari Sukan Tahunan: kejohanan olahraga dan merentas desa berkongsi senarai atlet dan rumah sukan, kemudian mata rumah digabung jadi johan keseluruhan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
 ciri:["Sistem Kejohanan Sukan dan Sistem Merentas Desa dalam satu fail; daftar atlet dan rumah sekali sahaja","Garisan penamat merentas desa di telefon: taip atau imbas QR bib, tempat ikut urutan, boleh buat asal","Skor pasukan rumah merentas desa (N pelari terbaik, jumlah tempat paling rendah menang) dan keputusan individu langsung","Mata merentas desa masuk ke mata rumah olahraga; papan johan keseluruhan untuk TV dan PDF johan keseluruhan","Bib QR, senarai peserta, keputusan dan sijil 10 terbaik dalam PDF; log masuk PIN dengan had cubaan salah"]},
@@ -103,10 +103,10 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    gambar:"assets/app_asr_papan.jpg", galeri:["assets/app_asr_papan.jpg","assets/app_asr_mobile.jpg","assets/app_asr_harian.jpg","assets/app_asr_insiden.jpg","assets/app_asr_rondaan.jpg","assets/pdf_asr_harian.jpg","assets/pdf_asr_insiden.jpg","assets/pdf_asr_bulanan.jpg"],
    ringkas:"Warden hantar laporan bertugas harian, laporan insiden bergambar dan rekod rondaan dari telefon. Ketua warden pantau dashboard dan sahkan laporan.",
    ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
-  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, pita:"JIMAT RM79",
+  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, gabung:["09","10"],
    gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
    ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
-   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat RM79 berbanding harga normal"]}
+   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]}
 ];
 const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
 const WA="601126948623";
