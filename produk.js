@@ -65,12 +65,12 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    ciri:["Aplikasi relief sendiri, bukan sekadar sheet","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
   {nama:"Sistem Jadual Guru", kod:"06", demo:"demo-sistem.html?produk=06", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
    gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_isi_data.jpg","assets/app_isi_tampal.jpg","assets/app_jadual_siap.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
-   ringkas:"Jana jadual waktu automatik tanpa guru atau kelas bertindih. Cetak jadual kelas, guru dan induk.",
-   ciri:["Aplikasi berwarna: ringkasan, jadual & cetak","Isi data dalam aplikasi, boleh tampal dari Excel","PDF jadual kelas, guru & induk"]},
-  {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, pita:"JIMAT RM89",
+   ringkas:"Jana jadual waktu automatik tanpa guru, kelas atau makmal bertindih. Sesuai untuk rehat berperingkat dan bilangan waktu berbeza.",
+   ciri:["Rehat berperingkat & slot PK ikut tahap","Bilangan waktu berbeza ikut tingkatan dan hari","Elak makmal & bilik khas bertindih","Guru disemak ikut masa sebenar, bukan nombor waktu","Sekat masa guru, cth mesyuarat 7:30-9:00","PDF kelas, guru & induk, jadual lebar cetak melintang"]},
+  {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, gabung:["06","07"],
    gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
-   ringkas:"Kedua-dua sistem dalam satu fail. Jadual yang dijana terus digunakan untuk agihan relief.",
-   ciri:["Semua ciri Sistem Jadual & Auto Relief","Bersambung automatik, isi data sekali","Jimat RM89 berbanding beli asing"]},
+   ringkas:"Jadual dan relief dalam satu fail. Jadual yang dijana terus digunakan untuk agihan guru ganti.",
+   ciri:["Semua ciri baru Sistem Jadual & Auto Relief","Isi data sekali, jadual terus bersambung ke relief","Relief ikut masa sebenar setiap kelas","Guru keluar separuh hari? Isi masa, cth 10:00-12:00","Slip relief tunjuk bilik dan sebab","Elak guru, kelas & makmal bertindih","Jimat {jimat} berbanding beli asing"]},
   {nama:"One Page Report", kod:"05", demo:"demo-sistem.html?produk=05", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
    gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
    ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
@@ -113,8 +113,19 @@ const WA="601126948623";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlBeli=p=>(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
 const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+// Jimat bundle = jumlah harga semasa produk dalam gabung[] tolak harga bundle. Dikira semasa kad dilukis,
+// jadi sentiasa ikut harga yang dipaparkan (termasuk promo musim.js). Dalam ciri, tulis {jimat}.
+const nilaiRM=h=>parseFloat(String(h).replace(/[^\d.]/g,""))||0;
+function jimatBundle(p){
+  if(!p.gabung)return "";
+  const asing=p.gabung.map(k=>nilaiRM((PRODUK.find(x=>x.kod===k)||{}).harga));
+  const n=Math.round((asing.reduce((a,b)=>a+b,0)-nilaiRM(p.harga))*100)/100;
+  return asing.every(Boolean)&&n>0?"RM"+(n%1?n.toFixed(2):n):"";
+}
+const teksPita=p=>p.gabung?(jimatBundle(p)?"JIMAT "+jimatBundle(p):"BUNDLE"):(p.pita||"JIMAT");
+const senaraiCiri=p=>{const j=jimatBundle(p);return (p.ciri||[]).filter(c=>j||!c.includes("{jimat}")).map(c=>c.replace("{jimat}",j));};
 function kadHTML(p,i){
-  return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(p.pita||"JIMAT")}</span>`:""}
+  return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(p.gambar)}" alt="" loading="lazy"></button>
   <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
@@ -128,7 +139,7 @@ function lukisProduk(kat){
   const kata=normal(CARI).split(/\s+/).filter(Boolean);
   const html=PRODUK.map((p,i)=>{
     if(KAT_AKTIF!=="Semua"&&p.kat!==KAT_AKTIF)return "";
-    if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,(p.ciri||[]).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
+    if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,senaraiCiri(p).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
     return kadHTML(p,i);}).join("");
   box.innerHTML=html||`<p class="cari-kosong">Tiada sistem untuk "${esc(CARI)}". Cuba kata lain, atau <a href="${waUrl("Salam KotakSenni, saya cari sistem: "+CARI)}" target="_blank" rel="noopener">tanya kami di WhatsApp</a>.</p>`;
 }
@@ -137,7 +148,7 @@ function bukaProduk(i){
   m.querySelector('.pkm-isi').innerHTML=`<div class="pkm-gal">${(p.galeri||[p.gambar]).map(g=>`<img src="${esc(g)}" alt="Screenshot ${esc(p.nama)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join("")}</div>
   <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
-  <ul class="pkm-ciri">${p.ciri.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+  <ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
   ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
   <div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b><small>harga pelancaran</small></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya nak tanya tentang "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
