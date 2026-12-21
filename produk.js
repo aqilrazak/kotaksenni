@@ -1,4 +1,12 @@
 const PRODUK = [
+{nama:"KotakAI Individu", kod:"28", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia", harga:"RM49",
+gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
+ringkas:"Draf RPH, bahan PdP, refleksi dan dokumen sekolah dengan AI untuk seorang guru, dalam Google Sheets anda sendiri.",
+ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Untuk seorang guru; tiada log masuk tambahan"]},
+{nama:"KotakAI Sekolah", kod:"29", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia", harga:"RM99",
+gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
+ringkas:"KotakAI untuk ramai guru di satu sekolah: setiap guru log masuk dengan PIN.",
+ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Log masuk PIN setiap guru, papan penggunaan dan had jana sehari"]},
 {nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", harga:"RM79", hargaAsal:"RM98", bundle:true, gabung:["23","26"],
 gambar:"assets/app_bs_johan.jpg?v=20261220", galeri:["assets/app_bs_johan.jpg?v=20261220","assets/app_bs_ringkasan.jpg?v=20261220","assets/app_bs_garisan.jpg?v=20261220","assets/app_sukan_papan.jpg?v=20261218"],
 ringkas:"Satu Google Sheets untuk seluruh Hari Sukan Tahunan: kejohanan olahraga dan merentas desa berkongsi senarai atlet dan rumah sukan, kemudian mata rumah digabung jadi johan keseluruhan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
