@@ -3,6 +3,10 @@
    Butang WhatsApp ditambah sendiri pada setiap jawapan.
    Pilihan: tamat:"YYYY-MM-DD" + jawapan_lepas (jawapan ditukar selepas tarikh itu). */
 const FAQ = [
+{id:"rollcall", kategori:"Penggunaan umum", soalan:"Ada sistem roll call asrama?",
+ kata_kunci:["roll call","rollcall","asrama","dorm","warden","kehadiran asrama","murid tiada"],
+ jawapan:"Ada: <b>Sistem Roll Call Asrama</b>. Warden tekan nama yang tiada sahaja ikut dorm, dan papan utama terus tunjuk siapa belum balik. Boleh disambung dengan Sistem Outing Asrama (pilihan). Belum ada imbas QR atau WhatsApp automatik.",
+ butang:["lihat:32","beli:32"]},
 /* ---------- Cara beli & bayaran ---------- */
 {id:"cara-beli", kategori:"Cara beli & bayaran", soalan:"Macam mana nak beli?",
  kata_kunci:["beli","cara beli","bayar","bayaran","duitnow","qr","order","tempah sistem","purchase"],

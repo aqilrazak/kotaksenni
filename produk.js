@@ -122,7 +122,11 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
   {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, gabung:["09","10"],
    gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
    ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
-   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]}
+   ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]},
+  {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+   gambar:"assets/app_rc_papan.jpg", galeri:["assets/app_rc_papan.jpg","assets/app_rc_tanda.jpg","assets/app_rc_dorm.jpg","assets/pdf_rc_harian.jpg"],
+   ringkas:"Semak kehadiran murid ikut dorm dari telefon. Tekan nama yang tiada sahaja, dan terus nampak siapa belum balik ke asrama.",
+   ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]}
 ];
 const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
 const WA="601126948623";

@@ -126,7 +126,7 @@ t.addEventListener('click',e=>{if(e.target.tagName!=="BUTTON")return;
   document.querySelectorAll('.kerja').forEach(c=>c.hidden=!(k==="Semua"||c.dataset.kat===k));});
 document.querySelectorAll('.kerja img').forEach(i=>i.addEventListener('error',()=>i.replaceWith(Object.assign(document.createElement('div'),{className:'shot',textContent:'[ '+i.alt+' ]'}))));
 </script>
-<script src="faq.js?v=1" defer></script>
+<script src="faq.js?v=2" defer></script>
 <script src="tanya.js?v=1" defer></script>
 </body>
 </html>

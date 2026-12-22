@@ -52,9 +52,10 @@ const names={
  '27':['Bundle Sukan Tahunan','Isi keputusan olahraga dan catat penamat merentas desa dalam satu sistem; kedudukan rumah dikira automatik.','sukantahunan'],
  '30':['Sistem Cuti & Keluar Guru','Mohon cuti atau keluar sekejap sebagai guru, kemudian luluskan sebagai GPK dan Pengetua. Lihat siapa tiada hari ini.','cuti'],
  '31':['Bundle Relief + Cuti Guru','Cuti yang diluluskan terus masuk ke Auto Relief. Luluskan permohonan, kemudian jana guru ganti.','cuti','relief'],
- '25':['Sistem Pinjaman Buku Teks (SPBT)','Agih set buku ikut tingkatan kepada satu kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta tunggakan gantian dikira ikut harga.','spbt']
+ '25':['Sistem Pinjaman Buku Teks (SPBT)','Agih set buku ikut tingkatan kepada satu kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta tunggakan gantian dikira ikut harga.','spbt'],
+ '32':['Sistem Roll Call Asrama','Pilih dorm, tekan nama yang tiada sahaja dan hantar. Papan utama terus tunjuk siapa belum balik ke asrama.','rollcall']
 };
-const tabLabels={cuti:'Cuti & Keluar Guru',jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
+const tabLabels={rollcall:'Roll Call Asrama',cuti:'Cuti & Keluar Guru',jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
 const product=Object.hasOwn(names,entry)?names[entry]:null;
 let active=product?.[2];
@@ -107,6 +108,7 @@ function createState(){
   kawalan:{className:'1 Amanah',date:dateDemo,type:'PdP biasa',filter:'Semua rekod',records:[]},
   tempahan:{room:'Makmal Komputer',date:dateDemo,month:'2027-01',bookings:[{id:'kunci',room:'Makmal Komputer',date:dateDemo,start:'08:00',end:'09:00',note:'ASK 2 Amanah',locked:true}]},
   outing:{role:'Penjaga',records:[],kioskTime:'11:40'},
+  rollcall:{dorm:'Dorm Melati',tanda:{},siap:{'Dorm Cempaka':{ada:3,jumlah:4}},tiada:[{nama:'Izzat Hakimi',dorm:'Dorm Cempaka',sejak:'Subuh'}],murid:{'Dorm Melati':['Alya Hana','Nur Aisyah','Siti Aminah','Farah Nabilah'],'Dorm Cempaka':['Ahmad Danial','Haris Daniel','Muhammad Irfan','Izzat Hakimi'],'Dorm Kenanga':['Mei Lin','Kavitha','Puteri Balqis','Sofea Iman']}},
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
   cuti:{bil:4,mohon:[{id:'C001',guru:'G02',jenis:'Kursus',tarikh:'2027-01-11',masa:'',sebab:'Kursus PdPc daerah',status:'Menunggu GPK'},{id:'C002',guru:'G04',jenis:'Keluar sekejap',tarikh:'2027-01-11',masa:'10:00-12:00',sebab:'Urusan di pejabat PPD',status:'Diluluskan'},{id:'C003',guru:'G05',jenis:'Cuti sakit (MC)',tarikh:'2027-01-08',masa:'',sebab:'Demam',status:'Diluluskan'}],relief:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
@@ -632,6 +634,30 @@ handlers['cuti-ke-relief']=()=>{
  state.relief={day:'Isnin',teacher:g,scope,result:result||null};active='relief';render();
  show(result?'Guru ganti dijana untuk '+teacherName(g)+'.':'Pilih guru dan jana agihan.');
 };
+
+/* ===== Roll Call Asrama ===== */
+const rcStatus=['TIADA','OUTING','BALIK KAMPUNG','SAKIT','AKTIVITI LUAR'];
+const rcBtn=(label,id,key,style='alt')=>'<button type="button" class="button small '+style+' no-print" data-action="'+id+'" data-id="'+attr(key)+'">'+attr(label)+'</button>';
+modules.rollcall=()=>{
+ const s=state.rollcall,dorms=Object.keys(s.murid),ids=s.murid[s.dorm],tidak=ids.filter(n=>s.tanda[n]).length;
+ return rowMetrics(metric('Dorm sudah disemak',Object.keys(s.siap).length+' / '+dorms.length),metric('Murid TIADA',s.tiada.length),metric('Sesi','Prep'))+'<div class="columns">'+
+ card('Roll call (warden)','<div class="actions">'+dorms.map(d=>rcBtn(d+(s.siap[d]?' ✓':''),'rc-dorm',d,d===s.dorm?'':'alt')).join('')+'</div>'+
+  help('Semua murid dikira ADA. Tekan nama yang tiada sahaja; tekan lagi untuk tukar status.')+
+  displayRows(['Murid','Status'],ids.map(n=>[attr(n),rcBtn(s.tanda[n]||'ADA','rc-tanda',n,s.tanda[n]?'':'alt')]))+
+  '<p><b>Ada '+(ids.length-tidak)+' / '+ids.length+'</b></p>'+actions(button('Hantar','rc-hantar','button')),'form-card')+
+ card('Papan utama',(s.tiada.length?'<h3>TIADA</h3>'+displayRows(['Murid','Dorm & sejak','Tindakan'],s.tiada.map(t=>[attr(t.nama),attr(t.dorm)+'<br><small>sejak '+attr(t.sejak)+'</small>',rcBtn('Dah ada','rc-dah',t.nama)+' '+rcBtn('WhatsApp penjaga','rc-wa',t.nama)])):help('Tiada murid TIADA.'))+
+  '<h3>Status dorm</h3>'+displayRows(['Dorm','Status'],dorms.map(d=>[attr(d),s.siap[d]?pill(s.siap[d].ada+' / '+s.siap[d].jumlah+' ada',s.siap[d].ada===s.siap[d].jumlah?'good':'warn'):pill('BELUM DISEMAK','bad')]))+actions(print()))+'</div>';
+};
+handlers['rc-dorm']=c=>{const s=state.rollcall;s.dorm=c.dataset.id;s.tanda={};s.murid[s.dorm].forEach(n=>{if(s.tiada.some(t=>t.nama===n))s.tanda[n]='TIADA';});render();};
+handlers['rc-tanda']=c=>{const s=state.rollcall,n=c.dataset.id,i=rcStatus.indexOf(s.tanda[n]);if(i===rcStatus.length-1)delete s.tanda[n];else s.tanda[n]=rcStatus[i+1];render();};
+handlers['rc-hantar']=()=>{
+ const s=state.rollcall,ids=s.murid[s.dorm];
+ s.tiada=s.tiada.filter(t=>t.dorm!==s.dorm||s.tanda[t.nama]==='TIADA');
+ ids.forEach(n=>{if(s.tanda[n]==='TIADA'&&!s.tiada.some(t=>t.nama===n))s.tiada.push({nama:n,dorm:s.dorm,sejak:'Prep'});});
+ s.siap[s.dorm]={ada:ids.filter(n=>!s.tanda[n]).length,jumlah:ids.length};render();show(s.dorm+' dihantar. Lihat papan utama.');
+};
+handlers['rc-dah']=c=>{const s=state.rollcall;s.tiada=s.tiada.filter(t=>t.nama!==c.dataset.id);delete s.tanda[c.dataset.id];render();show(c.dataset.id+' ditanda dah ada.');};
+handlers['rc-wa']=()=>show('Dalam sistem sebenar, WhatsApp dibuka dengan mesej kepada penjaga. Demo tidak menghantar apa-apa.');
 
 /* ===== Agihan Tugas Guru ===== */
 const tahap=n=>n>=10?['Sangat tinggi','bad']:n>=7?['Tinggi','warn']:n>=4?['Sederhana','']:['Ringan','good'];
