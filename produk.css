@@ -146,3 +146,18 @@ body{padding-bottom:70px}
  .ig-langkah li:not(:last-child)::after{top:78px;bottom:-22px;left:34px;right:auto;border-top:0;border-left:3px dashed #e3d8bd}
  .ig-langkah li:not(:last-child)::before{display:none}
 }
+/* Jalur Pakej Sekolah */
+.pj-jalur{margin:0 0 26px;scroll-margin-top:calc(var(--hdr,0px) + 12px)}
+.pj-jalur h2{font-size:22px;margin:0 0 2px}.pj-jalur>p{margin:0 0 14px;color:var(--redup);font-size:14px}
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pj{position:relative;background:#fff;border:1px solid var(--garis);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;min-width:0}
+.pj-utama{border:2px solid var(--kuning)}
+.pj-pita{position:absolute;top:12px;right:12px;background:var(--hitam);color:var(--kuning);font:900 11px Archivo,sans-serif;padding:4px 8px;border-radius:6px}
+.pj h3{margin:0;font-size:18px;padding-right:100px}.pj-bil{margin:2px 0 10px;font-size:13px;color:var(--redup)}
+.pj ul{list-style:none;margin:0 0 14px;padding:0;font-size:13.5px}
+.pj li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--garis)}
+.pj li a{font-weight:700;color:var(--hitam);text-decoration:underline;white-space:nowrap}
+.pj-kaki{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pj-jimat{font:800 13px Archivo,sans-serif;background:var(--kuning-lembut);padding:2px 8px;border-radius:6px}
+.pj-kaki .btn{padding:11px 26px}
+@media(max-width:640px){.pj-grid{grid-template-columns:1fr}}

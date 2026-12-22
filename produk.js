@@ -126,7 +126,10 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
   {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
    gambar:"assets/app_rc_papan.jpg", galeri:["assets/app_rc_papan.jpg","assets/app_rc_tanda.jpg","assets/app_rc_dorm.jpg","assets/pdf_rc_harian.jpg"],
    ringkas:"Semak kehadiran murid ikut dorm dari telefon. Tekan nama yang tiada sahaja, dan terus nampak siapa belum balik ke asrama.",
-   ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]}
+   ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]},
+  // Pakej Sekolah: dipapar dalam jalur sendiri, bukan dalam grid. gabung = produk untuk kira jimat; sistem = senarai dipapar.
+  {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", harga:"RM249", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
+  {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", harga:"RM429", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}
 ];
 const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
 const WA="601126948623";
@@ -151,6 +154,20 @@ function kadHTML(p,i){
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
 }
+function pakejHTML(p){
+  const asing=p.gabung.reduce((a,k)=>a+nilaiRM((PRODUK.find(x=>x.kod===k)||{}).harga),0), j=jimatBundle(p);
+  const senarai=p.sistem.map(k=>{const x=PRODUK.find(y=>y.kod===k);return x?`<li><span>${esc(x.nama)}</span><a href="${esc(x.demo)}" aria-label="Demo ${esc(x.nama)}">Demo</a></li>`:"";}).join("");
+  return `<article class="pj${p.pita?" pj-utama":""}">${p.pita?`<span class="pj-pita">${esc(p.pita)}</span>`:""}
+  <h3>${esc(p.nama)}</h3><p class="pj-bil">${p.sistem.length} sistem</p><ul>${senarai}</ul>
+  <div class="pj-kaki"><div class="pk-harga">${j?`<s>RM${asing%1?asing.toFixed(2):asing}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j}</span>`:""}<small>${window.KS_PROMO?"harga promo":"bayar sekali"} · satu sekolah</small></div>
+  <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></article>`;
+}
+function lukisPakej(){
+  const grid=document.getElementById('senarai-produk'); if(!grid)return;
+  const mula=document.getElementById('tapis')||grid;
+  mula.insertAdjacentHTML('beforebegin',`<div id="pakej" class="pj-jalur"><h2>Pakej Sekolah</h2><p>Pasang sendiri ikut panduan. Kami bantu melalui WhatsApp.</p><div class="pj-grid">${PRODUK.filter(p=>p.pakej).map(pakejHTML).join("")}</div></div>`);
+  if(location.hash==="#pakej")document.getElementById('pakej').scrollIntoView();
+}
 let KAT_AKTIF="Semua",CARI="";
 const normal=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function lukisProduk(kat){
@@ -158,6 +175,7 @@ function lukisProduk(kat){
   if(kat!==undefined)KAT_AKTIF=kat||"Semua";
   const kata=normal(CARI).split(/\s+/).filter(Boolean);
   const html=PRODUK.map((p,i)=>{
+    if(p.pakej)return "";
     if(KAT_AKTIF!=="Semua"&&p.kat!==KAT_AKTIF)return "";
     if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,senaraiCiri(p).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
     return kadHTML(p,i);}).join("");
@@ -181,15 +199,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   <a class="wa-apung" href="${waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah")}" target="_blank" rel="noopener" aria-label="WhatsApp KotakSenni"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>`);
   const tapis=document.getElementById('tapis');
   if(tapis){
-    const kats=["Semua",...new Set(PRODUK.map(p=>p.kat))];
+    const kats=["Semua",...new Set(PRODUK.filter(p=>!p.pakej).map(p=>p.kat))];
     tapis.innerHTML=`<label class="cari-sistem"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="cari-sistem" placeholder="Cari sistem…" aria-label="Cari sistem" autocomplete="off"></label>`+kats.map((k,i)=>`<button type="button" role="tab" data-kat="${esc(k)}" aria-selected="${i===0}">${k}${k==="Semua"?"":` <small>${PRODUK.filter(p=>p.kat===k).length}</small>`}</button>`).join("");
     tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(b.dataset.kat);});
     const cari=document.getElementById('cari-sistem');let tm;
     cari.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{CARI=cari.value.trim();lukisProduk();},120);});
   }
   const setHdr=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hdr',(h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px');};setHdr();addEventListener('resize',setHdr);
+  lukisPakej();
   lukisProduk("Semua");
-  document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=PRODUK.length);
-  const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id||p.slug===id); if(i>=0)bukaProduk(i);}
+  document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=PRODUK.filter(p=>!p.pakej).length);
+  const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id||p.slug===id); if(i>=0){if(!PRODUK[i].pakej)bukaProduk(i);else if(document.getElementById('pakej'))document.getElementById('pakej').scrollIntoView();}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupProduk();});

@@ -8,6 +8,10 @@ const FAQ = [
  jawapan:"Ada: <b>Sistem Roll Call Asrama</b>. Warden tekan nama yang tiada sahaja ikut dorm, dan papan utama terus tunjuk siapa belum balik. Boleh disambung dengan Sistem Outing Asrama (pilihan). Belum ada imbas QR atau WhatsApp automatik.",
  butang:["lihat:32","beli:32"]},
 /* ---------- Cara beli & bayaran ---------- */
+{id:"pakej", kategori:"Cara beli & bayaran", soalan:"Apa beza Pakej Sekolah Asas dan Lengkap?",
+ kata_kunci:["pakej","pakej sekolah","asas","lengkap","semua sistem","pakej swasta"],
+ jawapan:"<b>Asas</b> ada 5 sistem: Jadual, Relief, Cuti & Keluar Guru, Sahsiah dan One Page Report. <b>Lengkap</b> ada 10: Asas + PIBG Digital, PBD, Headcount, Rekod Perkembangan Murid dan Kehadiran Program & Sijil. Satu pakej untuk satu sekolah. Pasang sendiri ikut panduan, kami bantu melalui WhatsApp.",
+ butang:["halaman:system.html#pakej|Lihat pakej"]},
 {id:"cara-beli", kategori:"Cara beli & bayaran", soalan:"Macam mana nak beli?",
  kata_kunci:["beli","cara beli","bayar","bayaran","duitnow","qr","order","tempah sistem","purchase"],
  jawapan:"Pilih sistem → isi borang → bayar DuitNow QR ikut <b>jumlah TEPAT yang dipaparkan</b> → muat naik resit. Pautan salinan + panduan dihantar ke emel cikgu.",
