@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KotakSenni — Sistem Sekolah Siap Guna</title>
+<title>KotakSenni — Sistem Sekolah, Siap Guna</title>
 <meta name="description" content="20+ sistem sekolah dalam Google Sheets: jadual waktu, guru ganti, sahsiah, PBD, headcount, asrama dan banyak lagi. Bayar sekali, bantuan pemasangan percuma.">
 <meta name="theme-color" content="#FFC20E">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="produk.css?v=20261220a">
-<link rel="stylesheet" href="style.css?v=20261222t">
+<link rel="stylesheet" href="style.css?v=20261222u">
 <style>
 .eb-banner{display:flex;align-items:center;gap:18px;background:var(--kuning-lembut);border:1px solid #f1dc95;border-radius:18px;padding:14px 20px;margin-block:28px;width:calc(100% - 40px);max-width:860px}
 .eb-banner img{border-radius:4px;box-shadow:0 6px 14px rgba(35,31,32,.25)}
@@ -71,7 +71,9 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
       <p>Jadual waktu, guru ganti, slip peperiksaan, sahsiah, kokurikulum dan asrama dalam Google Sheets sekolah anda. Bayar sekali, bantuan pemasangan percuma.</p>
       <div class="hero-btns"><a href="#produk" class="btn btn-kuning">Lihat 20+ Sistem →</a><a href="system#cara-beli" class="btn btn-garis">Cara Beli</a></div>
       </div>
-      <div class="ks-anim" aria-hidden="true">
+      <div class="ks-anim">
+        <span class="ka-contoh">Contoh situasi</span>
+        <div aria-hidden="true" style="display:contents">
         <div class="ka-kacau ka-k1"><b>Kumpulan Guru</b>Siapa ada jadual terkini? 😩</div>
         <div class="ka-kacau ka-k2 ka-fail">📄 jadual_v3_FINAL(2).xlsx</div>
         <div class="ka-kacau ka-k3 ka-nota">Relief esok siapa?? 🙏</div>
@@ -86,12 +88,13 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
           <div class="ka-baris ka-b4"><span>PBD &amp; Headcount</span><em>✓ laporan siap</em></div>
         </div>
         <span class="ka-tag ka-t1">Jadual</span><span class="ka-tag ka-t2">Relief</span><span class="ka-tag ka-t3">Asrama</span><span class="ka-tag ka-t4">Kokurikulum</span>
+        </div>
       </div>
     </div>
   </section>
 
   <aside class="wrap eb-banner" aria-label="Ebook percuma">
-    <img src="ebook-mula/kulit.jpg" alt="" width="57" height="80">
+    <img src="ebook-mula/kulit.jpg" alt="Kulit ebook percuma Mula Tahun, Google Sheets dan AI untuk Cikgu" width="57" height="80">
     <p><b>Ebook percuma untuk mula tahun</b><span>Mula Tahun, Google Sheets dan AI untuk Cikgu.</span></p>
     <a class="btn btn-kuning" href="percuma">Muat turun →</a>
   </aside>
@@ -195,7 +198,7 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
 </footer>
 <script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
 <script src="produk.js?v=20261222g"></script>
-<script src="musim.js?v=3"></script>
+<script src="musim.js?v=4"></script>
 <script src="faq.js?v=1" defer></script>
 <script src="tanya.js?v=1" defer></script>
 </body>
