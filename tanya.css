@@ -1,0 +1,36 @@
+/* Tanya KotakSenni */
+.ty-btn{position:fixed;right:12px;bottom:12px;z-index:80;display:flex;align-items:center;gap:6px;height:48px;padding:0 18px;border:2px solid #231F20;border-radius:999px;background:#FFC20E;color:#231F20;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+body:has(.wa-apung) .ty-btn{bottom:70px}
+body:has(.pkm:not([hidden])) .ty-btn{display:none}
+.ty-panel{position:fixed;right:12px;bottom:12px;z-index:9000;width:360px;height:min(600px,calc(100vh - 24px));display:flex;flex-direction:column;background:#fff;color:#231F20;border:1px solid #E7E5DF;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left}
+.ty-panel[hidden]{display:none}
+.ty-panel *{box-sizing:border-box;margin:0}
+.ty-atas{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#231F20;color:#fff;padding:12px 14px}
+.ty-atas strong{display:block;font:900 16px/1.2 Archivo,system-ui,sans-serif;color:#FFC20E}
+.ty-atas small{color:#cfcdd0;font-size:12px}
+.ty-tutup{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#414042;color:#fff;font-size:16px;cursor:pointer;padding:0}
+.ty-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px;background:#FAFAF7}
+.ty-msg{max-width:92%;padding:10px 12px;border-radius:14px;margin-bottom:8px;overflow-wrap:anywhere}
+.ty-bot{background:#fff;border:1px solid #E7E5DF;border-bottom-left-radius:4px}
+.ty-saya{background:#FFC20E;margin-left:auto;width:fit-content;border-bottom-right-radius:4px}
+.ty-baris{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ty-aksi{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:2px solid #414042;border-radius:999px;font-weight:600;font-size:13px;color:#231F20;text-decoration:none}
+.ty-beli{background:#FFC20E;border-color:#FFC20E}
+.ty-wa{background:#128C4A;border-color:#128C4A;color:#fff}
+.ty-tab,.ty-senarai,.ty-susul{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ty-senarai{flex-direction:column;align-items:flex-start}
+.ty-kat,.ty-cip{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#231F20;border-radius:999px;min-height:34px;padding:7px 12px;cursor:pointer;text-align:left}
+.ty-kat{background:#fff;border:1px solid #414042}
+.ty-kat[aria-pressed="true"]{background:#414042;color:#fff}
+.ty-cip{background:#FFF4D1;border:1px solid #f0d77a;border-radius:14px}
+.ty-semua{background:#fff;border-color:#E7E5DF}
+.ty-bawah{display:flex;gap:8px;padding:10px;border-top:1px solid #E7E5DF;background:#fff}
+.ty-input{flex:1;min-width:0;height:42px;padding:0 14px;border:1px solid #c9c7c1;border-radius:999px;font:400 16px Inter,system-ui,sans-serif;color:#231F20;background:#fff}
+.ty-hantar{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:#FFC20E;color:#231F20;font-size:15px;cursor:pointer;padding:0}
+.ty-btn:focus-visible,.ty-panel :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:640px){
+  .ty-penuh{display:none}
+  .ty-panel{inset:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}
+  .ty-bawah{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  html.ty-buka,html.ty-buka body{overflow:hidden}
+}
