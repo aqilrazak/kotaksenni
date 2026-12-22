@@ -288,3 +288,41 @@ img{max-width:100%}
 @media(max-width:600px){.ks-siapa{padding:36px 0}.siapa-kad{padding:28px 20px}.siapa-ikon{width:60px;height:60px;font-size:36px}}
 
 .ka-contoh{position:absolute;right:0;bottom:-4px;z-index:5;background:#fff;border:1px solid #ddd;color:#666;font:600 11px Inter,sans-serif;letter-spacing:.5px;padding:3px 9px;border-radius:99px}
+
+/* Animasi hero halaman Sistem: jadual → relief → laporan (gelung 12s) */
+.hs{position:relative;container-type:inline-size;aspect-ratio:16/10.4;background:#fff;border-radius:12px;overflow:hidden;display:flex;font-family:Inter,sans-serif;color:#231F20}
+.hs i,.hs em,.hs s{font-style:normal;text-decoration:none}
+.hs-sisi{position:relative;width:23cqw;background:#231F20;padding:4cqw 2cqw;flex:none}
+.hs-logo{display:flex;height:4cqw;margin-bottom:4cqw;font:800 2cqw/4cqw Inter,sans-serif}
+.hs-logo b{background:#FFC20E;padding:0 1cqw}.hs-logo b+b{background:#fff}
+.hs-m{position:relative;display:block;height:7cqw;line-height:7cqw;padding-left:2cqw;font-size:2.7cqw;font-weight:600;color:#fff;mix-blend-mode:normal}
+.hs-pil{position:absolute;left:2cqw;right:2cqw;top:12cqw;height:7cqw;border-radius:1.6cqw;background:#5a5038;border-left:.7cqw solid #FFC20E;animation:hsPil 12s infinite}
+.hs-isi{position:relative;flex:1}
+.hs-babak{position:absolute;inset:0;padding:4cqw;opacity:0;animation:hsBabak 12s var(--b) infinite both}
+.hs-atas{display:flex;justify-content:space-between;align-items:center;height:6cqw;margin-bottom:3cqw;font-size:3.4cqw}
+.hs-btn{background:#FFC20E;font-size:2.5cqw;font-weight:700;padding:1.5cqw 3cqw;border-radius:9cqw;animation:hsTekan 12s var(--d) infinite both}
+.hs-grid{display:grid;grid-template-columns:7cqw repeat(6,1fr);grid-template-rows:3.4cqw repeat(5,6cqw);gap:.7cqw;font-size:2.3cqw;font-weight:700;text-align:center}
+.hs-grid i{border-radius:1.1cqw;display:grid;place-items:center}
+.hs-h{color:#666}.hs-d{background:#231F20;color:#fff}.hs-r{background:repeating-linear-gradient(135deg,#eee 0 4px,#f8f8f8 4px 8px)}
+.hs-s{animation:hsMuncul 12s var(--d) infinite both}
+.hs-a{background:#ffe08a}.hs-b{background:#c9f0d3}.hs-c{background:#f9d0dc}.hs-f{background:#c8dcfa}.hs-e{background:#e3d5f9}
+.hs-siap{position:absolute;right:4cqw;bottom:2cqw;background:#1E8E3E;color:#fff;font-size:2.6cqw;font-weight:700;padding:1.6cqw 3cqw;border-radius:9cqw;animation:hsMuncul 12s var(--d) infinite both}
+.hs-hadir{display:flex;align-items:center;gap:2cqw;font-size:2.8cqw;font-weight:600;margin-bottom:2.4cqw}
+.hs-hadir i{width:6cqw;height:6cqw;border-radius:50%;background:#231F20;color:#FFC20E;display:grid;place-items:center}
+.hs-hadir em{background:#fde2e2;color:#a61b1b;font-size:2.3cqw;padding:.8cqw 2cqw;border-radius:9cqw}
+.hs-baris{display:grid;grid-template-columns:12cqw 15cqw 1fr 20cqw;align-items:center;height:7.4cqw;padding:0 2cqw;margin-bottom:1.2cqw;background:#f6f5f1;border-radius:1.6cqw;font-size:2.4cqw;animation:hsGeser 12s var(--d) infinite both}
+.hs-baris s{color:#777;text-decoration:line-through}.hs-baris em{font-weight:700;color:#176b30}
+.hs-pdf{width:34cqw;height:40cqw;margin:0 auto;background:#fff;border:1px solid #ddd;border-top:1.4cqw solid #FFC20E;box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.14);padding:3cqw;font-size:2.6cqw;animation:hsKertas 12s 9.1s infinite both}
+.hs-pdf q{display:block;height:1.1cqw;background:#e6e4de;border-radius:9px;margin-top:1.6cqw;quotes:none}.hs-pdf q:nth-of-type(even){width:70%}
+.hs-carta{display:flex;align-items:flex-end;gap:1.6cqw;height:16cqw;margin-top:2.4cqw;border-bottom:1px solid #bbb}
+.hs-carta u{flex:1;height:var(--t);background:#FFC20E;border-radius:.6cqw .6cqw 0 0;transform-origin:bottom;animation:hsNaik 12s var(--d) infinite both}.hs-carta u:nth-child(even){background:#231F20}
+.hs-kursor{position:absolute;width:5cqw;left:0;top:0;animation:hsKursor 12s infinite}
+@keyframes hsBabak{0%{opacity:0}2%,31%{opacity:1}33.3%,100%{opacity:0}}
+@keyframes hsPil{0%,31%{transform:none}34%,64%{transform:translateY(7cqw)}67%,97%{transform:translateY(14cqw)}100%{transform:none}}
+@keyframes hsTekan{0%{transform:none}1%{transform:scale(.88)}3%,100%{transform:none}}
+@keyframes hsMuncul{0%{opacity:0;transform:scale(.5)}2%{opacity:1;transform:scale(1.08)}3%,40%{opacity:1;transform:none}41%,100%{opacity:0;transform:scale(.5)}}
+@keyframes hsGeser{0%{opacity:0;transform:translateX(6cqw)}3%,40%{opacity:1;transform:none}41%,100%{opacity:0;transform:translateX(6cqw)}}
+@keyframes hsKertas{0%{opacity:0;transform:translateY(12cqw)}4%,40%{opacity:1;transform:none}41%,100%{opacity:0;transform:translateY(12cqw)}}
+@keyframes hsNaik{0%{transform:scaleY(0)}5%,40%{transform:none}41%,100%{transform:scaleY(0)}}
+@keyframes hsKursor{0%{transform:translate(55cqw,48cqw)}6.5%,11%{transform:translate(88cqw,7cqw)}20%,33%{transform:translate(70cqw,52cqw)}40%,44%{transform:translate(88cqw,7cqw)}53%,66%{transform:translate(60cqw,54cqw)}73.5%,78%{transform:translate(88cqw,7cqw)}88%,100%{transform:translate(55cqw,48cqw)}}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important}.hs-babak:first-child{opacity:1}.hs-kursor{display:none}}
