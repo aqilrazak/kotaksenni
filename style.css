@@ -286,3 +286,5 @@ img{max-width:100%}
 .siapa-lencana li{background:#231F20;color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px}
 .siapa-lencana li:first-child{background:#FFC20E;color:#231F20}
 @media(max-width:600px){.ks-siapa{padding:36px 0}.siapa-kad{padding:28px 20px}.siapa-ikon{width:60px;height:60px;font-size:36px}}
+
+.ka-contoh{position:absolute;right:0;bottom:-4px;z-index:5;background:#fff;border:1px solid #ddd;color:#666;font:600 11px Inter,sans-serif;letter-spacing:.5px;padding:3px 9px;border-radius:99px}

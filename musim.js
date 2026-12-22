@@ -28,10 +28,6 @@
   });
 
 
-  // Nota harga halaman Sistem semasa promo
-  function notaHarga() { var n = document.getElementById('nota-harga'); if (n) n.innerHTML = '<b>PROMO 50%</b> Semua sistem sehingga 4 Januari 2027. Selepas itu harga pelancaran hingga 31 Januari 2027.'; }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notaHarga); else notaHarga();
-
   var hariLagi = Math.max(1, Math.ceil((myt(PROMO.tamat) + 864e5 - kini) / 864e5));
   var css = '.ms-bar{position:relative;z-index:60;background:#231F20;color:#fff;text-align:center;font:600 14px Inter,sans-serif;padding:9px 44px 9px 14px;line-height:1.4}' +
     '.ms-bar b{color:#FFC20E}.ms-bar a{color:#FFC20E;font-weight:700;margin-left:6px;white-space:nowrap}' +
