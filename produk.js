@@ -163,8 +163,7 @@ function pakejHTML(p){
   <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></article>`;
 }
 function lukisPakej(){
-  const grid=document.getElementById('senarai-produk'); if(!grid)return;
-  const mula=document.getElementById('tapis')||grid;
+  const mula=document.getElementById('pakej-sini')||document.getElementById('tapis')||document.getElementById('senarai-produk'); if(!mula)return;
   mula.insertAdjacentHTML('beforebegin',`<div id="pakej" class="pj-jalur"><h2>Pakej Sekolah</h2><p>Pasang sendiri ikut panduan. Kami bantu melalui WhatsApp.</p><div class="pj-grid">${PRODUK.filter(p=>p.pakej).map(pakejHTML).join("")}</div></div>`);
   if(location.hash==="#pakej")document.getElementById('pakej').scrollIntoView();
 }
