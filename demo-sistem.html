@@ -50,9 +50,11 @@ const names={
  '24':['Sistem Portal Eviden SK@S','Hantar eviden ikut standard, semak dan luluskan sebagai admin, kemudian lihat peratus kelengkapan setiap standard naik serta-merta.','eviden'],
  '26':['Sistem Merentas Desa','Catat tempat penamat dengan menaip no. bib, lihat keputusan individu dan skor pasukan rumah dikira automatik.','merentas'],
  '27':['Bundle Sukan Tahunan','Isi keputusan olahraga dan catat penamat merentas desa dalam satu sistem; kedudukan rumah dikira automatik.','sukantahunan'],
+ '30':['Sistem Cuti & Keluar Guru','Mohon cuti atau keluar sekejap sebagai guru, kemudian luluskan sebagai GPK dan Pengetua. Lihat siapa tiada hari ini.','cuti'],
+ '31':['Bundle Relief + Cuti Guru','Cuti yang diluluskan terus masuk ke Auto Relief. Luluskan permohonan, kemudian jana guru ganti.','cuti','relief'],
  '25':['Sistem Pinjaman Buku Teks (SPBT)','Agih set buku ikut tingkatan kepada satu kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta tunggakan gantian dikira ikut harga.','spbt']
 };
-const tabLabels={jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
+const tabLabels={cuti:'Cuti & Keluar Guru',jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
 const product=Object.hasOwn(names,entry)?names[entry]:null;
 let active=product?.[2];
@@ -106,6 +108,7 @@ function createState(){
   tempahan:{room:'Makmal Komputer',date:dateDemo,month:'2027-01',bookings:[{id:'kunci',room:'Makmal Komputer',date:dateDemo,start:'08:00',end:'09:00',note:'ASK 2 Amanah',locked:true}]},
   outing:{role:'Penjaga',records:[],kioskTime:'11:40'},
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
+  cuti:{bil:4,mohon:[{id:'C001',guru:'G02',jenis:'Kursus',tarikh:'2027-01-11',masa:'',sebab:'Kursus PdPc daerah',status:'Menunggu GPK'},{id:'C002',guru:'G04',jenis:'Keluar sekejap',tarikh:'2027-01-11',masa:'10:00-12:00',sebab:'Urusan di pejabat PPD',status:'Diluluskan'},{id:'C003',guru:'G05',jenis:'Cuti sakit (MC)',tarikh:'2027-01-08',masa:'',sebab:'Demam',status:'Diluluskan'}],relief:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
   tugas:{jawatan:[['J01','Setiausaha Kurikulum','Kurikulum',5],['J02','Ketua Panitia Sains','Kurikulum',4],['J03','Guru Kelas','HEM',3],['J04','Penyelaras SPBT','HEM',4],['J05','Setiausaha Sukan','Kokurikulum',4],['J06','Penasihat Kelab Robotik','Kokurikulum',2],['J07','Penyelaras Data','Pentadbiran',5],['J08','Ketua Bidang Teknik','Kurikulum',5]],agih:{J01:'G01',J03:'G02',J05:'G02'}},
   perkembangan:{pilih:'P3',murid:[
@@ -590,6 +593,45 @@ submissions.aset=data=>{
  state.aset.log.unshift(i.nama+' dipinjam oleh '+i.oleh);render();show('Pinjaman direkodkan.');
 };
 handlers['aset-pulang']=clicked=>{const i=state.aset.items.find(x=>x.kod===clicked.dataset.id);state.aset.log.unshift(i.nama+' dipulangkan');Object.assign(i,{status:'Ada',oleh:'',pulang:''});render();show('Aset dipulangkan.');};
+
+/* ===== Cuti & Keluar Guru ===== */
+const cutiPeringkat={'Menunggu GPK':['Lulus (GPK)','Menunggu Pengetua'],'Menunggu Pengetua':['Lulus (Pengetua)','Diluluskan']};
+const cutiPill=st=>pill(st,st==='Diluluskan'?'good':st==='Ditolak'?'bad':'warn');
+modules.cuti=()=>{
+ const s=state.cuti,hari=s.mohon.filter(m=>m.tarikh===dateDemo&&m.status==='Diluluskan');
+ const tunggu=s.mohon.filter(m=>cutiPeringkat[m.status]).length;
+ return rowMetrics(metric('Tiada hari ini',hari.length),metric('Menunggu kelulusan',tunggu),metric('Jumlah permohonan',s.mohon.length))+'<div class="columns">'+
+ card('Mohon cuti / keluar (guru)',form('cuti',fields(select('Guru','guru',namesGuru,'G01'),select('Jenis','jenis',['Cuti rehat khas','Cuti sakit (MC)','Kursus','Keluar sekejap','Urusan peribadi'],'Keluar sekejap'),
+  input('Tarikh','tarikh',dateDemo,'date','required'),input('Masa (keluar sekejap)','masa','08:00-10:00','text','maxlength="11" placeholder="cth 10:00-12:00"'),area('Sebab','sebab','Temujanji klinik',200))+actions(submit('Hantar permohonan')))+
+  help('Dalam sistem sebenar, guru mohon dari telefon dan boleh lampirkan surat atau MC. Pentadbir dapat emel.'),'form-card')+
+ card('Kelulusan (GPK → Pengetua)',displayRows(['Guru','Jenis & tarikh','Status','Tindakan'],s.mohon.map(m=>[attr(teacherName(m.guru)),attr(m.jenis)+'<br><small>'+attr(m.tarikh+(m.masa?' · '+m.masa:''))+'</small>',cutiPill(m.status),
+  cutiPeringkat[m.status]?'<button type="button" class="button small no-print" data-action="cuti-lulus" data-id="'+m.id+'">'+cutiPeringkat[m.status][0]+'</button> <button type="button" class="button alt small no-print" data-action="cuti-tolak" data-id="'+m.id+'">Tolak</button>':(m.status==='Diluluskan'&&m.jenis==='Keluar sekejap'?'<button type="button" class="button alt small no-print" data-action="cuti-slip" data-id="'+m.id+'">Slip keluar</button>':'')]))+
+  (s.slip?'<div class="card"><h3>Slip Keluar</h3>'+displayRows(['Perkara','Butiran'],[['Nama',attr(teacherName(s.slip.guru))],['Tarikh',attr(s.slip.tarikh)],['Masa',attr(s.slip.masa||'-')],['Sebab',attr(s.slip.sebab)],['Status','Diluluskan Pengetua']])+'</div>':'')+
+  '<h3>Siapa tiada hari ini (Isnin, 11 Jan)</h3>'+displayRows(['Guru','Jenis','Masa'],hari.map(m=>[attr(teacherName(m.guru)),attr(m.jenis),attr(m.masa||'Sepanjang hari')]))+
+  (entry==='31'&&s.relief.length?help('Dihantar ke Auto Relief: '+s.relief.map(teacherName).join(', ')+'.')+actions(button('Jana guru ganti di Auto Relief','cuti-ke-relief','button')):'')+
+  actions(print()))+'</div>';
+};
+submissions.cuti=data=>{
+ const tarikh=get(data,'tarikh'),jenis=get(data,'jenis'),masa=get(data,'masa'),sebab=get(data,'sebab');
+ must(validDate(tarikh),'Tarikh tidak sah.');mustText(sebab,'Isi sebab.');
+ must(jenis!=='Keluar sekejap'||/^\d{2}:\d{2}-\d{2}:\d{2}$/.test(masa),'Isi masa keluar, cth 10:00-12:00.');
+ const s=state.cuti;const id='C'+String(++s.bil).padStart(3,'0');
+ s.mohon.unshift({id,guru:get(data,'guru'),jenis,tarikh,masa:jenis==='Keluar sekejap'?masa:'',sebab,status:'Menunggu GPK'});
+ render();show('Permohonan dihantar. Sekarang cuba luluskan sebagai GPK.');
+};
+handlers['cuti-lulus']=clicked=>{
+ const m=state.cuti.mohon.find(x=>x.id===clicked.dataset.id);m.status=cutiPeringkat[m.status][1];
+ if(m.status==='Diluluskan'&&entry==='31'&&m.tarikh===dateDemo&&!state.cuti.relief.includes(m.guru))state.cuti.relief.push(m.guru);
+ render();show(m.status==='Diluluskan'?(entry==='31'&&m.tarikh===dateDemo?'Diluluskan. Guru ini terus ditanda tidak hadir dalam Auto Relief.':'Diluluskan. Guru dimaklumkan melalui emel.'):'Lulus peringkat GPK. Seterusnya Pengetua.');
+};
+handlers['cuti-tolak']=clicked=>{const m=state.cuti.mohon.find(x=>x.id===clicked.dataset.id);m.status='Ditolak';render();show('Permohonan ditolak.');};
+handlers['cuti-slip']=clicked=>{state.cuti.slip=state.cuti.mohon.find(x=>x.id===clicked.dataset.id);render();show('Slip keluar sedia untuk dicetak.');};
+handlers['cuti-ke-relief']=()=>{
+ const g=state.cuti.relief[state.cuti.relief.length-1],m=state.cuti.mohon.find(x=>x.guru===g&&x.status==='Diluluskan'&&x.tarikh===dateDemo);
+ const scope=m&&m.masa&&m.masa<'10:01'?'pagi':'semua',result=profile().relief[['Isnin',g,scope].join('|')];
+ state.relief={day:'Isnin',teacher:g,scope,result:result||null};active='relief';render();
+ show(result?'Guru ganti dijana untuk '+teacherName(g)+'.':'Pilih guru dan jana agihan.');
+};
 
 /* ===== Agihan Tugas Guru ===== */
 const tahap=n=>n>=10?['Sangat tinggi','bad']:n>=7?['Tinggi','warn']:n>=4?['Sederhana','']:['Ringan','good'];
