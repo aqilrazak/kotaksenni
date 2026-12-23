@@ -45,6 +45,10 @@ const FAQ = [
  kata_kunci:["pasang","pemasangan","setup","bantu","bantuan","tak pandai","ajar"],
  jawapan:"Ada. Bantuan pemasangan adalah <b>percuma</b>.",
  butang:[]},
+{id:"terma", kategori:"Cara beli & bayaran", soalan:"Apa terma dan privasi?",
+ kata_kunci:["terma","privasi","syarat","data","selamat","bayaran balik","refund","data murid"],
+ jawapan:"Lesen untuk satu sekolah, bayar sekali, tiada bayaran balik selepas pautan dihantar. Data sistem kekal dalam Google Drive sekolah; sesetengah fungsi (cth KotakAI, Telegram, emel) menghantar maklumat ke luar fail.",
+ butang:["halaman:terma.html|Baca Terma & Privasi"]},
 /* ---------- Penggunaan umum ---------- */
 {id:"install", kategori:"Penggunaan umum", soalan:"Perlu install apa-apa?",
  kata_kunci:["install","instal","download app","aplikasi","telefon","phone","laptop","pc","komputer","google sheets"],
