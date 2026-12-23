@@ -102,7 +102,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
   {nama:"Sistem Kokurikulum", kod:"02", demo:"demo-sistem.html?produk=02", kat:"Pentadbiran", status:"sedia", harga:"RM79", hargaAsal:"RM119",
    gambar:"assets/app_kk_pajsk.jpg", galeri:["assets/app_kk_pajsk.jpg","assets/app_kk_hadir.jpg","assets/app_kk_unit.jpg","assets/app_kk_pecahan.jpg","assets/pdf_kk_pajsk.jpg","assets/pdf_kk_unit.jpg"],
    ringkas:"Kehadiran perjumpaan, jawatan, pencapaian dan penilaian ahli dalam satu sistem. Anggaran skor PAJSK dikira automatik.",
-   ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Naik tingkatan automatik setiap tahun"]},
+   ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Rekod jawatan & pencapaian setiap ahli"]},
   {nama:"e-Kawalan Bilik Darjah", kod:"03", demo:"demo-sistem.html?produk=03", kat:"Pentadbiran", status:"sedia", harga:"RM49", hargaAsal:"RM79",
    gambar:"assets/app_kwl_rekod.jpg", galeri:["assets/app_kwl_rekod.jpg","assets/app_kwl_mobile.jpg","assets/app_kwl_hari.jpg","assets/pdf_kwl_buku.jpg","assets/pdf_kwl_harian.jpg"],
    ringkas:"Buku kawalan kelas digital. Guru rekod masuk kelas, topik PdP dan murid tidak hadir terus dari telefon.",
@@ -123,7 +123,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
    ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
    ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]},
-  {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+  {nama:"Sistem Roll Call Asrama", kod:"32", tahan:true, demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
    gambar:"assets/app_rc_papan.jpg", galeri:["assets/app_rc_papan.jpg","assets/app_rc_tanda.jpg","assets/app_rc_dorm.jpg","assets/pdf_rc_harian.jpg"],
    ringkas:"Semak kehadiran murid ikut dorm dari telefon. Tekan nama yang tiada sahaja, dan terus nampak siapa belum balik ke asrama.",
    ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]},
@@ -135,6 +135,9 @@ const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_
 const WA="601126948623";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlBeli=p=>(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
+// tahan:true = produk sedang dikemas kini. Butang Beli jadi Tanya (WhatsApp). Buang tahan bila siap.
+const butangBeli=p=>p.tahan?`<a class="btn btn-kuning" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama+". Mohon maklumkan bila sedia.")}" target="_blank" rel="noopener">Tanya</a>`:`<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a>`;
+const notaTahan=p=>p.tahan?`<span style="display:block;font-size:13px;font-weight:600;color:#8A5A00;margin-bottom:8px">Sedang dikemas kini</span>`:"";
 const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 // Jimat bundle = jumlah harga semasa produk dalam gabung[] tolak harga bundle. Dikira semasa kad dilukis,
 // jadi sentiasa ikut harga yang dipaparkan (termasuk promo musim.js). Dalam ciri, tulis {jimat}.
@@ -150,9 +153,9 @@ const senaraiCiri=p=>{const j=jimatBundle(p);return (p.ciri||[]).filter(c=>j||!c
 function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(p.gambar)}" alt="" loading="lazy"></button>
-  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}
+  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
-  <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></div></article>`;
+  <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }
 function pakejHTML(p){
   const asing=p.gabung.reduce((a,k)=>a+nilaiRM((PRODUK.find(x=>x.kod===k)||{}).harga),0), j=jimatBundle(p);
@@ -185,11 +188,11 @@ function bukaProduk(i){
   m.querySelector('.pkm-isi').innerHTML=`<div class="pkm-gal">${(p.galeri||[p.gambar]).map(g=>`<img src="${esc(g)}" alt="Screenshot ${esc(p.nama)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join("")}</div>
   <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
-  <ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+  ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
   ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
   <div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b><small>${window.KS_PROMO?"harga promo":"harga pelancaran"}</small></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya nak tanya tentang "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
-  <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div>`;
+  ${butangBeli(p)}</div>`;
   m.hidden=false; document.body.style.overflow="hidden"; m.querySelector('.pkm-tutup').focus();
 }
 function tutupProduk(){document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}

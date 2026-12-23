@@ -5,8 +5,8 @@
 const FAQ = [
 {id:"rollcall", kategori:"Penggunaan umum", soalan:"Ada sistem roll call asrama?",
  kata_kunci:["roll call","rollcall","asrama","dorm","warden","kehadiran asrama","murid tiada"],
- jawapan:"Ada: <b>Sistem Roll Call Asrama</b>. Warden tekan nama yang tiada sahaja ikut dorm, dan papan utama terus tunjuk siapa belum balik. Boleh disambung dengan Sistem Outing Asrama (pilihan). Belum ada imbas QR atau WhatsApp automatik.",
- butang:["lihat:32","beli:32"]},
+ jawapan:"Ada: <b>Sistem Roll Call Asrama</b>. Warden tekan nama yang tiada sahaja ikut dorm, dan papan utama terus tunjuk siapa belum balik. Boleh disambung dengan Sistem Outing Asrama (pilihan). Belum ada imbas QR atau WhatsApp automatik. Sistem ini <b>sedang dikemas kini</b>. WhatsApp kami dan kami maklumkan bila sedia.",
+ butang:["lihat:32"]},
 /* ---------- Cara beli & bayaran ---------- */
 {id:"pakej", kategori:"Cara beli & bayaran", soalan:"Apa beza Pakej Sekolah Asas dan Lengkap?",
  kata_kunci:["pakej","pakej sekolah","asas","lengkap","semua sistem","pakej swasta"],
