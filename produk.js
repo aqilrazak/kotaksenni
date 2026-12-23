@@ -208,6 +208,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     cari.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{CARI=cari.value.trim();lukisProduk();},120);});
   }
   const setHdr=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hdr',(h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px');};setHdr();addEventListener('resize',setHdr);
+  // Halaman pilihan (cth sekolah-rendah): <div class="pk-grid" data-pilih="08,30"></div>
+  document.querySelectorAll('[data-pilih]').forEach(b=>{b.innerHTML=b.dataset.pilih.split(',').map(k=>{const i=PRODUK.findIndex(p=>p.kod===k);return i<0?"":kadHTML(PRODUK[i],i);}).join("");});
   lukisPakej();
   lukisProduk("Semua");
   document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=PRODUK.filter(p=>!p.pakej).length);
