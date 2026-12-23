@@ -161,3 +161,5 @@ body{padding-bottom:70px}
 .pj-jimat{font:800 13px Archivo,sans-serif;background:var(--kuning-lembut);padding:2px 8px;border-radius:6px}
 .pj-kaki .btn{padding:11px 26px}
 @media(max-width:640px){.pj-grid{grid-template-columns:1fr}}
+
+.pk-alat{display:inline-block;font-size:13px;font-weight:600;text-decoration:underline;margin-bottom:8px}
