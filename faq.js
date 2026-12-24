@@ -10,7 +10,7 @@ const FAQ = [
 /* ---------- Cara beli & bayaran ---------- */
 {id:"pakej", kategori:"Cara beli & bayaran", soalan:"Apa beza Pakej Sekolah Asas dan Lengkap?",
  kata_kunci:["pakej","pakej sekolah","asas","lengkap","semua sistem","pakej swasta"],
- jawapan:"<b>Asas</b> ada 5 sistem: Jadual, Relief, Cuti & Keluar Guru, Sahsiah dan One Page Report. <b>Lengkap</b> ada 10: Asas + PIBG Digital, PBD, Headcount, Rekod Perkembangan Murid dan Kehadiran Program & Sijil. Satu pakej untuk satu sekolah. Pasang sendiri ikut panduan, kami bantu melalui WhatsApp.",
+ jawapan:"<b>Asas</b> ada 5 sistem: Jadual, Relief, Cuti & Keluar Guru, Sahsiah dan One Page Report. <b>Lengkap</b> ada 10: Asas + PIBG Digital, PBD, Headcount, Rekod Perkembangan Murid dan Kehadiran Program & Sijil. Katalog kami ada 20+ sistem semuanya. Satu pakej untuk satu sekolah. Pasang sendiri ikut panduan, kami bantu melalui WhatsApp.",
  butang:["halaman:system.html#pakej|Lihat pakej"]},
 {id:"pakej-naik-taraf", kategori:"Cara beli & bayaran", soalan:"Sudah beli Pakej Asas, boleh naik taraf ke Lengkap?",
  kata_kunci:["naik taraf","upgrade","tukar pakej","asas ke lengkap"],
@@ -18,7 +18,7 @@ const FAQ = [
  butang:["halaman:system.html#pakej|Lihat pakej"]},
 {id:"pakej-sudah-beli", kategori:"Cara beli & bayaran", soalan:"Sekolah sudah beli salah satu sistem. Ada potongan untuk pakej?",
  kata_kunci:["sudah beli","dah beli","potongan pakej","diskaun pakej"],
- jawapan:"Tiada potongan khas. Kira dahulu: kadang-kadang lebih murah beli sistem yang belum ada satu per satu.",
+ jawapan:"Harga bundle dan pakej memang lebih murah daripada beli satu per satu. Kalau sekolah sudah ada salah satu sistem, harga pakej kekal sama. Kira dahulu: kadang-kadang lebih murah beli sistem yang belum ada sahaja.",
  butang:["halaman:system.html#pakej|Lihat pakej"]},
 {id:"cara-beli", kategori:"Cara beli & bayaran", soalan:"Macam mana nak beli?",
  kata_kunci:["beli","cara beli","bayar","bayaran","duitnow","qr","order","tempah sistem","purchase"],

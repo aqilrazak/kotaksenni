@@ -27,6 +27,8 @@
 .eb-banner{display:flex;align-items:center;gap:18px;background:var(--kuning-lembut);border:1px solid #f1dc95;border-radius:18px;padding:14px 20px;margin-block:28px;width:calc(100% - 40px);max-width:860px}
 .eb-banner img{border-radius:4px;box-shadow:0 6px 14px rgba(35,31,32,.25)}
 .eb-banner p{flex:1;line-height:1.45}.eb-banner b{display:block}.eb-banner span{font-size:14px;color:var(--redup)}
+.laris{padding-block:36px 8px}.laris .head{margin-bottom:22px}.laris .pk-grid{grid-template-columns:repeat(3,1fr);max-width:960px;margin-inline:auto}
+@media(max-width:640px){.laris .pk-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.eb-banner{flex-wrap:wrap}.eb-banner p{flex-basis:calc(100% - 80px)}.eb-banner .btn{width:100%;justify-content:center}}
 </style>
 <link rel="icon" href="/kotaksenni/favicon.svg" type="image/svg+xml"><link rel="icon" href="/kotaksenni/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/kotaksenni/apple-touch-icon.png"><link rel="manifest" href="/kotaksenni/site.webmanifest"><meta name="theme-color" content="#231F20">
@@ -55,11 +57,11 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
         <span class="logo-mark" style="font-size:20px"><span class="logo-kotak">KOTAK</span><span class="logo-senni">SENNI</span></span>
         <span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span>
       </a>
-      <div class="menu"><a href="./" class="aktif" aria-current="page">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="percuma">Percuma</a><a href="kotakai/">KotakAI</a><a href="production">Portfolio</a></div>
+      <div class="menu"><a href="./" class="aktif" aria-current="page">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="percuma">Percuma</a><a href="kotakai/">KotakAI</a></div>
       <a href="https://wa.me/601126948623?text=Salam%20KotakSenni%2C%20saya%20berminat%20" class="btn btn-kuning nav-cta" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
-  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./" class="aktif" aria-current="page">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="percuma">Percuma</a><a href="kotakai/">KotakAI</a><a href="production">Portfolio</a></div>
+  <div class="menu-m" aria-label="Navigasi mudah alih"><a href="./" class="aktif" aria-current="page">Utama</a><a href="system">Sistem</a><a href="digital">Digital</a><a href="percuma">Percuma</a><a href="kotakai/">KotakAI</a></div>
 </header>
 
 <main id="utama">
@@ -69,7 +71,7 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
       <span class="label">Dibina oleh guru, untuk sekolah</span>
       <h1 style="max-width:820px">Sistem sekolah, <mark>siap guna.</mark></h1>
       <p>Jadual waktu, guru ganti, slip peperiksaan, sahsiah, kokurikulum dan asrama dalam Google Sheets sekolah anda. Bayar sekali, bantuan pemasangan percuma.</p>
-      <div class="hero-btns"><a href="#produk" class="btn btn-kuning">Lihat 20+ Sistem →</a><a href="system#cara-beli" class="btn btn-garis">Cara Beli</a></div>
+      <div class="hero-btns"><a href="system" class="btn btn-kuning">Lihat 20+ Sistem →</a><a href="system#cara-beli" class="btn btn-garis">Cara Beli</a></div>
       </div>
       <div class="ks-anim">
         <span class="ka-contoh">Contoh situasi</span>
@@ -90,6 +92,14 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
         <span class="ka-tag ka-t1">Jadual</span><span class="ka-tag ka-t2">Relief</span><span class="ka-tag ka-t3">Asrama</span><span class="ka-tag ka-t4">Kokurikulum</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="laris" class="laris" aria-labelledby="laris-tajuk">
+    <div class="wrap">
+      <div class="head"><h2 id="laris-tajuk">Paling Laris</h2><p>Untuk jadual waktu dan guru ganti. Bayar sekali untuk satu sekolah.</p></div>
+      <div class="pk-grid" data-pilih="06,07,08"></div>
+      <div class="lihat-semua"><a class="btn btn-garis" href="system">Lihat semua sistem →</a></div>
     </div>
   </section>
 
@@ -159,8 +169,8 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
     <div class="wrap">
       <div class="head"><h2>Portfolio Multimedia</h2><p>Design, branding dan video untuk bisnes.</p></div>
       <div class="porto">
-        <a href="production"><span><b>Production</b><small>Logo, packaging, poster, media sosial & video</small></span><span>→</span></a>
-        <a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener"><span><b>Portfolio penuh</b><small>Koleksi kerja lengkap</small></span><span>↗</span></a>
+        <a href="production"><span><b>Portfolio</b><small>Logo, packaging, poster, media sosial & video</small></span><span>→</span></a>
+        <a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener"><span><b>Koleksi penuh</b><small>Semua kerja design dan video</small></span><span>↗</span></a>
       </div>
     </div>
   </section>
@@ -187,7 +197,7 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
       </div>
       <div>
         <h4>Jelajah</h4>
-        <ul><li><a href="production">Production — Design & Video</a></li><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="digital">Digital — Bahan untuk Cikgu</a></li><li><a href="percuma">Percuma — Penjana Prompt &amp; Ebook</a></li><li><a href="kotakai/">KotakAI — draf RPH &amp; bahan PdP dengan AI</a></li><li><a href="https://aqilrazak.netlify.app/" target="_blank" rel="noopener">Portfolio penuh ↗</a></li></ul>
+        <ul><li><a href="system">Sistem — Sistem Sekolah</a></li><li><a href="digital">Digital — Bahan untuk Cikgu</a></li><li><a href="percuma">Percuma — Penjana Prompt &amp; Ebook</a></li><li><a href="kotakai/">KotakAI — draf RPH &amp; bahan PdP dengan AI</a></li><li><a href="production">Portfolio</a></li></ul>
       </div>
       <div>
         <h4>Hubungi</h4>
@@ -198,9 +208,9 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
   </div>
 </footer>
 <script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
-<script src="produk.js?v=20261224d"></script>
-<script src="musim.js?v=5"></script>
-<script src="faq.js?v=5" defer></script>
+<script src="produk.js?v=20261225a"></script>
+<script src="musim.js?v=6"></script>
+<script src="faq.js?v=6" defer></script>
 <script src="tanya.js?v=1" defer></script>
 </body>
 </html>

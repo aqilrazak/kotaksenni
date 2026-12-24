@@ -53,9 +53,9 @@
   function pasang() {
     try { if (sessionStorage.getItem('msTutup') === fasa.id) return tambahZarah(); } catch (e) {}
     var bar = document.createElement('div'); bar.className = 'ms-bar';
-    bar.innerHTML = fasa.ikon + ' <b>' + fasa.tajuk + ':</b> potongan <b>50%</b> semua sistem · tamat ' +
+    bar.innerHTML = fasa.ikon + ' <b>Sale Hujung Tahun &amp; Buka Sekolah</b>, 21 Disember hingga 4 Januari · <b>50%</b> semua sistem · tamat ' +
       (hariLagi === 1 ? '<b>hari ini</b>' : 'dalam <b>' + hariLagi + ' hari</b>') +
-      '<a href="' + (document.getElementById('senarai-produk') ? '#produk' : (location.pathname.indexOf('/kotakai/') > -1 ? '../' : '') + 'index#produk') + '">Lihat sistem →</a>' +
+      '<a href="' + (/\/system(\.html)?$/.test(location.pathname) ? '#produk' : (location.pathname.indexOf('/kotakai/') > -1 ? '../' : '') + 'system#produk') + '">Lihat sistem →</a>' +
       '<button type="button" aria-label="Tutup">×</button>';
     bar.querySelector('button').onclick = function () { bar.remove(); try { sessionStorage.setItem('msTutup', fasa.id); } catch (e) {} };
     document.body.insertBefore(bar, document.body.firstChild);

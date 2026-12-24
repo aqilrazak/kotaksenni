@@ -189,13 +189,14 @@ function bukaProduk(i){
   <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
   ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
+  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
   <div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b><small>${window.KS_PROMO?"harga promo":"harga pelancaran"}</small></div>
-  ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya nak tanya tentang "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
+  ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
   ${butangBeli(p)}</div>`;
+  const wa=document.querySelector('.wa-apung'); if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
   m.hidden=false; document.body.style.overflow="hidden"; m.querySelector('.pkm-tutup').focus();
 }
-function tutupProduk(){document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}
+function tutupProduk(){const wa=document.querySelector('.wa-apung');if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah");document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}
 document.addEventListener('DOMContentLoaded',()=>{
   document.body.insertAdjacentHTML('beforeend',`<div id="pk-modal" class="pkm" hidden onclick="if(event.target===this)tutupProduk()"><div class="pkm-kotak" role="dialog" aria-modal="true"><button type="button" class="pkm-tutup" onclick="tutupProduk()" aria-label="Tutup">✕</button><div class="pkm-isi"></div></div></div>
   <a class="wa-apung" href="${waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah")}" target="_blank" rel="noopener" aria-label="WhatsApp KotakSenni"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>`);
