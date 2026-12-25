@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahkan Bayaran</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E7A3C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sahkan Bayaran">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1E7A3C;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;color:#231F20}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 16px;color:#fff;flex:none}
+header b{flex:1;font-size:17px}
+header button{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:10px}
+header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+iframe{flex:1;width:100%;border:0;background:#fff}
+main{flex:1;background:#FAFAF7;padding:28px 20px;overflow:auto}
+main div{max-width:440px;margin:auto}
+main img{width:84px;border-radius:20px;display:block;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 8px}
+p{line-height:1.5;margin:0 0 14px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input{width:100%;font-size:16px;padding:14px;border:1px solid #6B6A6D;border-radius:12px;background:#fff;color:inherit}
+form button{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:14px;border:0;border-radius:12px;background:#1E7A3C;color:#fff}
+#ralat{color:#B42318;font-weight:600;margin:10px 0 0}
+.kecil{font-size:14px;color:#55535A;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <b>Sahkan Bayaran</b>
+  <button id="muat" type="button" aria-label="Muat semula" hidden><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button>
+  <button id="tukar" type="button" aria-label="Tukar pautan" hidden><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+</header>
+<main id="mula" hidden><div>
+  <img src="ikon-192.png" alt="">
+  <h1>Sambung sekali sahaja</h1>
+  <p>Tampal pautan halaman admin anda. Lepas ini app terus terbuka.</p>
+  <form id="borang">
+    <label for="pautan">Pautan admin</label>
+    <input id="pautan" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <p id="ralat" role="alert" hidden></p>
+    <button type="submit">Simpan dan buka</button>
+  </form>
+  <p class="kecil">Pautan disimpan dalam telefon ini sahaja.</p>
+</div></main>
+<script>
+(function () {
+  var K = 'ksSahkan', $ = function (i) { return document.getElementById(i); }, bingkai;
+  function baca() { try { return localStorage.getItem(K) || ''; } catch (e) { return ''; } }
+  function sah(t) {
+    try {
+      var u = new URL(String(t).trim());
+      return u.protocol === 'https:' && u.hostname === 'script.google.com' && /^\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(u.pathname) && u.searchParams.get('k') ? u.href : '';
+    } catch (e) { return ''; }
+  }
+  function buka(u) {
+    if (bingkai) bingkai.remove();
+    bingkai = document.createElement('iframe');
+    bingkai.title = 'Halaman admin'; bingkai.referrerPolicy = 'no-referrer'; bingkai.allow = 'clipboard-write'; bingkai.src = u;
+    $('mula').hidden = true; $('muat').hidden = $('tukar').hidden = false; document.body.appendChild(bingkai);
+  }
+  function tanya() { if (bingkai) { bingkai.remove(); bingkai = null; } $('muat').hidden = $('tukar').hidden = true; $('mula').hidden = false; }
+  $('borang').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = sah($('pautan').value), r = $('ralat');
+    if (!u) { r.textContent = 'Pautan ini bukan pautan admin. Salin semula pautan penuh yang anda guna untuk sahkan bayaran.'; r.hidden = false; return; }
+    r.hidden = true; $('pautan').value = '';
+    try { localStorage.setItem(K, u); } catch (x) {}
+    buka(u);
+  });
+  $('muat').addEventListener('click', function () { var u = sah(baca()); u ? buka(u) : tanya(); });
+  $('tukar').addEventListener('click', tanya);
+  var u = sah(baca()); u ? buka(u) : tanya();
+})();
+</script>
+</body>
+</html>
