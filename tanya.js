@@ -3,7 +3,7 @@
   if (typeof FAQ === 'undefined' || !document.currentScript) return;
   var ASAS = new URL('.', document.currentScript.src).href;
   var KEDAI_URL = 'https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec';
-  var WA_NO = '601126948623';
+  var WA_NO = '601169497101';
   var SINONIM = {relif:'relief', releif:'relief', relieve:'relief', rilif:'relief', ascx:'asc', jadwal:'jadual', jdual:'jadual', karekter:'karakter', charakter:'karakter', recipt:'resit', receipt:'resit', discount:'diskaun', price:'harga', buy:'beli'};
   var ABAI = ' saya kami nak boleh ke tak ada apa itu ni macam mana yang untuk dengan di dan atau kalau bila dah belum sistem kotaksenni cikgu buat guna '.split(' ');
 
