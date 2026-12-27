@@ -61,6 +61,31 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px s
 #mula label{display:block;font-weight:600;margin-bottom:6px}#mula input{width:100%;font-size:16px;padding:14px;border:1px solid #6B6A6D;border-radius:12px;background:#fff}
 #mula form button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:12px;background:#FFC20E;font-weight:700}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:619px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.k{padding:14px 12px}.grid .k p{font-size:13px;line-height:1.35}.grid .k>b{font-size:25px}.carta{height:90px}}
+/* Laptop: semua angka dalam satu skrin */
+@media(min-width:1000px) and (min-height:540px){
+body{padding:14px 22px 10px;height:100vh;height:100dvh;overflow:hidden}
+#mula{margin-top:10vh}
+.w{max-width:1500px;height:100%;display:flex;flex-direction:column}
+.atas{display:grid;grid-template-columns:1fr auto auto;margin-bottom:0}.atas h1{font-size:23px}.atas p{font-size:13px;margin-top:1px}
+.kepala{display:grid;grid-template-columns:1fr 400px 40px;gap:14px;align-items:center;margin-bottom:12px}
+.kepala .atas{display:contents}.kepala .tempoh{margin:0;grid-column:2;grid-row:1}.kepala .bulat{grid-column:3;grid-row:1;width:40px;height:40px}
+.tempoh button{min-height:34px;font-size:14px}
+#isi{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:minmax(0,37fr) minmax(0,63fr);gap:12px}
+.utama,.grid,.seksyen{margin:0;min-height:0}
+.utama{grid-column:span 6;display:flex;flex-direction:column;padding:14px 18px 12px;border-radius:18px}
+.utama>p{font-size:14px}.besar{margin:0 0 8px}.besar b{font-size:40px}.besar span{font-size:14px}
+.carta{flex:1;height:auto;min-height:0}.paksi{margin-top:5px;min-height:18px;font-size:13px}
+.grid{grid-column:span 6;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px}
+.grid .k{padding:8px 16px;display:flex;flex-direction:column;justify-content:center;min-height:0}.grid .k p{font-size:13px;line-height:1.3}.grid .k>b{font-size:27px;line-height:1.1;margin:1px 0}
+.dua{display:contents}
+.seksyen{padding:14px 18px 10px;display:flex;flex-direction:column;overflow:auto}
+#isi>.seksyen{grid-column:span 6}.dua .seksyen{grid-column:span 3}
+.seksyen h2{font-size:16px;margin-bottom:6px;flex:none}
+table{font-size:14px}th{padding-bottom:3px}td{padding:0 0 0 10px;height:clamp(24px,3.75vh,36px)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(4px,1vh,12px)}.bar li{padding:0}.bar .r{font-size:14px;margin-bottom:3px}.bar .g{height:6px}
+.nota{margin:8px 2px 0;font-size:13px;display:flex;justify-content:space-between;align-items:center}.nota br{display:none}.nota button{padding:0;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -74,9 +99,9 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px s
   <p class="nota">Pautan disimpan dalam peranti ini sahaja.</p>
 </main>
 <main id="papan" class="w" hidden>
-  <div class="atas"><div><h1 id="salam"></h1><p id="kemas"></p></div>
+  <div class="kepala"><div class="atas"><div><h1 id="salam"></h1><p id="kemas"></p></div>
     <button class="bulat" id="segar" type="button" aria-label="Kemas kini angka"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
-  <div class="tempoh" role="group" aria-label="Tempoh"><button data-h="1">Hari ini</button><button data-h="7">7 hari</button><button data-h="30">30 hari</button><button data-h="90">90 hari</button></div>
+  <div class="tempoh" role="group" aria-label="Tempoh"><button data-h="1">Hari ini</button><button data-h="7">7 hari</button><button data-h="30">30 hari</button><button data-h="90">90 hari</button></div></div>
   <p id="gagal" role="alert" hidden></p>
   <div id="isi"></div>
   <p class="nota">Lawatan dari pelayar ini tidak dikira.<br><button id="putus" type="button">Tukar pautan papan</button></p>
