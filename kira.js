@@ -7,7 +7,16 @@
   var L, S; try { L = localStorage; S = sessionStorage; } catch (e) { return; }
   if (q.get('jangankira') === '1') simpan(L, 'ksJanganKira', '1');
   if (q.get('jangankira') === '0') { try { L.removeItem('ksJanganKira'); } catch (e) {} }
-  if (simpan(L, 'ksJanganKira')) return;
+  function pautanBeli(e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return null;
+    var u; try { u = new URL(a.href); } catch (x) { return null; }
+    return u.hostname === 'script.google.com' && u.searchParams.get('p') ? {a: a, u: u} : null;
+  }
+  // Peranti sendiri: beritahu halaman beli supaya lawatan ini tidak dikira.
+  if (simpan(L, 'ksJanganKira')) {
+    document.addEventListener('click', function (e) { var x = pautanBeli(e); if (x) { x.u.searchParams.set('x', '1'); x.a.href = x.u.toString(); } }, true);
+    return;
+  }
   function id() { return (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + 'aaaaaaaa').slice(0, 14); }
   var p = simpan(L, 'ksPelawat') || simpan(L, 'ksPelawat', id()) || id();
   var s = simpan(S, 'ksSesi') || simpan(S, 'ksSesi', id()) || id();
@@ -23,7 +32,12 @@
     for (var i = 0; i < peta.length; i++) if (peta[i][0].test(t)) return peta[i][1];
     return t.slice(0, 30);
   }
-  var r = simpan(S, 'ksSumber') || simpan(S, 'ksSumber', sumber()) || sumber();
+  // Sumber ikut lawatan pertama dalam 7 hari.
+  function sumberAsal() {
+    try { var x = JSON.parse(simpan(L, 'ksSumber7')); if (x && x.r && Date.now() - x.t < 6048e5) return x.r; } catch (e) {}
+    var v = sumber(); simpan(L, 'ksSumber7', JSON.stringify({r: v, t: Date.now()})); return v;
+  }
+  var r = sumberAsal();
   var h = location.pathname.replace(/^\/(kotaksenni(\/|$))?/, '').replace(/(index)?\.html$/, '').replace(/\/$/, '') || 'utama';
   var d = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'telefon' : 'komputer';
   function hantar(j, b) {
@@ -36,7 +50,11 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var u; try { u = new URL(a.href); } catch (x) { return; }
-    if (u.hostname === 'script.google.com' && u.searchParams.get('p')) hantar('beli', u.searchParams.get('p'));
+    var x = pautanBeli(e);
+    if (x) { // bawa ID rawak dan sumber ke halaman beli
+      x.u.searchParams.set('v', p); x.u.searchParams.set('r', r); a.href = x.u.toString();
+      hantar('beli', x.u.searchParams.get('p'));
+    }
     else if (u.hostname === 'wa.me' || /(^|\.)whatsapp\.com$/.test(u.hostname)) hantar('wa');
   }, true);
 })();
