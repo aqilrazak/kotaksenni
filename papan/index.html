@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papan KotakSenni</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F4EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Papan">
+<link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body>:not(main){display:none!important}
+body{margin:0;background:#F6F4EE;color:#231F20;font:400 16px/1.45 Inter,-apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 32px);-webkit-text-size-adjust:100%}
+.w{max-width:760px;margin:auto}
+h1{font:900 27px/1.15 Archivo,Inter,sans-serif;margin:0}
+h2{font:700 17px/1.3 Archivo,Inter,sans-serif;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1B63C6;outline-offset:2px}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.atas p{margin:3px 0 0;color:#5F5B57;font-size:14px}
+.bulat{width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.bulat svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muat .bulat svg{animation:p 1s linear infinite}@keyframes p{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.muat .bulat svg{animation:none;opacity:.4}}
+.tempoh{display:grid;grid-template-columns:repeat(4,1fr);background:#E9E5DB;border-radius:14px;padding:4px;margin-bottom:14px}
+.tempoh button{border:0;background:none;border-radius:11px;min-height:44px;font-weight:600;font-size:15px}
+.tempoh [aria-pressed=true]{background:#FFC20E}
+.utama{background:#231F20;color:#fff;border-radius:20px;padding:20px 18px 16px;margin-bottom:12px}
+.utama>p{margin:0;color:#CFC9C3;font-size:15px}
+.besar{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:4px 0 16px}
+.besar b{font:900 54px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.besar span{font-size:15px;color:#CFC9C3}.besar .naik{color:#8FE0A6}.besar .turun{color:#FFB4A6}
+.carta{display:flex;align-items:flex-end;gap:3px;height:120px;touch-action:pan-y}
+.carta i{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end}
+.carta i:before{content:"";display:block;width:100%;height:var(--t);min-height:3px;background:#77706B;border-radius:3px 3px 0 0}
+.carta .kini:before{background:#FFC20E}.carta .pilih:before{background:#fff}
+.paksi{display:flex;justify-content:space-between;font-size:13px;color:#CFC9C3;margin-top:8px;min-height:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.k{background:#fff;border-radius:18px;padding:16px}
+.k p{margin:0;font-size:14px;color:#5F5B57}
+.k>b{display:block;font:900 30px/1.2 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
+.seksyen{margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0}
+.bar li{padding:7px 0}.bar .r{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:5px}
+.bar .r span:first-child{overflow-wrap:anywhere}.bar .r span:last-child{font-weight:600;white-space:nowrap}
+.bar .g{height:8px;background:#F0EDE5;border-radius:4px}.bar .g i{display:block;height:100%;background:#FFC20E;border-radius:4px;min-width:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:500;color:#5F5B57;font-size:13px;text-align:right;padding:0 0 6px 10px}
+th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px solid #EFEBE2;padding:10px 0 10px 10px;text-align:right;font-variant-numeric:tabular-nums}td:last-child{font-weight:700}
+.kosong{color:#5F5B57;font-size:15px;margin:0}
+.nota{font-size:14px;color:#5F5B57;margin:16px 2px 0}
+.nota button{border:0;background:none;padding:8px 0;text-decoration:underline;font-size:14px}
+#ralat,#gagal{color:#A3200F;font-weight:600;margin:10px 0}
+#mula{max-width:440px;margin:24px auto}#mula img{width:76px;border-radius:18px;margin-bottom:16px}
+#mula label{display:block;font-weight:600;margin-bottom:6px}#mula input{width:100%;font-size:16px;padding:14px;border:1px solid #6B6A6D;border-radius:12px;background:#fff}
+#mula form button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:12px;background:#FFC20E;font-weight:700}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<main id="mula" hidden>
+  <img src="ikon-192.png" alt="">
+  <h1>Sambung sekali sahaja</h1>
+  <p>Tampal pautan papan yang keluar selepas anda jalankan <b>tunjukPautan</b> dalam Apps Script.</p>
+  <form id="borang"><label for="pautan">Pautan papan</label>
+    <input id="pautan" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <p id="ralat" role="alert" hidden></p><button>Simpan dan buka</button></form>
+  <p class="nota">Pautan disimpan dalam peranti ini sahaja.</p>
+</main>
+<main id="papan" class="w" hidden>
+  <div class="atas"><div><h1 id="salam"></h1><p id="kemas"></p></div>
+    <button class="bulat" id="segar" type="button" aria-label="Kemas kini angka"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
+  <div class="tempoh" role="group" aria-label="Tempoh"><button data-h="1">Hari ini</button><button data-h="7">7 hari</button><button data-h="30">30 hari</button><button data-h="90">90 hari</button></div>
+  <p id="gagal" role="alert" hidden></p>
+  <div id="isi"></div>
+  <p class="nota">Lawatan dari pelayar ini tidak dikira.<br><button id="putus" type="button">Tukar pautan papan</button></p>
+</main>
+<script src="../produk.js?v=20261225a"></script>
+<script>
+(function () {
+  var K = 'ksPapan', $ = function (i) { return document.getElementById(i); }, hari = 7, no = 0;
+  var BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var n = function (x) { return Number(x).toLocaleString('en-MY'); };
+  function baca(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function tulis(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function sah(t) {
+    try { var u = new URL(String(t).trim()); return u.protocol === 'https:' && u.hostname === 'script.google.com' && /^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname) && u.searchParams.get('k') ? u : null; } catch (e) { return null; }
+  }
+  function namaProduk(k) {
+    var x = typeof PRODUK !== 'undefined' && PRODUK.filter(function (p) { return p.kod === k; })[0];
+    return x ? x.nama : k === 'KOTAKAI' ? 'KotakAI' : k;
+  }
+  function tarikh(ms) { var d = new Date(ms + 288e5); return d.getUTCDate() + ' ' + BULAN[d.getUTCMonth()]; }
+  function jam(h) { return (h % 12 || 12) + (h < 12 ? ' pagi' : h < 14 ? ' tengah hari' : h < 19 ? ' petang' : ' malam'); }
+  function banding(d) {
+    var nama = d.hari === 1 ? 'waktu sama semalam' : d.hari + ' hari sebelum';
+    if (!d.bandingSah) return '<span>' + (d.mula ? 'dikira sejak ' + tarikh(d.mula) : 'belum ada lawatan') + '</span>';
+    if (!d.pelawatLama) return '<span>tiada pelawat ' + nama + '</span>';
+    var p = Math.round((d.pelawat - d.pelawatLama) / d.pelawatLama * 100);
+    return p ? '<span class="' + (p > 0 ? 'naik' : 'turun') + '">' + (p > 0 ? 'naik ' : 'turun ') + Math.abs(p) + '% dari ' + nama + '</span>' : '<span>sama dengan ' + nama + '</span>';
+  }
+  function peratus(a, b) { return b ? Math.round(a / b * 100) + '%' : '0%'; }
+  function bar(data, jumlah, nama) {
+    if (!data.length) return '<p class="kosong">Belum ada data.</p>';
+    var m = data[0][1];
+    return '<ul class="bar">' + data.map(function (x) { return '<li><div class="r"><span>' + esc(nama ? nama(x[0]) : x[0]) + '</span><span>' + n(x[1]) + (jumlah ? ' · ' + peratus(x[1], jumlah) : '') + '</span></div><div class="g"><i style="width:' + x[1] / m * 100 + '%"></i></div></li>'; }).join('') + '</ul>';
+  }
+  function lukis(d) {
+    var m = Math.max.apply(null, d.siri.concat(1)), kini = d.hari === 1 ? d.jam : d.siri.length - 1;
+    var label = function (i) { return d.hari === 1 ? jam(i) : tarikh(d.dari + i * 864e5); };
+    var tengah = Math.floor(d.siri.length / 2), biasa = '<span>' + label(0) + '</span><span>' + label(tengah) + '</span><span>' + label(d.siri.length - 1) + '</span>';
+    $('isi').innerHTML = '<section class="utama"><p>Pelawat ' + (d.hari === 1 ? 'hari ini' : d.hari + ' hari') + '</p><div class="besar"><b>' + n(d.pelawat) + '</b>' + banding(d) + '</div>' +
+      '<div class="carta" role="img" aria-label="Pelawat setiap ' + (d.hari === 1 ? 'jam' : 'hari') + ', paling tinggi ' + n(Math.max.apply(null, d.siri)) + '">' + d.siri.map(function (v, i) { return '<i data-i="' + i + '" class="' + (i === kini ? 'kini' : '') + '" style="--t:' + v / m * 100 + '%"></i>'; }).join('') + '</div><div class="paksi">' + biasa + '</div></section>' +
+      '<div class="grid"><div class="k"><p>Tekan Beli</p><b>' + n(d.beli) + '</b><p>kali</p></div><div class="k"><p>Buka demo</p><b>' + n(d.demo) + '</b><p>kali</p></div>' +
+      '<div class="k"><p>Tekan WhatsApp</p><b>' + n(d.wa) + '</b><p>kali</p></div><div class="k"><p>Datang semula</p><b>' + peratus(d.kembali, d.pelawat) + '</b><p>pada hari lain</p></div>' +
+      '<div class="k"><p>Halaman dibuka</p><b>' + n(d.lihat) + '</b><p>' + (d.sesi ? (d.lihat / d.sesi).toFixed(1) : 0) + ' setiap lawatan</p></div><div class="k"><p>Guna telefon</p><b>' + peratus(d.telefon, d.pelawat) + '</b><p>daripada pelawat</p></div></div>' +
+      '<section class="k seksyen"><h2>Produk paling diminati</h2>' + (d.produk.length ? '<table><thead><tr><th>Produk</th><th>Demo</th><th>Beli</th></tr></thead><tbody>' + d.produk.map(function (x) { return '<tr><td>' + esc(namaProduk(x[0])) + '</td><td>' + n(x[1]) + '</td><td>' + n(x[2]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="kosong">Belum ada yang buka demo atau tekan Beli.</p>') + '</section>' +
+      '<div class="dua"><section class="k seksyen"><h2>Datang dari mana</h2>' + bar(d.sumber, d.sesi) + '</section><section class="k seksyen"><h2>Halaman popular</h2>' + bar(d.halaman, 0) + '</section></div>';
+    var c = document.querySelector('.carta'), x = document.querySelector('.paksi');
+    function pilih(e) {
+      var r = c.getBoundingClientRect(), i = Math.max(0, Math.min(d.siri.length - 1, Math.floor((e.clientX - r.left) / r.width * d.siri.length)));
+      c.querySelectorAll('i').forEach(function (b, j) { b.classList.toggle('pilih', j === i); });
+      x.innerHTML = '<span><b>' + label(i) + '</b>: ' + n(d.siri[i]) + ' pelawat</span>';
+    }
+    c.onpointerdown = c.onpointermove = pilih;
+    c.onpointerleave = function () { c.querySelectorAll('.pilih').forEach(function (b) { b.classList.remove('pilih'); }); x.innerHTML = biasa; };
+  }
+  function gagal(t) { $('gagal').textContent = t; $('gagal').hidden = !t; }
+  function ambil() {
+    var u = sah(baca(K)), saya = ++no; if (!u) return tanya();
+    document.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.h === hari)); });
+    $('papan').classList.add('muat'); $('kemas').textContent = 'Mengambil angka…'; gagal('');
+    fetch(u.origin + u.pathname, {method: 'POST', body: JSON.stringify({k: u.searchParams.get('k'), hari: hari})}).then(function (r) { return r.json(); }).then(function (d) {
+      if (saya !== no) return;
+      if (!d.ok) { $('kemas').textContent = ''; return gagal(d.ralat === 'kunci' ? 'Pautan papan ini sudah tidak sah. Tekan "Tukar pautan papan" di bawah.' : 'Angka tidak dapat dibaca. Cuba sekali lagi.'); }
+      lukis(d); $('kemas').textContent = 'Dikemas kini ' + new Date().toLocaleTimeString('en-MY', {hour: 'numeric', minute: '2-digit'});
+    }).catch(function () { if (saya === no) { $('kemas').textContent = ''; gagal('Tidak dapat sambung. Semak internet dan tekan butang kemas kini.'); } })
+      .then(function () { if (saya === no) $('papan').classList.remove('muat'); });
+  }
+  function tanya() { $('papan').hidden = true; $('mula').hidden = false; }
+  function buka() {
+    tulis('ksJanganKira', '1');
+    var h = new Date().getHours(); $('salam').textContent = 'Selamat ' + (h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam') + ', Aqil';
+    $('mula').hidden = true; $('papan').hidden = false; ambil();
+  }
+  $('borang').addEventListener('submit', function (e) {
+    e.preventDefault(); var u = sah($('pautan').value);
+    if (!u) { $('ralat').textContent = 'Ini bukan pautan papan. Salin pautan penuh daripada Execution log.'; $('ralat').hidden = false; return; }
+    $('ralat').hidden = true; $('pautan').value = ''; tulis(K, u.href); buka();
+  });
+  document.querySelectorAll('[data-h]').forEach(function (b) { b.addEventListener('click', function () { hari = +b.dataset.h; ambil(); }); });
+  $('segar').addEventListener('click', ambil); $('putus').addEventListener('click', tanya);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('papan').hidden) ambil(); });
+  sah(baca(K)) ? buka() : tanya();
+})();
+</script>
+</body>
+</html>
