@@ -84,7 +84,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px s
 <script src="../produk.js?v=20261225a"></script>
 <script>
 (function () {
-  var K = 'ksPapan', $ = function (i) { return document.getElementById(i); }, hari = 7, no = 0;
+  var K = 'ksPapan', $ = function (i) { return document.getElementById(i); }, hari = 7, no = 0, tunggu = {};
   var BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var n = function (x) { return Number(x).toLocaleString('en-MY'); };
@@ -133,11 +133,22 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px s
     c.onpointerleave = function () { c.querySelectorAll('.pilih').forEach(function (b) { b.classList.remove('pilih'); }); x.innerHTML = biasa; };
   }
   function gagal(t) { $('gagal').textContent = t; $('gagal').hidden = !t; }
+  function minta(u, id) {
+    return new Promise(function (ya, tidak) {
+      var s = document.createElement('script'), had = setTimeout(function () { tamat(); tidak(); }, 30000);
+      function tamat() { clearTimeout(had); s.remove(); delete tunggu[id]; }
+      tunggu[id] = function (d) { tamat(); ya(d); };
+      s.onerror = function () { tamat(); tidak(); };
+      s.src = u.origin + u.pathname + '?k=' + encodeURIComponent(u.searchParams.get('k')) + '&hari=' + hari + '&id=' + id;
+      document.head.appendChild(s);
+    });
+  }
+  window.ksPapanTerima = function (d) { if (d && tunggu[d.id]) tunggu[d.id](d); };
   function ambil() {
     var u = sah(baca(K)), saya = ++no; if (!u) return tanya();
     document.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.h === hari)); });
     $('papan').classList.add('muat'); $('kemas').textContent = 'Mengambil angka…'; gagal('');
-    fetch(u.origin + u.pathname, {method: 'POST', body: JSON.stringify({k: u.searchParams.get('k'), hari: hari})}).then(function (r) { return r.json(); }).then(function (d) {
+    minta(u, saya).then(function (d) {
       if (saya !== no) return;
       if (!d.ok) { $('kemas').textContent = ''; return gagal(d.ralat === 'kunci' ? 'Pautan papan ini sudah tidak sah. Tekan "Tukar pautan papan" di bawah.' : 'Angka tidak dapat dibaca. Cuba sekali lagi.'); }
       lukis(d); $('kemas').textContent = 'Dikemas kini ' + new Date().toLocaleTimeString('en-MY', {hour: 'numeric', minute: '2-digit'});
