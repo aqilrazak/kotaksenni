@@ -150,9 +150,12 @@ function jimatBundle(p){
 }
 const teksPita=p=>p.gabung?(jimatBundle(p)?"JIMAT "+jimatBundle(p):"BUNDLE"):(p.pita||"JIMAT");
 const senaraiCiri=p=>{const j=jimatBundle(p);return (p.ciri||[]).filter(c=>j||!c.includes("{jimat}")).map(c=>c.replace("{jimat}",j));};
+// Kad guna gambar kecil (assets/kad/) supaya cepat di telefon. Galeri kekal guna gambar penuh.
+const gambarKad=g=>g.replace("assets/","assets/kad/");
+const TELEFON=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false};
 function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
-  <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(p.gambar)}" alt="" loading="lazy"></button>
+  <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(gambarKad(p.gambar))}" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.onerror=null;this.src='${esc(p.gambar)}'"></button>
   <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
@@ -161,7 +164,7 @@ function pakejHTML(p){
   const asing=p.gabung.reduce((a,k)=>a+nilaiRM((PRODUK.find(x=>x.kod===k)||{}).harga),0), j=jimatBundle(p);
   const senarai=p.sistem.map(k=>{const x=PRODUK.find(y=>y.kod===k);return x?`<li><span>${esc(x.nama)}</span><a href="${esc(x.demo)}" aria-label="Demo ${esc(x.nama)}">Demo</a></li>`:"";}).join("");
   return `<article class="pj${p.pita?" pj-utama":""}">${p.pita?`<span class="pj-pita">${esc(p.pita)}</span>`:""}
-  <h3>${esc(p.nama)}</h3><p class="pj-bil">${p.sistem.length} sistem</p><ul>${senarai}</ul>
+  <h3>${esc(p.nama)}</h3><p class="pj-bil">${p.sistem.length} sistem</p><details class="pj-isi"${TELEFON.matches?"":" open"}><summary>Lihat ${p.sistem.length} sistem</summary><ul>${senarai}</ul></details>
   <div class="pj-kaki"><div class="pk-harga">${j?`<s>RM${asing%1?asing.toFixed(2):asing}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j}</span>`:""}<small>${window.KS_PROMO?"harga promo":"bayar sekali"} · satu sekolah</small></div>
   <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></article>`;
 }
@@ -170,17 +173,23 @@ function lukisPakej(){
   mula.insertAdjacentHTML('beforebegin',`<div id="pakej" class="pj-jalur"><h2>Pakej Sekolah</h2><p>Pasang sendiri ikut panduan. Kami bantu melalui WhatsApp.</p><div class="pj-grid">${PRODUK.filter(p=>p.pakej).map(pakejHTML).join("")}</div></div>`);
   if(location.hash==="#pakej")document.getElementById('pakej').scrollIntoView();
 }
-let KAT_AKTIF="Semua",CARI="";
+let KAT_AKTIF="Semua",CARI="",BUKA_SEMUA=false;
 const normal=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function lukisProduk(kat){
   const box=document.getElementById('senarai-produk'); if(!box)return;
   if(kat!==undefined)KAT_AKTIF=kat||"Semua";
   const kata=normal(CARI).split(/\s+/).filter(Boolean);
-  const html=PRODUK.map((p,i)=>{
+  const senarai=PRODUK.map((p,i)=>{
     if(p.pakej)return "";
     if(KAT_AKTIF!=="Semua"&&p.kat!==KAT_AKTIF)return "";
     if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,senaraiCiri(p).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
-    return kadHTML(p,i);}).join("");
+    return kadHTML(p,i);}).filter(Boolean);
+  // Laman utama di telefon: papar 8 dahulu supaya halaman tidak terlalu panjang
+  const ringkas=TELEFON.matches&&!BUKA_SEMUA&&KAT_AKTIF==="Semua"&&!kata.length&&document.getElementById('laris')&&senarai.length>8;
+  const html=(ringkas?senarai.slice(0,8):senarai).join("");
+  let lagi=document.getElementById('pk-lagi');
+  if(!lagi){lagi=document.createElement('button');lagi.type='button';lagi.id='pk-lagi';lagi.className='btn btn-garis pk-lagi';lagi.onclick=()=>{BUKA_SEMUA=true;lukisProduk();};box.after(lagi);}
+  lagi.hidden=!ringkas; lagi.textContent="Tunjuk semua sistem";
   box.innerHTML=html||`<p class="cari-kosong">Tiada sistem untuk "${esc(CARI)}". Cuba kata lain, atau <a href="${waUrl("Salam KotakSenni, saya cari sistem: "+CARI)}" target="_blank" rel="noopener">tanya kami di WhatsApp</a>.</p>`;
 }
 function bukaProduk(i){
@@ -217,3 +226,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id||p.slug===id); if(i>=0){if(!PRODUK[i].pakej)bukaProduk(i);else if(document.getElementById('pakej'))document.getElementById('pakej').scrollIntoView();}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupProduk();});
+// Telefon: butang terapung muncul selepas skrol, supaya tidak menutup butang di bahagian atas
+(()=>{const d=document.documentElement,f=()=>d.classList.toggle('di-atas',scrollY<420);f();addEventListener('scroll',f,{passive:true});})();

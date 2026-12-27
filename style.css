@@ -326,3 +326,10 @@ img{max-width:100%}
 @keyframes hsNaik{0%{transform:scaleY(0)}5%,40%{transform:none}41%,100%{transform:scaleY(0)}}
 @keyframes hsKursor{0%{transform:translate(55cqw,48cqw)}6.5%,11%{transform:translate(88cqw,7cqw)}20%,33%{transform:translate(70cqw,52cqw)}40%,44%{transform:translate(88cqw,7cqw)}53%,66%{transform:translate(60cqw,54cqw)}73.5%,78%{transform:translate(88cqw,7cqw)}88%,100%{transform:translate(55cqw,48cqw)}}
 @media(prefers-reduced-motion:reduce){.hs *{animation:none!important}.hs-babak:first-child{opacity:1}.hs-kursor{display:none}}
+
+/* Telefon: pautan dan menu lebih mudah ditekan */
+@media(max-width:640px){
+  header .menu-m a{padding:11px 14px;font-size:14px}
+  footer .kaki-grid li{margin:0}
+  footer .kaki-grid li a{display:inline-block;padding:11px 0}
+}

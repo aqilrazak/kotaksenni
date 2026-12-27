@@ -163,3 +163,37 @@ body{padding-bottom:70px}
 @media(max-width:640px){.pj-grid{grid-template-columns:1fr}}
 
 .pk-alat{display:inline-block;font-size:13px;font-weight:600;text-decoration:underline;margin-bottom:8px}
+
+/* Telefon: butang selesa ditekan, teks lebih jelas, halaman lebih pendek */
+.pj .pj-isi,.pj .pj-isi[open]{margin:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
+.pj-isi>summary{display:none}
+.pk-lagi{display:flex;margin:18px auto 0;justify-content:center}
+.pk-lagi[hidden]{display:none}
+@media(max-width:640px){
+ .pk p{font-size:13px;line-height:1.45}
+ .pk-btn .btn{min-height:44px;font-size:14px}
+ .pk-alat{padding:8px 0;margin-bottom:4px}
+ .pk-lagi{background:none;font-family:inherit;width:100%;min-height:48px}
+ .pj .pj-isi,.pj .pj-isi[open]{margin:0 0 14px}
+ .pj-isi>summary{display:flex;padding:0;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;font-size:15px;cursor:pointer;border-block:1px solid var(--garis);list-style:none}
+ .pj-isi>summary::-webkit-details-marker{display:none}
+ .pj-isi>summary::after{content:"+";font-size:20px}
+ .pj-isi[open]>summary::after{content:"\2212"}
+ .pj ul{margin:0;font-size:14px}
+ .pj li{align-items:center;padding:0}
+ .pj li a{padding:12px 4px 12px 14px}
+ .pj-kaki>.btn{min-height:48px;width:100%;justify-content:center}
+ .tapis-lekat button{min-height:44px}
+ .kata-kad a,.ks-kata a{display:inline-block;padding:10px 0}
+ /* WhatsApp sudah ada di bar atas, jadi satu butang terapung sahaja di telefon */
+ .wa-apung{display:none}
+ body:has(.wa-apung) .ty-btn{bottom:12px}
+ .di-atas .ty-btn{opacity:0;visibility:hidden}
+ .ty-btn{transition:opacity .2s,visibility .2s}
+ .ms-bar{font-size:13px}
+ .ms-bar button{width:44px;height:44px;right:0}
+ .ki-pintu{animation-delay:.75s;animation-duration:.4s}
+ .ki-logo{animation-delay:.6s}
+ .ki-k,.ki-s{animation-duration:.4s;animation-delay:0s}
+ .ki-tag{display:none}
+}
