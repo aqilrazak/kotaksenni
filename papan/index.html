@@ -54,6 +54,12 @@ ul{list-style:none;margin:0;padding:0}
 table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:500;color:#5F5B57;font-size:13px;text-align:right;padding:0 0 6px 10px}
 th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px solid #EFEBE2;padding:10px 0 10px 10px;text-align:right;font-variant-numeric:tabular-nums}td:last-child{font-weight:700}
 .kosong{color:#5F5B57;font-size:15px;margin:0}
+.tab{display:flex;gap:4px;margin-bottom:12px;border-bottom:2px solid #E9E5DB}
+.tab button{flex:1;border:0;background:none;min-height:44px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab [aria-selected=true]{border-bottom-color:#231F20}
+.kecil{display:block;font-size:13px;color:#5F5B57;font-weight:400}.grid .kecil{display:inline}
+.tanda td{background:#FFF1BF}.lencana{display:inline-block;background:#A3200F;color:#fff;font-size:13px;font-weight:600;padding:0 8px;border-radius:9px;margin-left:8px}
+.gulung{overflow-x:auto}.pautan td{font-size:13px}.pautan button{border:1px solid #6B6A6D;background:#fff;border-radius:8px;font-size:13px;min-height:28px;padding:0 10px}
 .nota{font-size:14px;color:#5F5B57;margin:16px 2px 0}
 .nota button{border:0;background:none;padding:8px 0;text-decoration:underline;font-size:14px}
 #ralat,#gagal{color:#A3200F;font-weight:600;margin:10px 0}
@@ -64,6 +70,9 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px s
 @media(max-width:619px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.k{padding:14px 12px}.grid .k p{font-size:13px;line-height:1.35}.grid .k>b{font-size:25px}.carta{height:90px}}
 /* Laptop: semua angka dalam satu skrin */
 @media(min-width:1000px) and (min-height:540px){
+.tab{margin-bottom:10px;max-width:520px}.tab button{min-height:32px;font-size:14px}
+#isi.lain{grid-template-rows:minmax(0,1fr)}#isi.lain>.seksyen{grid-column:span 6}#isi.lain>.penuh{grid-column:span 12}
+#isi.lain td{height:clamp(30px,6vh,48px)}#isi.lain .pautan td{height:clamp(28px,4.4vh,40px)}
 body{padding:14px 22px 10px;height:100vh;height:100dvh;overflow:hidden}
 #mula{margin-top:10vh}
 .w{max-width:1500px;height:100%;display:flex;flex-direction:column}
@@ -102,6 +111,7 @@ table{font-size:14px}th{padding-bottom:3px}td{padding:0 0 0 10px;height:clamp(24
   <div class="kepala"><div class="atas"><div><h1 id="salam"></h1><p id="kemas"></p></div>
     <button class="bulat" id="segar" type="button" aria-label="Kemas kini angka"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
   <div class="tempoh" role="group" aria-label="Tempoh"><button data-h="1">Hari ini</button><button data-h="7">7 hari</button><button data-h="30">30 hari</button><button data-h="90">90 hari</button></div></div>
+  <div class="tab" role="tablist"><button role="tab" data-t="ringkasan">Ringkasan</button><button role="tab" data-t="corong">Corong</button><button role="tab" data-t="borang">Borang</button><button role="tab" data-t="sumber">Sumber</button></div>
   <p id="gagal" role="alert" hidden></p>
   <div id="isi"></div>
   <p class="nota">Lawatan dari pelayar ini tidak dikira.<br><button id="putus" type="button">Tukar pautan papan</button></p>
@@ -137,16 +147,63 @@ table{font-size:14px}th{padding-bottom:3px}td{padding:0 0 0 10px;height:clamp(24
     var m = data[0][1];
     return '<ul class="bar">' + data.map(function (x) { return '<li><div class="r"><span>' + esc(nama ? nama(x[0]) : x[0]) + '</span><span>' + n(x[1]) + (jumlah ? ' · ' + peratus(x[1], jumlah) : '') + '</span></div><div class="g"><i style="width:' + x[1] / m * 100 + '%"></i></div></li>'; }).join('') + '</ul>';
   }
-  function lukis(d) {
+  var TAB = 'ringkasan', DATA = null;
+  var LANGKAH = ['Pelawat', 'Buka demo', 'Tekan Beli', 'Mula isi borang', 'Hantar borang', 'Hantar resit', 'Tempahan sah'];
+  var MEDAN = {nama: 'Nama', sekolah: 'Sekolah', wa: 'No. WhatsApp', emel: 'Emel', catatan: 'Catatan', setuju: 'Tanda setuju', 'belum isi': 'Belum isi apa-apa'};
+  var RALAT = {tiada_produk: 'Tidak pilih produk', tak_setuju: 'Tidak tanda setuju', terlalu_banyak: 'Terlalu banyak cubaan', emel_tak_sah: 'Emel tidak sah', wa_tak_sah: 'No. WhatsApp tidak sah', sekolah_kosong: 'Sekolah kosong', nama_kosong: 'Nama kosong', resit_besar: 'Fail resit terlalu besar', resit_tiada: 'Tiada resit dipilih', tempahan_luput: 'Tempahan luput', lain: 'Lain-lain'};
+  var PAUTAN = [['TikTok (bio)', 'tiktok'], ['Threads', 'threads'], ['Facebook', 'facebook'], ['LinkedIn', 'linkedin'], ['Mesej WhatsApp', 'whatsapp']];
+  function beza(b, hari) {
+    if (!b || !b[1]) return '';
+    var p = Math.round((b[0] - b[1]) / b[1] * 100);
+    return '<span class="kecil" title="' + (hari === 1 ? 'Semalam' : 'Tempoh sebelum') + ': ' + n(b[1]) + '"> · ' + (p ? (p > 0 ? 'naik ' : 'turun ') + Math.abs(p) + '%' : 'sama') + '</span>';
+  }
+  function kotak(tajuk, isi, kelas) { return '<section class="k seksyen ' + (kelas || '') + '"><h2>' + tajuk + '</h2>' + isi + '</section>'; }
+  function jadual(kepala, baris) { return '<div class="gulung"><table><thead><tr>' + kepala.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + baris.join('') + '</tbody></table></div>'; }
+  function sel(a, kelas) { return '<tr' + (kelas ? ' class="' + kelas + '"' : '') + '>' + a.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }
+  function halCorong(d) {
+    if (!d.dariCorong) return kotak('Corong', '<p class="kosong">Belum ada data borang.</p>', 'penuh');
+    var c = d.corong, baris = c.map(function (x, i) {
+      var nota = i && x.tanpa ? '<span class="kecil">+' + n(x.tanpa) + (i === 2 ? ' beli tanpa buka demo' : ' tanpa langkah sebelum') + '</span>' : '';
+      if (i === 6 && d.manualSah) nota += '<span class="kecil">+' + n(d.manualSah) + ' jualan manual</span>';
+      return sel([LANGKAH[i] + (i === d.teruk ? '<span class="lencana">paling ramai berhenti</span>' : '') + nota, '<b>' + n(x.n) + '</b>',
+        i ? (x.asas ? peratus(x.dariSebelum, x.asas) : '–') : '–', c[0].n ? peratus(Math.min(x.n, c[0].n), c[0].n) : '–', n(x.tel), n(x.kom)], i === d.teruk ? 'tanda' : '');
+    });
+    return kotak('Corong pelawat unik, sejak ' + tarikh(d.dariCorong) + (d.teruk < 0 ? ' · <span class="kosong">data belum cukup untuk tanda langkah terlemah</span>' : ''),
+      jadual(['Langkah', 'Orang', '% langkah sebelum', '% pelawat', 'Telefon', 'Komputer'], baris), 'penuh');
+  }
+  function halBorang(d) {
+    var b = d.borang, m = b.median ? (b.median >= 60 ? Math.floor(b.median / 60) + ' minit ' : '') + b.median % 60 + ' saat' : '–';
+    return kotak('Borang tempahan', jadual(['Perkara', 'Angka'], [sel(['Mula isi', n(b.mula)]), sel(['Berjaya hantar', n(b.hantar)]), sel(['Tempoh isi (median)', m])]) +
+        '<h2 style="margin-top:14px">Berhenti pada medan</h2>' + bar(b.berhenti, 0, function (k) { return MEDAN[k] || k; })) +
+      kotak('Ralat yang pembeli jumpa (orang)', bar(b.ralat, 0, function (k) { return RALAT[k] || k; }));
+  }
+  function halSumber(d) {
+    return kotak('Sumber pelawat dan jualan', jadual(['Sumber', 'Pelawat', 'Tempahan sah'], d.sumberJual.map(function (x) { return sel([esc(x[0]), n(x[1]), n(x[2])]); }))) +
+      kotak('Pautan siap untuk dikongsi', '<div class="pautan">' + jadual(['Letak di', ''], PAUTAN.map(function (x) {
+        return sel([x[0] + '<span class="kecil">…/kotaksenni/?utm_source=' + x[1] + '</span>', '<button type="button" data-salin="https://aqilrazak.github.io/kotaksenni/?utm_source=' + x[1] + '">Salin</button>']);
+      })) + '</div>');
+  }
+  function papar() {
+    var d = DATA; if (!d) return;
+    document.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.t === TAB)); });
+    $('isi').className = TAB === 'ringkasan' ? '' : 'lain';
+    if (TAB === 'ringkasan') return ringkas(d);
+    if (!d.corong) { $('isi').innerHTML = kotak('Belum tersedia', '<p class="kosong">Kod papan perlu dikemas kini dahulu.</p>', 'penuh'); return; }
+    $('isi').innerHTML = TAB === 'corong' ? halCorong(d) : TAB === 'borang' ? halBorang(d) : halSumber(d);
+  }
+  function lukis(d) { DATA = d; papar(); }
+  function ringkas(d) {
+    var B = d.banding || {}, S = d.semula;
     var m = Math.max.apply(null, d.siri.concat(1)), kini = d.hari === 1 ? d.jam : d.siri.length - 1;
     var label = function (i) { return d.hari === 1 ? jam(i) : tarikh(d.dari + i * 864e5); };
     var tengah = Math.floor(d.siri.length / 2), biasa = '<span>' + label(0) + '</span><span>' + label(tengah) + '</span><span>' + label(d.siri.length - 1) + '</span>';
     $('isi').innerHTML = '<section class="utama"><p>Pelawat ' + (d.hari === 1 ? 'hari ini' : d.hari + ' hari') + '</p><div class="besar"><b>' + n(d.pelawat) + '</b>' + banding(d) + '</div>' +
       '<div class="carta" role="img" aria-label="Pelawat setiap ' + (d.hari === 1 ? 'jam' : 'hari') + ', paling tinggi ' + n(Math.max.apply(null, d.siri)) + '">' + d.siri.map(function (v, i) { return '<i data-i="' + i + '" class="' + (i === kini ? 'kini' : '') + '" style="--t:' + v / m * 100 + '%"></i>'; }).join('') + '</div><div class="paksi">' + biasa + '</div></section>' +
-      '<div class="grid"><div class="k"><p>Tekan Beli</p><b>' + n(d.beli) + '</b><p>kali</p></div><div class="k"><p>Buka demo</p><b>' + n(d.demo) + '</b><p>kali</p></div>' +
-      '<div class="k"><p>Tekan WhatsApp</p><b>' + n(d.wa) + '</b><p>kali</p></div><div class="k"><p>Datang semula</p><b>' + peratus(d.kembali, d.pelawat) + '</b><p>pada hari lain</p></div>' +
-      '<div class="k"><p>Halaman dibuka</p><b>' + n(d.lihat) + '</b><p>' + (d.sesi ? (d.lihat / d.sesi).toFixed(1) : 0) + ' setiap lawatan</p></div><div class="k"><p>Guna telefon</p><b>' + peratus(d.telefon, d.pelawat) + '</b><p>daripada pelawat</p></div></div>' +
-      '<section class="k seksyen"><h2>Produk paling diminati</h2>' + (d.produk.length ? '<table><thead><tr><th>Produk</th><th>Demo</th><th>Beli</th></tr></thead><tbody>' + d.produk.map(function (x) { return '<tr><td>' + esc(namaProduk(x[0])) + '</td><td>' + n(x[1]) + '</td><td>' + n(x[2]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="kosong">Belum ada yang buka demo atau tekan Beli.</p>') + '</section>' +
+      '<div class="grid"><div class="k"><p>Tekan Beli</p><b>' + n(d.beli) + '</b><p>kali' + beza(B.beli, d.hari) + '</p></div><div class="k"><p>Buka demo</p><b>' + n(d.demo) + '</b><p>kali' + beza(B.demo, d.hari) + '</p></div>' +
+      '<div class="k"><p>Tekan WhatsApp</p><b>' + n(d.wa) + '</b><p>kali' + beza(B.wa, d.hari) + '</p></div>' +
+      '<div class="k"><p>Datang semula</p><b>' + (S ? peratus(S[0][0], S[0][1]) : '–') + '</b><p>' + (S ? '7 hari · 30 hari: ' + peratus(S[1][0], S[1][1]) : 'data kurang 7 hari') + '</p></div>' +
+      '<div class="k"><p>Halaman dibuka</p><b>' + n(d.lihat) + '</b><p>' + (d.sesi ? (d.lihat / d.sesi).toFixed(1) : 0) + ' setiap lawatan</p></div>' + (d.sah === undefined ? '<div class="k"><p>Guna telefon</p><b>' + peratus(d.telefon, d.pelawat) + '</b><p>daripada pelawat</p></div>' : '<div class="k"><p>Tempahan sah</p><b>' + n(d.sah) + '</b><p>orang' + beza(B.sah, d.hari) + '</p></div>') + '</div>' +
+      '<section class="k seksyen"><h2>Produk paling diminati</h2>' + (d.produk.length ? jadual(['Produk', 'Buka demo', 'Tekan butang Beli', 'Tempahan sah', '% demo ke sah'], d.produk.map(function (x) { return sel([esc(namaProduk(x[0])), n(x[1]), n(x[2]), x[3] === undefined ? '–' : n(x[3]), x[4] === undefined || x[4] < 0 ? '–' : x[4] + '%']); })) : '<p class="kosong">Belum ada yang buka demo atau tekan Beli.</p>') + '</section>' +
       '<div class="dua"><section class="k seksyen"><h2>Datang dari mana</h2>' + bar(d.sumber, d.sesi) + '</section><section class="k seksyen"><h2>Halaman popular</h2>' + bar(d.halaman, 0) + '</section></div>';
     var c = document.querySelector('.carta'), x = document.querySelector('.paksi');
     function pilih(e) {
@@ -192,6 +249,13 @@ table{font-size:14px}th{padding-bottom:3px}td{padding:0 0 0 10px;height:clamp(24
     $('ralat').hidden = true; $('pautan').value = ''; tulis(K, u.href); buka();
   });
   document.querySelectorAll('[data-h]').forEach(function (b) { b.addEventListener('click', function () { hari = +b.dataset.h; ambil(); }); });
+  document.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { TAB = b.dataset.t; papar(); }); });
+  $('isi').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-salin]'); if (!b) return;
+    var t = document.createElement('textarea'); t.value = b.dataset.salin; $('papan').appendChild(t); t.select();
+    try { document.execCommand('copy'); b.textContent = 'Disalin'; } catch (x) {} t.remove();
+    setTimeout(function () { b.textContent = 'Salin'; }, 2000);
+  });
   $('segar').addEventListener('click', ambil); $('putus').addEventListener('click', tanya);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('papan').hidden) ambil(); });
   sah(baca(K)) ? buka() : tanya();
