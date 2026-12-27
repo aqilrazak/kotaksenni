@@ -333,3 +333,12 @@ img{max-width:100%}
   footer .kaki-grid li{margin:0}
   footer .kaki-grid li a{display:inline-block;padding:11px 0}
 }
+
+/* Telefon: bahagian atas lebih lapang, lima menu muat tanpa terpotong */
+@media(max-width:640px){
+  header nav{height:56px}
+  header .logo-tag{display:none}
+  header .nav-cta{padding:0 14px;min-height:44px;font-size:14px}
+  header .menu-m{gap:4px;padding:0 12px 8px}
+  header .menu-m a{flex:1 0 auto;padding:12px 8px;font-size:13px;line-height:18px;text-align:center}
+}

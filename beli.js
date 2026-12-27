@@ -26,6 +26,9 @@
     '.bb-pilih button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#fff}' +
     '@media(max-width:359px){.bb-baris{flex-wrap:wrap}.bb-info{flex:0 0 100%}.bb .bb-wa,.bb .bb-beli{flex:1}}' +
     '@media print{.bb{display:none!important}body{padding-bottom:0!important}}';
+  css += '.tm{width:min(1100px,calc(100% - 32px));margin:22px auto 0;background:#fff;border:1px solid #e4e1d8;border-left:5px solid #FFC20E;border-radius:12px;padding:14px 16px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#231F20}' +
+    '.tm h2{font-size:18px;margin:0 0 6px}.tm ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.tm li:before{content:"✓";color:#16803c;font-weight:800;margin-right:8px}' +
+    '.bb-dapat{display:block;font-size:12px;color:#d8d4cf;margin-bottom:5px}@media print{.tm{display:none!important}}';
   css += '.gs{width:min(1100px,calc(100% - 32px));margin:22px auto;font:14px/1.5 system-ui,-apple-system,sans-serif;color:#231F20}' +
     '.gs h2{font-size:20px;margin:0 0 4px}.gs p{margin:0 0 10px;color:#5d5b5e}' +
     '.gs-baris{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}' +
@@ -36,13 +39,24 @@
   var bar = document.createElement('aside'); bar.className = 'bb no-print'; bar.setAttribute('aria-label', 'Beli sistem ini');
   bar.innerHTML = '<div class="bb-dalam"><span class="bb-ajak" role="status" hidden>Nak guna untuk sekolah cikgu?</span>' +
     (pilihan ? '<div class="bb-pilih">' + pilihan.map(function (x) { return '<button type="button" data-kod="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') +
-    '<div class="bb-baris"><div class="bb-info"><span class="bb-nama"></span><span class="bb-harga"><b></b><s></s></span></div>' +
+    '<span class="bb-dapat"></span><div class="bb-baris"><div class="bb-info"><span class="bb-nama"></span><span class="bb-harga"><b></b><s></s></span></div>' +
     '<a class="bb-wa" target="_blank" rel="noopener">Tanya WhatsApp</a><a class="bb-beli" target="_blank" rel="noopener">Beli</a></div></div>';
   document.body.appendChild(bar);
 
   var rupa = document.createElement('section'); rupa.className = 'gs no-print';
   rupa.innerHTML = '<h2>Rupa sistem sebenar</h2><p>Demo ini versi ringkas. Sistem sebenar berjalan dalam Google Sheets sekolah sendiri. Tekan gambar untuk lihat penuh.</p><div class="gs-baris"></div>';
   document.body.insertBefore(rupa, document.querySelector('body > footer') || bar);
+  var termasuk = document.createElement('section'); termasuk.className = 'tm no-print';
+  document.body.insertBefore(termasuk, rupa);
+  // Hanya perkara yang memang termasuk dalam pembelian. DG- = pek digital (ZIP), 28 = seorang guru.
+  function dapat(x) {
+    var digital = x.kod.indexOf('DG-') === 0;
+    var a = [x.kod === '28' ? 'Lesen untuk seorang guru, bayar sekali' : 'Lesen untuk satu sekolah, bayar sekali'];
+    if (!digital) a.push('Panduan PDF langkah demi langkah');
+    a.push(digital ? 'Bantuan melalui WhatsApp' : 'Bantuan pemasangan percuma melalui WhatsApp');
+    termasuk.innerHTML = '<h2>Yang cikgu dapat</h2><ul>' + a.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    bar.querySelector('.bb-dapat').textContent = (x.kod === '28' ? 'Lesen seorang guru' : 'Lesen satu sekolah') + (digital ? '' : ' · Panduan PDF') + ' · Bantuan WhatsApp';
+  }
   function galeri(x) {
     var baris = rupa.querySelector('.gs-baris'); baris.textContent = '';
     (x.galeri || [x.gambar]).forEach(function (g, i) {
@@ -62,6 +76,7 @@
     q('.bb-beli').href = urlBeli(x);
     q('.bb-beli').hidden = !!x.tahan;
     Array.prototype.forEach.call(bar.querySelectorAll('[data-kod]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kod') === x.kod); });
+    dapat(x);
     galeri(x);
     ruang();
   }

@@ -197,3 +197,20 @@ body{padding-bottom:70px}
  .ki-k,.ki-s{animation-duration:.4s;animation-delay:0s}
  .ki-tag{display:none}
 }
+
+/* Telefon: satu sistem satu baris, gambar kecil di kiri, ringkasan penuh */
+@media(max-width:640px){
+ .pk-grid,.laris .pk-grid{grid-template-columns:1fr;gap:10px}
+ .pk{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start}
+ .pk-img{margin:12px 0 12px 12px;aspect-ratio:4/3;border-radius:10px;border:1px solid var(--garis)}
+ .pk-img img{object-position:top left}
+ .pk-pita{top:auto;left:12px;top:98px;width:92px;text-align:center;padding:4px 2px;font-size:10px}
+ .pk-isi{padding:12px}
+ .pk h3{font-size:16px;line-height:1.25}
+ .pk p{display:block;overflow:visible;-webkit-line-clamp:none;font-size:14px;line-height:1.45}
+ .pk-harga b{font-size:20px}
+ .pk-btn,.pj-kaki{margin-right:52px}
+ .hero .hero-btns .btn{min-height:48px}
+ .hero .hero-btns .btn-kuning{flex:1 1 100%;justify-content:center;font-size:16px}
+ .hero .hero-btns .btn-garis{flex:1 1 100%;justify-content:center}
+}

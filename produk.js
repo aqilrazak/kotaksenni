@@ -9,7 +9,8 @@ ringkas:"KotakAI untuk ramai guru di satu sekolah: setiap guru log masuk dengan 
 ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Log masuk PIN setiap guru, papan penggunaan dan had jana sehari"]},
 {nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", harga:"RM79", hargaAsal:"RM98", bundle:true, gabung:["23","26"],
 gambar:"assets/app_bs_johan.jpg?v=20261220", galeri:["assets/app_bs_johan.jpg?v=20261220","assets/app_bs_ringkasan.jpg?v=20261220","assets/app_bs_garisan.jpg?v=20261220","assets/app_sukan_papan.jpg?v=20261218"],
-ringkas:"Satu Google Sheets untuk seluruh Hari Sukan Tahunan: kejohanan olahraga dan merentas desa berkongsi senarai atlet dan rumah sukan, kemudian mata rumah digabung jadi johan keseluruhan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
+ringkasTel:"Olahraga dan merentas desa dalam satu Google Sheets, mata rumah digabung jadi johan keseluruhan.",
+   ringkas:"Satu Google Sheets untuk seluruh Hari Sukan Tahunan: kejohanan olahraga dan merentas desa berkongsi senarai atlet dan rumah sukan, kemudian mata rumah digabung jadi johan keseluruhan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
 ciri:["Sistem Kejohanan Sukan dan Sistem Merentas Desa dalam satu fail; daftar atlet dan rumah sekali sahaja","Garisan penamat merentas desa di telefon: taip atau imbas QR bib, tempat ikut urutan, boleh buat asal","Skor pasukan rumah merentas desa (N pelari terbaik, jumlah tempat paling rendah menang) dan keputusan individu langsung","Mata merentas desa masuk ke mata rumah olahraga; papan johan keseluruhan untuk TV dan PDF johan keseluruhan","Bib QR, senarai peserta, keputusan dan sijil 10 terbaik dalam PDF; log masuk PIN dengan had cubaan salah"]},
 {nama:"Sistem Merentas Desa", kod:"26", demo:"demo-sistem.html?produk=26", kat:"Kokurikulum", status:"sedia", harga:"RM39",
 gambar:"assets/app_md_ringkasan.jpg?v=20261220", galeri:["assets/app_md_ringkasan.jpg?v=20261220","assets/app_md_garisan.jpg?v=20261220","assets/app_md_keputusan.jpg?v=20261220","assets/app_md_daftar.jpg?v=20261220","assets/app_md_papan.jpg?v=20261220","assets/pdf_md_bib.jpg?v=20261220"],
@@ -77,6 +78,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    ciri:["Rehat berperingkat & slot PK ikut tahap","Blok 2 atau 3 waktu berturut","Gabung kelas serentak, cth 4 guru untuk 3 kelas","Bilangan waktu berbeza ikut tingkatan dan hari","Elak makmal & bilik khas bertindih","Guru disemak ikut masa sebenar, bukan nombor waktu","Sekat masa guru, cth mesyuarat 7:30-9:00","PDF kelas, guru & induk, jadual lebar cetak melintang"]},
   {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, gabung:["06","07"],
    gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
+   ringkasTel:"Jadual yang dijana terus digunakan untuk agihan guru ganti.",
    ringkas:"Jadual dan relief dalam satu fail. Jadual yang dijana terus digunakan untuk agihan guru ganti.",
    ciri:["Semua ciri baru Sistem Jadual & Auto Relief","Blok 2 atau 3 waktu berturut, dan gabung kelas serentak","Isi data sekali, jadual terus bersambung ke relief","Relief ikut masa sebenar setiap kelas","Guru keluar separuh hari? Isi masa, cth 10:00-12:00","Slip relief tunjuk bilik dan sebab","Elak guru, kelas & makmal bertindih","Jimat {jimat} berbanding beli asing"]},
   {nama:"Sistem Cuti & Keluar Guru", kod:"30", demo:"demo-sistem.html?produk=30", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
@@ -85,6 +87,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    ciri:["Mohon cuti, MC, kursus atau keluar sekejap, dengan lampiran","Kelulusan 1 atau 2 peringkat (GPK → Pengetua) dengan emel","Papan siapa tiada hari ini, kalendar dan carian","Slip keluar, rekod guru dan laporan bulanan PDF","Boleh sambung ke Sistem Auto Relief (pilihan)"]},
   {nama:"Bundle Relief + Cuti Guru", kod:"31", demo:"demo-sistem.html?produk=31", kat:"Pentadbiran", status:"sedia", harga:"RM109", hargaAsal:"RM128", bundle:true, gabung:["07","30"],
    gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_cuti_kalendar.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
+   ringkasTel:"Cuti yang diluluskan terus masuk ke Sistem Auto Relief.",
    ringkas:"Cuti yang diluluskan terus masuk ke Sistem Auto Relief, jadi guru tidak hadir sudah tertanda bila anda jana guru ganti.",
    ciri:["Semua ciri Sistem Auto Relief & Sistem Cuti","Cuti diluluskan dihantar automatik ke Relief","Guru keluar separuh hari ikut masa sebenar","Dua Google Sheets; kod guru mesti sama","Jimat {jimat} berbanding beli asing"]},
   {nama:"One Page Report", kod:"05", demo:"demo-sistem.html?produk=05", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
@@ -121,6 +124,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hi
    ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
   {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, gabung:["09","10"],
    gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
+   ringkasTel:"Outing pelajar dan pelaporan warden untuk asrama.",
    ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
    ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]},
   {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
@@ -156,7 +160,7 @@ const TELEFON=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false};
 function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(gambarKad(p.gambar))}" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.onerror=null;this.src='${esc(p.gambar)}'"></button>
-  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
+  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(TELEFON.matches&&p.ringkasTel||p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }

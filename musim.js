@@ -35,6 +35,7 @@
     '.ms-zarah{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}' +
     '.ms-zarah i{position:absolute;top:-30px;font-style:normal;animation:msJatuh linear infinite;opacity:.85}' +
     '@keyframes msJatuh{to{transform:translate(var(--x),110vh) rotate(var(--r))}}' +
+    '.ms-ringkas{display:none}@media(max-width:640px){.ms-penuh{display:none}.ms-ringkas{display:inline}.ms-bar{padding:8px 44px 8px 12px;font-size:13px}.ms-bar a{margin-left:12px;text-decoration:underline}.ms-zarah{z-index:-1}}' +
     '.pk-harga s{opacity:.55}.ms-label{display:inline-block;background:#e53935;color:#fff;font:800 11px Inter,sans-serif;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}' +
     '@media(prefers-reduced-motion:reduce){.ms-zarah{display:none}}' +
     '.ms-salji{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50}' +
@@ -53,9 +54,9 @@
   function pasang() {
     try { if (sessionStorage.getItem('msTutup') === fasa.id) return tambahZarah(); } catch (e) {}
     var bar = document.createElement('div'); bar.className = 'ms-bar';
-    bar.innerHTML = fasa.ikon + ' <b>Sale Hujung Tahun &amp; Buka Sekolah</b>, 21 Disember hingga 4 Januari · <b>50%</b> semua sistem · tamat ' +
+    bar.innerHTML = '<span class="ms-penuh">' + fasa.ikon + ' <b>Sale Hujung Tahun &amp; Buka Sekolah</b>, 21 Disember hingga 4 Januari · </span><b>50%</b> <span class="ms-ringkas">diskaun</span><span class="ms-penuh">semua sistem</span> · tamat ' +
       (hariLagi === 1 ? '<b>hari ini</b>' : 'dalam <b>' + hariLagi + ' hari</b>') +
-      '<a href="' + (/\/system(\.html)?$/.test(location.pathname) ? '#produk' : (location.pathname.indexOf('/kotakai/') > -1 ? '../' : '') + 'system#produk') + '">Lihat sistem →</a>' +
+      '<a href="' + (/\/system(\.html)?$/.test(location.pathname) ? '#produk' : (location.pathname.indexOf('/kotakai/') > -1 ? '../' : '') + 'system#produk') + '">Lihat <span class="ms-penuh">sistem </span>→</a>' +
       '<button type="button" aria-label="Tutup">×</button>';
     bar.querySelector('button').onclick = function () { bar.remove(); try { sessionStorage.setItem('msTutup', fasa.id); } catch (e) {} };
     document.body.insertBefore(bar, document.body.firstChild);
@@ -65,7 +66,7 @@
     if (fasa.id === 'krismas') return salji();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var z = document.createElement('div'); z.className = 'ms-zarah'; z.setAttribute('aria-hidden', 'true');
-    var bil = window.innerWidth < 600 ? 14 : 26, h = '';
+    var bil = window.innerWidth < 600 ? 8 : 26, h = '';
     for (var i = 0; i < bil; i++) {
       var s = fasa.zarah[i % fasa.zarah.length], saiz = 10 + Math.random() * 14;
       h += '<i style="left:' + (Math.random() * 100) + '%;font-size:' + saiz + 'px;' + (fasa.warna ? 'color:' + fasa.warna + ';' : '') +
