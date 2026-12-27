@@ -51,7 +51,7 @@ const notice = document.getElementById('notice');
 const statusBox = document.getElementById('status');
 const live = typeof google !== 'undefined' && !!google.script?.run;
 const text = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => crypto.randomUUID();
+const uid = () => 'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const clone = value => JSON.parse(JSON.stringify(value));
 const num = value => Number(value);
 const mean = numbers => numbers.length ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length : null;
@@ -734,7 +734,7 @@ function printSlips(all) {
 </script>
 <script src="produk.js?v=20261227n"></script>
 <script src="musim.js?v=6"></script>
-<script src="beli.js?v=1"></script>
+<script src="beli.js?v=2"></script>
 <script>document.addEventListener('click',function(e){if(window.ksAjak&&e.target.closest&&e.target.closest('[data-page="slip"],[data-action="go-slip"]'))ksAjak();},true);</script>
 <script src="kira.js?v=1" defer></script>
 </body>

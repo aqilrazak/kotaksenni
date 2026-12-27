@@ -26,6 +26,11 @@
     '.bb-pilih button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#fff}' +
     '@media(max-width:359px){.bb-baris{flex-wrap:wrap}.bb-info{flex:0 0 100%}.bb .bb-wa,.bb .bb-beli{flex:1}}' +
     '@media print{.bb{display:none!important}body{padding-bottom:0!important}}';
+  css += '.gs{width:min(1100px,calc(100% - 32px));margin:22px auto;font:14px/1.5 system-ui,-apple-system,sans-serif;color:#231F20}' +
+    '.gs h2{font-size:20px;margin:0 0 4px}.gs p{margin:0 0 10px;color:#5d5b5e}' +
+    '.gs-baris{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}' +
+    '.gs-baris a{flex:0 0 min(78%,320px);border:1px solid #e4e1d8;border-radius:12px;overflow:hidden;background:#fff}' +
+    '.gs-baris img{display:block;width:100%;height:200px;object-fit:contain}@media print{.gs{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var bar = document.createElement('aside'); bar.className = 'bb no-print'; bar.setAttribute('aria-label', 'Beli sistem ini');
@@ -35,6 +40,19 @@
     '<a class="bb-wa" target="_blank" rel="noopener">Tanya WhatsApp</a><a class="bb-beli" target="_blank" rel="noopener">Beli</a></div></div>';
   document.body.appendChild(bar);
 
+  var rupa = document.createElement('section'); rupa.className = 'gs no-print';
+  rupa.innerHTML = '<h2>Rupa sistem sebenar</h2><p>Demo ini versi ringkas. Sistem sebenar berjalan dalam Google Sheets sekolah sendiri. Tekan gambar untuk lihat penuh.</p><div class="gs-baris"></div>';
+  document.body.insertBefore(rupa, document.querySelector('body > footer') || bar);
+  function galeri(x) {
+    var baris = rupa.querySelector('.gs-baris'); baris.textContent = '';
+    (x.galeri || [x.gambar]).forEach(function (g, i) {
+      var a = document.createElement('a'); a.href = g; a.target = '_blank'; a.rel = 'noopener';
+      var im = document.createElement('img'); im.loading = 'lazy'; im.alt = 'Paparan ' + (i + 1) + ' ' + x.nama;
+      im.onerror = function () { im.onerror = null; im.src = g; };
+      im.src = g === x.gambar ? g.replace('assets/', 'assets/kad/') : g;
+      a.appendChild(im); baris.appendChild(a);
+    });
+  }
   function q(s) { return bar.querySelector(s); }
   function isi(x) {
     q('.bb-nama').textContent = x.nama;
@@ -44,6 +62,7 @@
     q('.bb-beli').href = urlBeli(x);
     q('.bb-beli').hidden = !!x.tahan;
     Array.prototype.forEach.call(bar.querySelectorAll('[data-kod]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kod') === x.kod); });
+    galeri(x);
     ruang();
   }
   // Ruang di bawah halaman supaya bar tidak menutup butang demo.
