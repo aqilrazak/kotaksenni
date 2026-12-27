@@ -1,0 +1,63 @@
+/* Bar beli di bawah setiap demo. Harga datang daripada produk.js + musim.js sahaja.
+   Guna: <body data-demo="KOD">  (tanpa KOD, kod diambil daripada ?produk=) */
+(function () {
+  if (typeof PRODUK === 'undefined') return;
+  var kod = document.body.getAttribute('data-demo') || new URLSearchParams(location.search).get('produk');
+  function cari(k) { return PRODUK.filter(function (p) { return p.kod === k; })[0]; }
+
+  // Harga yang disebut dalam teks demo: <span data-harga="28">
+  Array.prototype.forEach.call(document.querySelectorAll('[data-harga]'), function (el) {
+    var x = cari(el.getAttribute('data-harga')); if (x) el.textContent = x.harga;
+  });
+
+  var p = cari(kod); if (!p) return;
+  var pilihan = (kod === '28' || kod === '29') ? [['28', 'Individu'], ['29', 'Sekolah']] : null;
+
+  var css = '.bb{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#231F20;color:#fff;border-top:3px solid #FFC20E;' +
+    'padding:8px 12px calc(8px + env(safe-area-inset-bottom));font:14px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.25)}' +
+    '.bb-dalam{max-width:1100px;margin:auto}' +
+    '.bb-ajak{display:block;color:#FFC20E;font-weight:700;margin-bottom:5px}.bb-ajak[hidden]{display:none}' +
+    '.bb-baris{display:flex;align-items:center;gap:10px}' +
+    '.bb-info{flex:1;min-width:0}.bb-nama{display:block;font-weight:700;font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
+    '.bb-harga{display:block;white-space:nowrap}.bb-harga b{color:#FFC20E;font-size:18px;margin-right:6px}.bb-harga s{opacity:.65;font-size:13px}' +
+    '.bb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:6px 12px;font-weight:700;text-decoration:none;text-align:center;flex:none}' +
+    '.bb .bb-wa{color:#fff;border:1.5px solid #8b8688;font-size:13px}.bb .bb-beli{background:#FFC20E;color:#231F20;min-width:76px;font-size:16px}' +
+    '.bb-pilih{display:flex;gap:6px;margin-bottom:6px}.bb-pilih button{font:700 12px system-ui,sans-serif;border:1px solid #8b8688;background:none;color:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}' +
+    '.bb-pilih button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#fff}' +
+    '@media(max-width:359px){.bb-baris{flex-wrap:wrap}.bb-info{flex:0 0 100%}.bb .bb-wa,.bb .bb-beli{flex:1}}' +
+    '@media print{.bb{display:none!important}body{padding-bottom:0!important}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var bar = document.createElement('aside'); bar.className = 'bb no-print'; bar.setAttribute('aria-label', 'Beli sistem ini');
+  bar.innerHTML = '<div class="bb-dalam"><span class="bb-ajak" role="status" hidden>Nak guna untuk sekolah cikgu?</span>' +
+    (pilihan ? '<div class="bb-pilih">' + pilihan.map(function (x) { return '<button type="button" data-kod="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') +
+    '<div class="bb-baris"><div class="bb-info"><span class="bb-nama"></span><span class="bb-harga"><b></b><s></s></span></div>' +
+    '<a class="bb-wa" target="_blank" rel="noopener">Tanya WhatsApp</a><a class="bb-beli" target="_blank" rel="noopener">Beli</a></div></div>';
+  document.body.appendChild(bar);
+
+  function q(s) { return bar.querySelector(s); }
+  function isi(x) {
+    q('.bb-nama').textContent = x.nama;
+    q('.bb-harga b').textContent = x.harga;
+    q('.bb-harga s').textContent = x.hargaAsal || '';
+    q('.bb-wa').href = waUrl('Salam KotakSenni, saya dah cuba demo ' + x.nama + ' dan nak tanya lanjut.');
+    q('.bb-beli').href = urlBeli(x);
+    q('.bb-beli').hidden = !!x.tahan;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-kod]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kod') === x.kod); });
+    ruang();
+  }
+  // Ruang di bawah halaman supaya bar tidak menutup butang demo.
+  function ruang() {
+    var t = bar.offsetHeight + 12 + 'px';
+    document.body.style.setProperty('padding-bottom', t, 'important');
+    document.documentElement.style.scrollPaddingBottom = t;
+    document.documentElement.style.setProperty('--bb', t);
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-kod]'); if (b) isi(cari(b.getAttribute('data-kod')));
+  });
+  window.addEventListener('resize', ruang);
+  isi(p);
+
+  window.ksAjak = function () { q('.bb-ajak').hidden = false; ruang(); };
+})();

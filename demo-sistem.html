@@ -13,7 +13,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,te
 </style>
 <link rel="icon" href="/kotaksenni/favicon.svg" type="image/svg+xml"><link rel="icon" href="/kotaksenni/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/kotaksenni/apple-touch-icon.png"><link rel="manifest" href="/kotaksenni/site.webmanifest"><meta name="theme-color" content="#231F20">
 </head>
-<body>
+<body data-demo="">
 <header><div class="wrap bar"><a class="brand" href="system#produk">KOTAK<b>SENNI</b></a><a href="system#produk">Kembali ke semua sistem</a></div></header>
 <main class="wrap main"><section class="hero"><span class="label">Demo interaktif</span><h1 id="title"></h1><p id="desc"></p></section>
 <div class="toolbar"><p>Gunakan data rekaan. Perubahan disimpan untuk sesi demo ini sahaja.</p><aside><button id="reset" type="button" class="button alt small">Mula semula</button></aside></div>
@@ -135,6 +135,7 @@ const makeId=()=>crypto.randomUUID();
 function show(message='',error=false){
  notice.textContent=message;notice.hidden=!message;notice.classList.toggle('error',error);
  notice.setAttribute('role',error?'alert':'status');
+ if(message&&!error&&message!=='Data contoh dipulihkan.'&&window.ksAjak)ksAjak();
  if(error) notice.scrollIntoView({block:'nearest'});
 }
 function render(){
@@ -873,5 +874,8 @@ submissions['pbd-isi']=data=>{const n=Number(get(data,'tp'));must(n>=1&&n<=6,'TP
 render();
 if(product)listen();
 </script>
+<script src="produk.js?v=20261227n"></script>
+<script src="musim.js?v=6"></script>
+<script src="beli.js?v=1"></script>
 <script src="kira.js?v=1" defer></script>
 </body></html>
