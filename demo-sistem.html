@@ -107,7 +107,7 @@ function createState(){
   stok:{barang:[{kod:'BS001',nama:'Kertas A4 70gsm',unit:'rim',min:10,stok:17},{kod:'BS002',nama:'Marker Papan Putih',unit:'batang',min:24,stok:16},{kod:'BS003',nama:'Kad Manila',unit:'helai',min:50,stok:90},{kod:'SN001',nama:'Kertas Turas',unit:'kotak',min:5,stok:3}],rekod:[{kod:'BS002',jenis:'Keluar',q:12,guru:'Cikgu Aina',nota:'Kegunaan kelas'}]},
   aduan:{semak:'AD-101',aduan:[{ruj:'AD-101',lokasi:'5 Amanah',kat:'Elektrik',teks:'Dua kipas tidak berpusing.',status:'Selesai',peg:'En. Rahim',nota:'Kapasitor kipas diganti.'},{ruj:'AD-102',lokasi:'Makmal Komputer',kat:'ICT',teks:'Projektor tiada paparan.',status:'Dalam tindakan',peg:'Cikgu Farah',nota:''},{ruj:'AD-103',lokasi:'Tandas Lelaki',kat:'Paip',teks:'Paip sinki bocor.',status:'Baru',peg:'',nota:''}]},
   plan:{key:'asal',ready:false,view:'kelas',filter:'1 Amanah'},
-  relief:{day:'Isnin',teacher:'G01',scope:'semua',result:null},
+  relief:{day:'Isnin',teacher:'G01',scope:'semua',sebab:'Cuti sakit',result:null},
   opr:{theme:'nila',title:'Bengkel Kreativiti Digital',date:dateDemo,place:'Makmal Komputer',objective:'Meningkatkan kemahiran menghasilkan poster digital.',activity:'Murid reka poster keselamatan digital secara berkumpulan.',impact:'Setiap kumpulan menyiapkan satu poster dan menerangkan pilihan rekaannya.',photos:[],records:[],editing:null},
   sahsiah:{role:'Guru',className:'Semua kelas',student:'Semua murid',month:'',entries:[{id:'s0',student:'M001',kind:'Merit',points:5,note:'Membantu rakan semasa PdP',status:'Disahkan',date:dateDemo}]},
   kokum:{unit:'Kelab Robotik',date:dateDemo,activity:'Asas penderia',records:[],profiles:{}},
@@ -223,11 +223,11 @@ handlers['bundle-relief']=()=>{active='relief';render();show('Auto Relief menggu
 modules.relief=()=>{
  const s=state.relief;
  const left=card('Guru tidak hadir',form('relief',fields(select('Hari','day',days,s.day),
-  select('Guru','teacher',namesGuru,s.teacher),select('Tempoh','scope',[['semua','Sepanjang hari'],['pagi','Waktu 1 hingga 5']],s.scope))+
+  select('Guru','teacher',namesGuru,s.teacher),select('Tempoh','scope',[['semua','Sepanjang hari'],['pagi','Waktu 1 hingga 5']],s.scope),input('Sebab','sebab',s.sebab,'text','maxlength="125" placeholder="cth: Cuti sakit, kursus"'))+
   actions(submit('Jana agihan relief')))+help('Sumber jadual: '+nameOfPlan[state.plan.key]+'.'),'form-card');
  const r=s.result;
  const right=r?rowMetrics(metric('Agihan dibuat',r.tugasan.length),metric('Tiada pengganti',r.tiadaGanti.length))+
- displayRows(['Waktu','Kelas','Subjek','Guru asal','Guru ganti'],[...r.tugasan,...r.tiadaGanti].map(item=>[item.waktu,attr(item.kelas),attr(item.subjek),attr(teacherName(item.guruAsal)),item.guruGanti?attr(teacherName(item.guruGanti)):pill('Tiada pengganti','warn')]))+
+ displayRows(['Waktu','Kelas','Subjek','Guru asal','Sebab','Guru ganti'],[...r.tugasan,...r.tiadaGanti].map(item=>[item.waktu,attr(item.kelas),attr(item.subjek),attr(teacherName(item.guruAsal)),attr(s.sebab||'-'),item.guruGanti?attr(teacherName(item.guruGanti)):pill('Tiada pengganti','warn')]))+
  actions(print(),button('Laporan bulanan','relief-history'))+(s.history?'<h3>Beban bulanan contoh</h3>'+displayRows(['Guru','Tugasan bulan ini'],scenarios.guru.map(g=>[attr(g.nama),(scenarios.sejarah[g.kod]||0)+(r.reliefHariIni[g.kod]||0)])):''):
  empty('Jana agihan untuk melihat slip relief.');
  return '<div class="columns">'+left+card('Slip relief',right)+'</div>';
@@ -236,7 +236,7 @@ submissions.relief=data=>{
  const day=get(data,'day'),teacher=get(data,'teacher'),scope=get(data,'scope');
  const result=profile().relief[[day,teacher,scope].join('|')];
  must(result,'Pilih guru, hari dan tempoh yang sah.');
- state.relief={day,teacher,scope,result};render();show(result.tugasan.length?result.tugasan.length+' waktu berjaya diagihkan.':
+ state.relief={day,teacher,scope,sebab:get(data,'sebab'),result};render();show(result.tugasan.length?result.tugasan.length+' waktu berjaya diagihkan.':
  (result.tiadaGanti.length?'Tiada guru ganti untuk waktu terlibat.':'Guru ini tiada waktu mengajar dalam tempoh pilihan.'));
 };
 handlers['relief-history']=()=>{state.relief.history=!state.relief.history;render();};
@@ -640,7 +640,7 @@ handlers['cuti-slip']=clicked=>{state.cuti.slip=state.cuti.mohon.find(x=>x.id===
 handlers['cuti-ke-relief']=()=>{
  const g=state.cuti.relief[state.cuti.relief.length-1],m=state.cuti.mohon.find(x=>x.guru===g&&x.status==='Diluluskan'&&x.tarikh===dateDemo);
  const scope=m&&m.masa&&m.masa<'10:01'?'pagi':'semua',result=profile().relief[['Isnin',g,scope].join('|')];
- state.relief={day:'Isnin',teacher:g,scope,result:result||null};active='relief';render();
+ state.relief={day:'Isnin',teacher:g,scope,sebab:m?m.sebab:'',result:result||null};active='relief';render();
  show(result?'Guru ganti dijana untuk '+teacherName(g)+'.':'Pilih guru dan jana agihan.');
 };
 
