@@ -1,140 +1,146 @@
 const PRODUK = [
-{nama:"KotakAI Individu", kod:"28", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia", harga:"RM49",
+{nama:"KotakAI Individu", kod:"28", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia",
 gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
 ringkas:"Draf RPH, bahan PdP, refleksi dan dokumen sekolah dengan AI untuk seorang guru, dalam Google Sheets anda sendiri.",
 ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Untuk seorang guru; tiada log masuk tambahan"]},
-{nama:"KotakAI Sekolah", kod:"29", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia", harga:"RM99",
+{nama:"KotakAI Sekolah", kod:"29", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia",
 gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
 ringkas:"KotakAI untuk ramai guru di satu sekolah: setiap guru log masuk dengan PIN.",
 ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Log masuk PIN setiap guru, papan penggunaan dan had jana sehari"]},
-{nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", harga:"RM79", hargaAsal:"RM98", bundle:true, gabung:["23","26"],
+{nama:"Bundle Sukan Tahunan (Olahraga + Merentas Desa)", kod:"27", demo:"demo-sistem.html?produk=27", kat:"Kokurikulum", status:"sedia", bundle:true, gabung:["23","26"],
 gambar:"assets/app_bs_johan.jpg?v=20261220", galeri:["assets/app_bs_johan.jpg?v=20261220","assets/app_bs_ringkasan.jpg?v=20261220","assets/app_bs_garisan.jpg?v=20261220","assets/app_sukan_papan.jpg?v=20261218"],
 ringkasTel:"Olahraga dan merentas desa dalam satu Google Sheets, mata rumah digabung jadi johan keseluruhan.",
    ringkas:"Satu Google Sheets untuk seluruh Hari Sukan Tahunan: kejohanan olahraga dan merentas desa berkongsi senarai atlet dan rumah sukan, kemudian mata rumah digabung jadi johan keseluruhan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
 ciri:["Sistem Kejohanan Sukan dan Sistem Merentas Desa dalam satu fail; daftar atlet dan rumah sekali sahaja","Garisan penamat merentas desa di telefon: taip atau imbas QR bib, tempat ikut urutan, boleh buat asal","Skor pasukan rumah merentas desa (N pelari terbaik, jumlah tempat paling rendah menang) dan keputusan individu langsung","Mata merentas desa masuk ke mata rumah olahraga; papan johan keseluruhan untuk TV dan PDF johan keseluruhan","Bib QR, senarai peserta, keputusan dan sijil 10 terbaik dalam PDF; log masuk PIN dengan had cubaan salah"]},
-{nama:"Sistem Merentas Desa", kod:"26", demo:"demo-sistem.html?produk=26", kat:"Kokurikulum", status:"sedia", harga:"RM39",
+{nama:"Sistem Merentas Desa", kod:"26", demo:"demo-sistem.html?produk=26", kat:"Kokurikulum", status:"sedia",
 gambar:"assets/app_md_ringkasan.jpg?v=20261220", galeri:["assets/app_md_ringkasan.jpg?v=20261220","assets/app_md_garisan.jpg?v=20261220","assets/app_md_keputusan.jpg?v=20261220","assets/app_md_daftar.jpg?v=20261220","assets/app_md_papan.jpg?v=20261220","assets/pdf_md_bib.jpg?v=20261220"],
 ringkas:"Daftar pelari, catat tempat di garisan penamat guna telefon, dan keputusan individu serta skor pasukan rumah siap serta-merta. Ganti kertas dan Excel hari larian. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
 ciri:["Daftar pukal dengan tampal senarai; no. bib auto ikut kategori (L12, P12, L15, P15, L18, P18)","Garisan penamat mesra telefon: taip bib atau imbas QR, tempat ikut urutan, butang buat asal; amaran bib berulang atau salah kategori","Dua pencatat boleh catat serentak tanpa bertindih (dikunci di pelayan)","Keputusan individu langsung dan skor pasukan rumah (jumlah tempat N pelari terbaik, rumah kurang pelari ditanda tidak layak)","Papan keputusan untuk TV, baca sahaja","PDF bib QR, senarai peserta, keputusan individu, keputusan pasukan dan sijil 10 terbaik; PIN urus setia dengan had cubaan salah"]},
-{nama:"Sistem Pinjaman Buku Teks (SPBT)", kod:"25", demo:"demo-sistem.html?produk=25", kat:"Pentadbiran", status:"sedia", harga:"RM49",
+{nama:"Sistem Pinjaman Buku Teks (SPBT)", kod:"25", demo:"demo-sistem.html?produk=25", kat:"Pentadbiran", status:"sedia",
 gambar:"assets/app_spbt_agih.jpg", galeri:["assets/app_spbt_agih.jpg","assets/app_spbt_pulang.jpg","assets/app_spbt_papan.jpg","assets/app_spbt_imbas.jpg"],
 ringkas:"Urus pinjaman dan pemulangan buku teks setiap murid tanpa borang kertas dan Excel. Agih set buku ikut kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta murid yang ada tunggakan. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri.",
 ciri:["Agihan pukal ikut kelas: sistem cadangkan set buku ikut tingkatan, guru kelas tanda dan sahkan sekali gus; no. siri bebas diberi automatik","Pemulangan pantas dengan tanda baik, rosak atau hilang; buku rosak atau hilang dikira gantian ikut harga (kadar boleh ditetapkan)","Imbas QR pada label buku dengan kamera telefon untuk pinjam dan pulang laju; boleh juga isi manual atau guna pengimbas kod bar USB","Dashboard stok setiap judul (ada, dipinjam, rosak, hilang), kelas belum agih atau belum pulang, dan murid ada tunggakan dengan peringatan WhatsApp","PDF senarai pinjaman kelas untuk tandatangan murid, surat makluman buku rosak atau hilang kepada ibu bapa, laporan stok untuk PPD dan label buku berQR","Guru kelas hanya nampak kelas sendiri; log masuk PIN dengan had cubaan salah dan akses disemak di pelayan"]},
-{nama:"Sistem Portal Eviden SK@S", kod:"24", demo:"demo-sistem.html?produk=24", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+{nama:"Sistem Portal Eviden SK@S", kod:"24", demo:"demo-sistem.html?produk=24", kat:"Pentadbiran", status:"sedia",
 gambar:"assets/app_eviden_papan.jpg", galeri:["assets/app_eviden_papan.jpg","assets/app_eviden_dashboard.jpg","assets/app_eviden_muatnaik.jpg","assets/app_eviden_pemantau.jpg"],
 ringkas:"Kumpul dan susun eviden SK@S ikut standard dan aspek. PIC muat naik, admin semak dan lulus, dashboard tunjuk peratus kelengkapan, dan pemantau boleh lihat melalui portal baca sahaja. Ganti folder Drive yang berselerak. Bayar sekali, data kekal dalam Google Sheets dan Drive sekolah sendiri.",
 ciri:["Standard, aspek dan elemen boleh ditampal dan diubah sendiri oleh sekolah; sasaran eviden setiap unit boleh ditetapkan","PIC muat naik fail (folder standard dalam Drive dicipta automatik) atau tampal pautan; hanya PIC standard berkenaan boleh muat naik, disemak di pelayan","Aliran semakan: PIC hantar, admin lulus atau pulangkan dengan catatan penyemak","Portal Standard › Aspek › Eviden dengan carian dan tapis tahun; mod baca sahaja untuk pemantau/nazir dengan kod akses","Dashboard % kelengkapan setiap standard, standard tanpa eviden dan eviden menunggu semakan","PDF senarai semak setiap standard (dengan pautan) dan ringkasan kelengkapan sekolah; fail Drive dikongsi kepada pengguna sekolah sahaja, bukan awam"]},
-  {nama:"Sistem Kejohanan Sukan", kod:"23", demo:"demo-sistem.html?produk=23", kat:"Kokurikulum", status:"sedia", harga:"RM59",
+  {nama:"Sistem Kejohanan Sukan", kod:"23", demo:"demo-sistem.html?produk=23", kat:"Kokurikulum", status:"sedia",
 gambar:"assets/app_sukan_papan.jpg?v=20261218", galeri:["assets/app_sukan_papan.jpg?v=20261218","assets/app_sukan_keputusan.jpg?v=20261218","assets/app_sukan_awam.jpg?v=20261218"],
 ringkas:"Daftar penyertaan, undi lorong, borang hakim, keputusan dan papan markah langsung untuk kejohanan olahraga sekolah. Bayar sekali, data kekal dalam Google Sheets sekolah sendiri, tiada yuran langganan.",
 ciri:["Ketua rumah daftar atlet sendiri; had acara setiap atlet dan setiap rumah disemak oleh sistem","Undi lorong automatik, saringan ke akhir (yang terpantas masuk akhir) dan borang hakim PDF setiap acara","Urus setia isi keputusan dengan PIN; kedudukan, mata rumah dan rekod baharu dikira automatik","Papan markah langsung untuk TV atau projektor: kedudukan rumah, keputusan terkini dan acara seterusnya","Statistik, olahragawan dan olahragawati, PDF keputusan, keputusan keseluruhan dan sijil pemenang"]},
-  {nama:"Sistem PBD", kod:"22", demo:"demo-sistem.html?produk=22", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+  {nama:"Sistem PBD", kod:"22", demo:"demo-sistem.html?produk=22", kat:"Pentadbiran", status:"sedia",
 gambar:"assets/app_pbd_papan.jpg?v=20261218", galeri:["assets/app_pbd_papan.jpg?v=20261218","assets/app_pbd_isi.jpg?v=20261218"],
 ringkas:"Rekod Tahap Penguasaan TP1 hingga TP6 setiap murid ikut subjek dan standard pembelajaran. Guru isi di telefon, papan pemuka dan laporan PDF siap sendiri. Ganti borang Excel panitia.",
 ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP1 hingga TP6 untuk semua murid dalam satu skrin","Guru hanya nampak kelas dan subjek sendiri; log masuk dengan PIN","TP keseluruhan setiap subjek: terkini, mod atau purata dibundarkan (pilih dalam Tetapan)","Papan pemuka: taburan TP, % murid TP3 ke atas, senarai intervensi TP1-TP2 dan % standard belum diisi","PDF laporan individu untuk ibu bapa, PDF kelas, ringkasan panitia / sekolah dan eksport ringkas untuk sistem KPM"]},
-  {nama:"Sistem Headcount", kod:"21", demo:"demo-sistem.html?produk=21", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+  {nama:"Sistem Headcount", kod:"21", demo:"demo-sistem.html?produk=21", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_hc_papan.jpg", galeri:["assets/app_hc_papan.jpg","assets/app_hc_isi.jpg","assets/app_hc_intervensi.jpg","assets/app_hc_pdf.jpg"],
    ringkas:"Tetapkan sasaran setiap murid ikut subjek (TOV, ETR, OTI) dan pantau keputusan sepanjang tahun. Status hijau, kuning, merah, GPMP, GPS dan senarai intervensi. Ganti Excel panitia.",
    ciri:["Aliran TOV, ETR, OTI1, AR1, OTI2, AR2 dan AR; nama peperiksaan dan sasaran boleh diubah","Gred auto ikut skala SPM, PT3, sekolah rendah atau skala sendiri, termasuk GPMP dan GPS","ETR dicadang auto (naik 1 gred) dan boleh ubah; OTI diagih antara TOV dan ETR","Dashboard GPMP subjek, GPS, % lulus, bilangan A dan trend; senarai intervensi ikut kelas atau subjek","Guru isi markah ikut kelas dengan PIN atau tampal dari Excel; PDF laporan guru, panitia dan sekolah (1 halaman)"]},
-  {nama:"Sistem Stok Panitia & Bilik Sumber", kod:"20", demo:"demo-sistem.html?produk=20", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+  {nama:"Sistem Stok Panitia & Bilik Sumber", kod:"20", demo:"demo-sistem.html?produk=20", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_stk_utama.jpg", galeri:["assets/app_stk_utama.jpg","assets/app_stk_qr.jpg","assets/app_stk_beli.jpg","assets/app_stk_pdf.jpg"],
    ringkas:"Rekod barang keluar masuk, imbas QR untuk ambil dengan PIN, amaran stok rendah, dan PDF kad stok, laporan bulanan serta senarai perlu beli.",
    ciri:["Senarai barang ikut panitia / bilik: kod, unit, stok, paras minimum dan lokasi","Stok masuk (pembelian / sumbangan) dan keluar dengan PIN serta tujuan","Amaran automatik bila stok bawah paras minimum","Label QR barang: imbas untuk rekod keluar","PDF kad stok, laporan penggunaan bulanan dan senarai perlu beli"]},
-  {nama:"Sistem Aduan Kerosakan", kod:"19", demo:"demo-sistem.html?produk=19", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+  {nama:"Sistem Aduan Kerosakan", kod:"19", demo:"demo-sistem.html?produk=19", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_adu_utama.jpg", galeri:["assets/app_adu_utama.jpg","assets/app_adu_borang.jpg","assets/app_adu_agih.jpg","assets/app_adu_dash.jpg"],
    ringkas:"Imbas QR di bilik, adu dengan gambar. Admin agih kepada tukang, pengadu semak status, dan laporan PDF siap sendiri.",
    ciri:["Kod QR setiap bilik, borang aduan dengan gambar tanpa log masuk","Status Baru, Dalam tindakan, Selesai atau Ditolak dengan no. rujukan","Agih kepada pegawai / tukang (PIN) dengan butang WhatsApp","Dashboard aduan tertunggak, purata hari selesai dan lokasi paling kerap rosak","PDF laporan bulanan, senarai tertunggak dan poster QR"]},
-  {nama:"Sistem Rekod Perkembangan Murid", kod:"18", demo:"demo-sistem.html?produk=18", kat:"Pentadbiran", status:"sedia", harga:"RM59",
+  {nama:"Sistem Rekod Perkembangan Murid", kod:"18", demo:"demo-sistem.html?produk=18", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_prk_profil.jpg", galeri:["assets/app_prk_profil.jpg","assets/app_prk_papan.jpg","assets/app_prk_catat.jpg","assets/app_prk_pdf.jpg"],
    ringkas:"Profil, catatan dan markah setiap murid di satu tempat. Amaran automatik bila markah jatuh atau kehadiran rendah, dan PDF siap untuk Hari Temu Waris.",
    ciri:["Profil murid: kelas, penjaga dan maklumat kesihatan","Catatan akademik, sahsiah, kesihatan, kokurikulum dan kehadiran dengan tindakan susulan","Graf trend markah setiap murid","Amaran automatik: markah menurun, kehadiran rendah, banyak catatan negatif","PDF profil individu untuk Temu Waris dan laporan ringkas kelas"]},
-  {nama:"Sistem Bilik Peperiksaan", kod:"17", demo:"demo-sistem.html?produk=17", kat:"Pentadbiran", status:"sedia", harga:"RM49",
+  {nama:"Sistem Bilik Peperiksaan", kod:"17", demo:"demo-sistem.html?produk=17", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_bp_duduk.jpg", galeri:["assets/app_bp_duduk.jpg","assets/app_bp_awas.jpg","assets/app_bp_saya.jpg","assets/app_bp_pdf.jpg"],
    ringkas:"Susunan tempat duduk calon dan jadual pengawas dijana automatik. Pelan bilik, label meja dan senarai kehadiran siap cetak.",
    ciri:["Susun tempat duduk ikut angka giliran; kelas diselang-seli","Jadual pengawas adil: tiada pertindihan, guru tidak awas subjek sendiri","PDF pelan tempat duduk setiap bilik dan label meja","PDF jadual pengawas dan senarai kehadiran calon","Guru semak jadual mengawas sendiri dengan PIN"]},
-  {nama:"Sistem Kehadiran Program & Sijil", kod:"16", demo:"demo-sistem.html?produk=16", kat:"Pentadbiran", status:"sedia", harga:"RM29",
+  {nama:"Sistem Kehadiran Program & Sijil", kod:"16", demo:"demo-sistem.html?produk=16", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_hdr_program.jpg", galeri:["assets/app_hdr_program.jpg","assets/app_hdr_senarai.jpg","assets/app_hdr_daftar.jpg","assets/app_hdr_sijil.jpg"],
    ringkas:"Peserta imbas QR untuk daftar hadir, sijil PDF dijana automatik dan boleh dihantar ke emel. Tiada lagi kertas kehadiran dan taip nama satu per satu.",
    ciri:["Pautan dan QR daftar masuk untuk murid, guru dan peserta luar; daftar dua kali dihalang","Senarai kehadiran langsung dengan eksport PDF","Sijil PDF automatik (logo, nama, program, tarikh, tandatangan) + hantar ke emel","Peserta semak dan muat turun sijil guna no. KP atau no. murid","Laporan PDF setiap program: jumlah hadir dan pecahan ikut kategori"]},
-  {nama:"Sistem PIBG Digital", kod:"15", demo:"demo-sistem.html?produk=15", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem PIBG Digital", kod:"15", demo:"demo-sistem.html?produk=15", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_pbg_papan.jpg", galeri:["assets/app_pbg_papan.jpg","assets/app_pbg_semakan.jpg","assets/app_pbg_kelas.jpg","assets/app_pbg_ibu.jpg","assets/app_pbg_memo.jpg","assets/app_pbg_mesyuarat.jpg","assets/app_pbg_hadir.jpg","assets/app_pbg_laporan.jpg"],
    ringkas:"Kutip yuran dan sumbangan PIBG tanpa buku resit. Ibu bapa bayar melalui QR DuitNow, bendahari sahkan, resit PDF terus dijana. Siap dengan e-Memo, e-Consent dan mesyuarat.",
    ciri:["Portal ibu bapa: masuk guna no. telefon, bayar melalui QR DuitNow dan muat naik resit","Bendahari sahkan bayaran, resit rasmi PDF bernombor dijana automatik","Senarai bayaran ikut kelas + peringatan WhatsApp satu klik kepada yang belum bayar","e-Memo dan e-Consent: ibu bapa setuju atau tidak setuju bagi setiap anak","Mesyuarat: kehadiran imbas QR, undian satu orang satu undi, minit PDF","Laporan kutipan PDF dengan senarai tunggakan"]},
-  {nama:"Sistem Agihan Tugas Guru", kod:"14", demo:"demo-sistem.html?produk=14", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem Agihan Tugas Guru", kod:"14", demo:"demo-sistem.html?produk=14", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_agh_dashboard.jpg", galeri:["assets/app_agh_dashboard.jpg","assets/app_agh_agihan.jpg","assets/app_agh_cadang.jpg","assets/pdf_agh_senarai.jpg","assets/pdf_agh_slip.jpg","assets/pdf_agh_dashboard.jpg"],
    ringkas:"Agih jawatan dan tugas guru dengan adil. Cadangan automatik ikut beban terendah, dashboard sedia untuk mesyuarat, dan slip tugas PDF setiap guru.",
    ciri:["Lebih 140 jawatan sekolah siap diisi mengikut unit, lengkap dengan skor beban","Cadangan automatik: agih jawatan kepada guru yang bebannya paling ringan","Tahap beban setiap guru (Ringan, Sederhana, Tinggi, Sangat Tinggi) dan dashboard mesyuarat","PDF senarai agihan, slip tugas setiap guru dan laporan dashboard; guru semak tugas sendiri dengan PIN"]},
-  {nama:"Sistem Pinjaman Aset", kod:"13", demo:"demo-sistem.html?produk=13", kat:"Pentadbiran", status:"sedia", harga:"RM39",
+  {nama:"Sistem Pinjaman Aset", kod:"13", demo:"demo-sistem.html?produk=13", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_pjm_utama.jpg", galeri:["assets/app_pjm_utama.jpg"],
    ringkas:"Pinjam dan pulang projektor, kamera dan peralatan sekolah dengan kod QR. Tahu siapa pinjam apa, dan siapa yang lewat pulang.",
    ciri:["Kod QR pada setiap aset: imbas, masukkan PIN, terus pinjam atau pulang","Senarai lewat pulang (merah) dengan butang peringatan WhatsApp","Log penuh pinjaman + laporan PDF bulanan dan label QR siap cetak"]},
-  {nama:"Sistem Auto Relief", kod:"07", demo:"demo-sistem.html?produk=07", kat:"Pentadbiran", status:"sedia", harga:"RM69", hargaAsal:"RM99",
+  {nama:"Sistem Auto Relief", kod:"07", demo:"demo-sistem.html?produk=07", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
    ringkas:"Tanda guru tidak hadir, dan sistem agihkan guru ganti secara adil. Slip relief PDF siap dalam 1 minit.",
    ciri:["Aplikasi relief sendiri, bukan sekadar sheet","Agihan adil ikut beban & sejarah relief","PDF slip relief + laporan bulanan"]},
-  {nama:"Sistem Jadual Guru", kod:"06", demo:"demo-sistem.html?produk=06", kat:"Pentadbiran", status:"sedia", harga:"RM89", hargaAsal:"RM129",
+  {nama:"Sistem Jadual Guru", kod:"06", demo:"demo-sistem.html?produk=06", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_jadual_ringkasan.jpg", galeri:["assets/app_jadual_ringkasan.jpg","assets/app_isi_data.jpg","assets/app_isi_tampal.jpg","assets/app_jadual_siap.jpg","assets/app_jadual_kelas.jpg","assets/app_jadual_guru.jpg","assets/app_jadual_cetak.jpg","assets/pdf_kelas.jpg","assets/pdf_guru.jpg","assets/pdf_induk.jpg"],
    ringkas:"Jana jadual waktu automatik tanpa guru, kelas atau makmal bertindih. Sesuai untuk rehat berperingkat dan bilangan waktu berbeza.",
    ciri:["Rehat berperingkat & slot PK ikut tahap","Blok 2 atau 3 waktu berturut","Gabung kelas serentak, cth 4 guru untuk 3 kelas","Bilangan waktu berbeza ikut tingkatan dan hari","Elak makmal & bilik khas bertindih","Guru disemak ikut masa sebenar, bukan nombor waktu","Sekat masa guru, cth mesyuarat 7:30-9:00","PDF kelas, guru & induk, jadual lebar cetak melintang"]},
-  {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", harga:"RM139", hargaAsal:"RM228", bundle:true, gabung:["06","07"],
+  {nama:"Bundle Jadual + Relief", kod:"08", demo:"demo-sistem.html?produk=08", kat:"Pentadbiran", status:"sedia", bundle:true, gabung:["06","07"],
    gambar:"assets/app_jadual_kelas.jpg", galeri:["assets/app_jadual_kelas.jpg","assets/app_relief.jpg","assets/app_isi_data.jpg","assets/dialog_siap.jpg","assets/pdf_induk.jpg","assets/pdf_relief.jpg"],
    ringkasTel:"Jadual yang dijana terus digunakan untuk agihan guru ganti.",
    ringkas:"Jadual dan relief dalam satu fail. Jadual yang dijana terus digunakan untuk agihan guru ganti.",
    ciri:["Semua ciri baru Sistem Jadual & Auto Relief","Blok 2 atau 3 waktu berturut, dan gabung kelas serentak","Isi data sekali, jadual terus bersambung ke relief","Relief ikut masa sebenar setiap kelas","Guru keluar separuh hari? Isi masa, cth 10:00-12:00","Slip relief tunjuk bilik dan sebab","Elak guru, kelas & makmal bertindih","Jimat {jimat} berbanding beli asing"]},
-  {nama:"Sistem Cuti & Keluar Guru", kod:"30", demo:"demo-sistem.html?produk=30", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem Cuti & Keluar Guru", kod:"30", demo:"demo-sistem.html?produk=30", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_cuti_kalendar.jpg", galeri:["assets/app_cuti_kalendar.jpg"],
    ringkas:"Guru mohon cuti atau keluar sekejap dari telefon, pentadbir luluskan, dan rekod tersusun sendiri. Slip keluar dan laporan bulanan PDF.",
    ciri:["Mohon cuti, MC, kursus atau keluar sekejap, dengan lampiran","Kelulusan 1 atau 2 peringkat (GPK → Pengetua) dengan emel","Papan siapa tiada hari ini, kalendar dan carian","Slip keluar, rekod guru dan laporan bulanan PDF","Boleh sambung ke Sistem Auto Relief (pilihan)"]},
-  {nama:"Bundle Relief + Cuti Guru", kod:"31", demo:"demo-sistem.html?produk=31", kat:"Pentadbiran", status:"sedia", harga:"RM109", hargaAsal:"RM128", bundle:true, gabung:["07","30"],
+  {nama:"Bundle Relief + Cuti Guru", kod:"31", demo:"demo-sistem.html?produk=31", kat:"Pentadbiran", status:"sedia", bundle:true, gabung:["07","30"],
    gambar:"assets/app_relief.jpg", galeri:["assets/app_relief.jpg","assets/app_cuti_kalendar.jpg","assets/app_relief_pilih.jpg","assets/pdf_relief.jpg"],
    ringkasTel:"Cuti yang diluluskan terus masuk ke Sistem Auto Relief.",
    ringkas:"Cuti yang diluluskan terus masuk ke Sistem Auto Relief, jadi guru tidak hadir sudah tertanda bila anda jana guru ganti.",
    ciri:["Semua ciri Sistem Auto Relief & Sistem Cuti","Cuti diluluskan dihantar automatik ke Relief","Guru keluar separuh hari ikut masa sebenar","Dua Google Sheets; kod guru mesti sama","Jimat {jimat} berbanding beli asing"]},
-  {nama:"One Page Report", kod:"05", demo:"demo-sistem.html?produk=05", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
+  {nama:"One Page Report", kod:"05", demo:"demo-sistem.html?produk=05", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_opr_tema.jpg", galeri:["assets/app_opr_tema.jpg","assets/app_opr_borang.jpg","assets/app_opr_gambar.jpg","assets/pdf_opr.jpg","assets/app_opr_rekod.jpg","assets/app_opr_tetapan.jpg"],
    ringkas:"Isi borang, muat naik gambar, dan dapat laporan OPR satu muka surat dalam PDF. Siap kongsi ke WhatsApp.",
    ciri:["Pratonton A4 langsung + meter muat 1 muka surat","Sehingga 6 gambar, dipotong kemas automatik","5 tema warna, logo sekolah & rekod semua laporan"]},
-  {nama:"Slip Peperiksaan KotakSenni", kod:"DG-SLIP", slug:"slip-peperiksaan", kat:"Pentadbiran", status:"sedia", harga:"RM29.90",
+  {nama:"Slip Peperiksaan KotakSenni", kod:"DG-SLIP", slug:"slip-peperiksaan", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_slip_ringkasan.jpg", galeri:["assets/app_slip_ringkasan.jpg","assets/app_slip_import.jpg","assets/app_slip_cetak.jpg"], demo:"demo-slip-peperiksaan.html",
    ringkas:"Urus keputusan peperiksaan ikut kelas. Import murid dan markah terus daripada Excel, kemudian cetak semua slip kelas sekali gus.",
    ciri:["Import pukal fail Excel .xlsx ikut kelas","Analisis GPS, GPMP dan kadar lulus","Cetak slip A4 sekelas atau simpan sebagai PDF"]},
-  {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kod:"01", demo:"demo-sistem.html?produk=01", kat:"Pentadbiran", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem Sahsiah Murid (Merit/Demerit)", kod:"01", demo:"demo-sistem.html?produk=01", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_shs_rekod.jpg", galeri:["assets/app_shs_rekod.jpg","assets/app_shs_mobile.jpg","assets/app_shs_papan.jpg","assets/app_shs_profil.jpg","assets/pdf_shs_qr.jpg","assets/pdf_shs_surat.jpg","assets/pdf_shs_kelas.jpg"],
    ringkas:"Guru imbas kad QR murid dengan telefon dan rekod merit atau demerit dalam beberapa saat. Surat amaran dan laporan sahsiah dijana automatik.",
    ciri:["Kad QR unik setiap murid, sedia cetak","Tahap amaran automatik + surat amaran PDF","Maklum ibu bapa melalui WhatsApp","Laporan sahsiah individu, kelas & bulanan"]},
-  {nama:"Sistem Kokurikulum", kod:"02", demo:"demo-sistem.html?produk=02", kat:"Pentadbiran", status:"sedia", harga:"RM79", hargaAsal:"RM119",
+  {nama:"Sistem Kokurikulum", kod:"02", demo:"demo-sistem.html?produk=02", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_kk_pajsk.jpg", galeri:["assets/app_kk_pajsk.jpg","assets/app_kk_hadir.jpg","assets/app_kk_unit.jpg","assets/app_kk_pecahan.jpg","assets/pdf_kk_pajsk.jpg","assets/pdf_kk_unit.jpg"],
    ringkas:"Kehadiran perjumpaan, jawatan, pencapaian dan penilaian ahli dalam satu sistem. Anggaran skor PAJSK dikira automatik.",
    ciri:["Guru penasihat rekod kehadiran dari telefon","Anggaran skor PAJSK setiap murid & kelas","Laporan unit, mingguan & rekod murid PDF","Rekod jawatan & pencapaian setiap ahli"]},
-  {nama:"e-Kawalan Bilik Darjah", kod:"03", demo:"demo-sistem.html?produk=03", kat:"Pentadbiran", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+  {nama:"e-Kawalan Bilik Darjah", kod:"03", demo:"demo-sistem.html?produk=03", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_kwl_rekod.jpg", galeri:["assets/app_kwl_rekod.jpg","assets/app_kwl_mobile.jpg","assets/app_kwl_hari.jpg","assets/pdf_kwl_buku.jpg","assets/pdf_kwl_harian.jpg"],
    ringkas:"Buku kawalan kelas digital. Guru rekod masuk kelas, topik PdP dan murid tidak hadir terus dari telefon.",
    ciri:["Jadual kawalan harian semua kelas","Buku kawalan mingguan PDF","Laporan kehadiran murid & rekod PdP guru"]},
-  {nama:"Tempahan Bilik Khas", kod:"04", demo:"demo-sistem.html?produk=04", kat:"Pentadbiran", status:"sedia", harga:"RM39", hargaAsal:"RM59",
+  {nama:"Tempahan Bilik Khas", kod:"04", demo:"demo-sistem.html?produk=04", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_tph_jadual.jpg", galeri:["assets/app_tph_jadual.jpg","assets/app_tph_tempah.jpg","assets/app_tph_mobile.jpg","assets/pdf_tph_jadual.jpg","assets/pdf_tph_laporan.jpg"],
    ringkas:"Tempah makmal dan bilik khas tanpa pertindihan. Slot subjek teras dikunci setiap minggu supaya tidak diambil orang lain.",
    ciri:["Slot kunci mingguan (cth: ASK/SK di makmal)","Had tempahan awal, elak tempah terlalu jauh","Jadual pintu bilik & laporan penggunaan PDF"]},
-  {nama:"Sistem Outing Asrama", kod:"09", demo:"demo-sistem.html?produk=09", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+  {nama:"Sistem Outing Asrama", kod:"09", demo:"demo-sistem.html?produk=09", kat:"Asrama", status:"sedia",
    gambar:"assets/app_otg_utama.jpg", galeri:["assets/app_otg_utama.jpg","assets/app_otg_mobile.jpg","assets/app_otg_kiosk.jpg","assets/app_otg_kawal.jpg","assets/app_otg_butiran.jpg","assets/pdf_otg_poster.jpg","assets/pdf_otg_kad.jpg","assets/pdf_otg_harian.jpg"],
    ringkas:"Ibu bapa mohon outing melalui pautan tanpa log masuk, warden lulus dan maklumkan melalui WhatsApp. Pelajar rekod keluar dan balik di kiosk asrama.",
    ciri:["Borang ibu bapa disahkan dengan no. telefon berdaftar","Kiosk keluar/balik dengan kad QR pelajar","Pelajar lewat balik dikesan automatik","Rekod harian, laporan bulanan & slip kebenaran PDF"]},
-  {nama:"Sistem Pelaporan Asrama", kod:"10", demo:"demo-sistem.html?produk=10", kat:"Asrama", status:"sedia", harga:"RM59", hargaAsal:"RM89",
+  {nama:"Sistem Pelaporan Asrama", kod:"10", demo:"demo-sistem.html?produk=10", kat:"Asrama", status:"sedia",
    gambar:"assets/app_asr_papan.jpg", galeri:["assets/app_asr_papan.jpg","assets/app_asr_mobile.jpg","assets/app_asr_harian.jpg","assets/app_asr_insiden.jpg","assets/app_asr_rondaan.jpg","assets/pdf_asr_harian.jpg","assets/pdf_asr_insiden.jpg","assets/pdf_asr_bulanan.jpg"],
    ringkas:"Warden hantar laporan bertugas harian, laporan insiden bergambar dan rekod rondaan dari telefon. Ketua warden pantau dashboard dan sahkan laporan.",
    ciri:["Laporan bertugas: kehadiran & penilaian aktiviti","Insiden dengan gambar bukti & WhatsApp penjaga","Rondaan: kiraan kepala dorm & semakan kawasan","Dashboard, pengesahan & laporan PDF harian/bulanan"]},
-  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", harga:"RM89", hargaAsal:"RM168", bundle:true, gabung:["09","10"],
+  {nama:"Bundle Asrama (Outing + Pelaporan)", kod:"11", demo:"demo-sistem.html?produk=11", kat:"Asrama", status:"sedia", bundle:true, gabung:["09","10"],
    gambar:"assets/app_otg_kiosk.jpg", galeri:["assets/app_otg_kiosk.jpg","assets/app_asr_papan.jpg","assets/app_otg_mobile.jpg","assets/app_asr_insiden.jpg","assets/pdf_otg_poster.jpg","assets/pdf_asr_harian.jpg"],
    ringkasTel:"Outing pelajar dan pelaporan warden untuk asrama.",
    ringkas:"Dua sistem lengkap untuk pengurusan asrama: outing pelajar dan pelaporan warden. Sesuai untuk unit asrama yang mahu tinggalkan buku laporan.",
    ciri:["Semua ciri Sistem Outing & Sistem Pelaporan","Data pelajar boleh ditampal sama ke kedua-dua sistem","Jimat {jimat} berbanding beli asing"]},
-  {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia", harga:"RM49", hargaAsal:"RM79",
+  {nama:"Sistem Roll Call Asrama", kod:"32", demo:"demo-sistem.html?produk=32", kat:"Asrama", status:"sedia",
    gambar:"assets/app_rc_papan.jpg", galeri:["assets/app_rc_papan.jpg","assets/app_rc_tanda.jpg","assets/app_rc_dorm.jpg","assets/pdf_rc_harian.jpg"],
    ringkas:"Semak kehadiran murid ikut dorm dari telefon. Tekan nama yang tiada sahaja, dan terus nampak siapa belum balik ke asrama.",
    ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]},
   // Pakej Sekolah: dipapar dalam jalur sendiri, bukan dalam grid. gabung = produk untuk kira jimat; sistem = senarai dipapar.
-  {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", harga:"RM249", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
-  {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", harga:"RM429", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}
+  {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
+  {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}
 ];
+// Harga, promo dan bonus: promo-config.js (dikira oleh promo.js)
+if(window.KSPromo)KSPromo.isi(PRODUK);
+else if(document.readyState==="loading"&&document.currentScript){ // halaman lama dalam simpanan pelayar: muatkan config dahulu
+  const d=new URL('.',document.currentScript.src).href;
+  document.write('<script src="'+d+'promo-config.js"><\/script><script src="'+d+'promo.js"><\/script>');
+}
 const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_qq_xgynj8hqlZchcJYtNbj1Mrpo_c-eWwphpYu8/exec";
 const WA="601169497101";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -144,7 +150,7 @@ const butangBeli=p=>p.tahan?`<a class="btn btn-kuning" href="${waUrl("Salam Kota
 const notaTahan=p=>p.tahan?`<span style="display:block;font-size:13px;font-weight:600;color:#8A5A00;margin-bottom:8px">Sedang dikemas kini</span>`:"";
 const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 // Jimat bundle = jumlah harga semasa produk dalam gabung[] tolak harga bundle. Dikira semasa kad dilukis,
-// jadi sentiasa ikut harga yang dipaparkan (termasuk promo musim.js). Dalam ciri, tulis {jimat}.
+// jadi sentiasa ikut harga yang dipaparkan (termasuk promo). Dalam ciri, tulis {jimat}.
 const nilaiRM=h=>parseFloat(String(h).replace(/[^\d.]/g,""))||0;
 function jimatBundle(p){
   if(!p.gabung)return "";
@@ -160,8 +166,8 @@ const TELEFON=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false};
 function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(gambarKad(p.gambar))}" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.onerror=null;this.src='${esc(p.gambar)}'"></button>
-  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(TELEFON.matches&&p.ringkasTel||p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${window.KS_PROMO?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
-  <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
+  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(TELEFON.matches&&p.ringkasTel||p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${p.promo&&p.promo.id==="sale-hujung-tahun"?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
+  <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b>${p.promo?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}${p.bonus?`<small class="pk-bonus">🎁 ${esc(p.bonus)}</small>`:""}</div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }
 function pakejHTML(p){
@@ -169,7 +175,7 @@ function pakejHTML(p){
   const senarai=p.sistem.map(k=>{const x=PRODUK.find(y=>y.kod===k);return x?`<li><span>${esc(x.nama)}</span><a href="${esc(x.demo)}" aria-label="Demo ${esc(x.nama)}">Demo</a></li>`:"";}).join("");
   return `<article class="pj${p.pita?" pj-utama":""}">${p.pita?`<span class="pj-pita">${esc(p.pita)}</span>`:""}
   <h3>${esc(p.nama)}</h3><p class="pj-bil">${p.sistem.length} sistem</p><details class="pj-isi"${TELEFON.matches?"":" open"}><summary>Lihat ${p.sistem.length} sistem</summary><ul>${senarai}</ul></details>
-  <div class="pj-kaki"><div class="pk-harga">${j?`<s>RM${asing%1?asing.toFixed(2):asing}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j}</span>`:""}<small>${window.KS_PROMO?"harga promo":"bayar sekali"} · satu sekolah</small></div>
+  <div class="pj-kaki"><div class="pk-harga">${j?`<s>RM${asing%1?asing.toFixed(2):asing}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j}</span>`:""}<small>${p.promo?"harga promo":"bayar sekali"} · satu sekolah</small>${p.promo?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}</div>
   <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></article>`;
 }
 function lukisPakej(){
@@ -203,7 +209,7 @@ function bukaProduk(i){
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
   ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
   ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
-  <div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b><small>${window.KS_PROMO?"harga promo":"harga pelancaran"}</small></div>
+  ${p.promo||p.bonus?`<p class="pkm-promo">${p.promo?`<b>${esc(p.promo.nama)}</b> · ${esc(p.promo.kiraan)}`:""}${p.promo&&p.bonus?"<br>":""}${p.bonus?`🎁 ${esc(p.bonus)}`:""}</p>`:""}<div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
   ${butangBeli(p)}</div>`;
   const wa=document.querySelector('.wa-apung'); if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);

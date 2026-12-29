@@ -17,6 +17,9 @@
 .pk-harga s{color:var(--redup);font-size:13px}
 .pk-harga b{font:900 20px Archivo,sans-serif;color:var(--hitam)}
 .pk-harga small{width:100%;font-size:11px;color:var(--redup)}
+.pk-harga .pk-tamat{color:#B3261E;font-size:12px;font-weight:700}
+.pk-harga .pk-bonus{color:var(--hitam);font-size:12px;font-weight:600;line-height:1.4;background:var(--kuning-lembut,#fff6d8);border-radius:8px;padding:5px 8px;margin-top:2px}
+.pkm-promo{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--kuning-lembut,#fff6d8);font-size:14px;line-height:1.5}
 .pk-btn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .pk-btn .btn{justify-content:center;padding:8px 6px;font-size:14px}
 @media(max-width:960px){.pk-grid{grid-template-columns:repeat(3,1fr)}}

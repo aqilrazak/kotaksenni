@@ -1,4 +1,4 @@
-/* Butang & panel "Tanya KotakSenni". Data soalan dalam faq.js. Tiada AI, tiada storan, tiada analitik. */
+/* Butang & panel "Tanya KotakSenni". Data soalan dalam faq.js. Harga daripada promo-config.js. Tiada AI, tiada storan, tiada analitik. */
 (function () {
   if (typeof FAQ === 'undefined' || !document.currentScript) return;
   var ASAS = new URL('.', document.currentScript.src).href;
@@ -38,9 +38,44 @@
     if (m[1] === 'beli') return pautan(m[3] || (m[2] === '08' ? 'Beli Bundle' : 'Beli'), KEDAI_URL + '?p=' + encodeURIComponent(m[2]), 'ty-beli', true);
     return pautan(m[3] || 'Buka', ASAS + m[2]);
   }
+  // Semua harga daripada promo-config.js melalui promo.js.
+  var KP = window.KSPromo;
+  if (!KP) (function muat(a) { // halaman tanpa promo.js (cth ebook)
+    if (!a.length) { KP = window.KSPromo; return; }
+    var s = document.createElement('script'); s.src = ASAS + a[0]; s.onload = function () { muat(a.slice(1)); }; document.head.appendChild(s);
+  })(['promo-config.js', 'promo.js']);
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function barisHarga(h) {
+    return '<b>' + esc(h.nama) + '</b>: ' + (h.promo ? '<s>' + KP.rm(h.biasa) + '</s> ' : '') + '<b>' + KP.rm(h.harga) + '</b>' +
+      (h.promo ? ' (' + esc(h.promo.nama) + ', ' + KP.kiraan(h.promo).replace(/^Tamat/, 'tamat') + ')' : '') + (h.bonus ? '<br>🎁 ' + esc(h.bonus) : '');
+  }
   function jawapanFaq(f) {
-    if (f.tamat && Date.now() >= new Date(f.tamat + 'T00:00:00+08:00').getTime() + 864e5) return f.jawapan_lepas || '';
-    return f.jawapan;
+    if (!KP) return f.jawapan;
+    if (f.jenis === 'promo') {
+      var a = KP.aktif(); if (!a.length) return f.jawapan;
+      return a.map(function (pr) {
+        var s = KP.senarai(pr);
+        return 'Ada! <b>' + esc(pr.nama) + '</b>: ' + (s.length ? '<br>' + s.map(function (h) { return '<b>' + esc(h.nama) + '</b> <s>' + KP.rm(h.biasa) + '</s> <b>' + KP.rm(h.harga) + '</b>'; }).join('<br>') + '<br>' : 'potongan <b>' + esc(KP.apa(pr)) + '</b>. ') + KP.kiraan(pr) + '.';
+      }).join('<br>');
+    }
+    var kod = f.butang.map(function (b) { return (b.match(/^(?:lihat|beli):([^|]+)/) || [])[1]; }).filter(function (k, i, x) { return k && x.indexOf(k) === i; });
+    var h = kod.map(KP.harga).filter(Boolean);
+    return f.jawapan + (h.length ? '<br><br>' + h.map(barisHarga).join('<br>') : '');
+  }
+  // "harga kokurikulum": padankan nama sistem dalam promo-config.js.
+  var UMUM = ' sistem guru murid sekolah digital tahunan bilik rekod program kotaksenni lengkap asas dan pelaporan ';
+  var PANGGILAN = {kokum: 'kokurikulum', koku: 'kokurikulum', opr: 'report', disiplin: 'sahsiah', rumah: 'sukan'};
+  function cariHarga(teks) {
+    var q = normal(teks); if (!KP || !/ (harga|berapa|kos|rm) /.test(q)) return null;
+    var kata = q.trim().split(' ').map(function (w) { return PANGGILAN[w] || w; });
+    var a = KP.produk().map(function (h) {
+      var n = normal(h.nama).trim().split(' ');
+      return {h: h, skor: kata.filter(function (w, i) { return kata.indexOf(w) === i && UMUM.indexOf(' ' + w + ' ') < 0 && w.length > 2 && n.indexOf(w) > -1; }).length};
+    }).filter(function (x) { return x.skor; }).sort(function (x, y) { return y.skor - x.skor; });
+    a = a.filter(function (x) { return x.skor === a[0].skor; }).slice(0, 4);
+    if (!a.length) return null;
+    return {id: 'harga-produk', kategori: 'Cara beli & bayaran', soalan: teks, kata_kunci: [], jawapan: 'Bayar sekali, satu sekolah.',
+      butang: a.length === 1 && a[0].h.kod.length === 2 ? ['lihat:' + a[0].h.kod, 'beli:' + a[0].h.kod] : a.map(function (x) { return 'beli:' + x.h.kod + '|Beli ' + x.h.nama; })};
   }
 
   var butang, panel, log, input;
@@ -61,7 +96,8 @@
   function gelembung(kelas, html) { var d = el('div', 'ty-msg ' + kelas); if (html) d.innerHTML = html; log.appendChild(d); return d; }
 
   function tanya(soalan, f) {
-    var padan = f ? [f] : cari(soalan);
+    var padan = f ? [f] : cari(soalan), hp = f ? null : cariHarga(soalan);
+    if (hp) padan.unshift(hp);
     f = padan[0];
     var q = gelembung('ty-saya'); q.textContent = soalan;
     var j = gelembung('ty-bot', f ? jawapanFaq(f) : 'Saya tak pasti. Tanya terus Aqil ya, cikgu.');

@@ -1,7 +1,8 @@
 /* Soalan lazim "Tanya KotakSenni". Ubah di fail ni sahaja.
    butang: "lihat:06" (kad sistem), "beli:06" (halaman beli), "halaman:percuma.html|Teks butang".
    Butang WhatsApp ditambah sendiri pada setiap jawapan.
-   Pilihan: tamat:"YYYY-MM-DD" + jawapan_lepas (jawapan ditukar selepas tarikh itu). */
+   Harga dan promo JANGAN ditulis di sini: jenis:"promo" dan jenis:"harga" dijawab daripada promo-config.js,
+   dan jawapan yang ada butang "lihat:" atau "beli:" dapat baris harga semasa secara automatik. */
 const FAQ = [
 {id:"rollcall", kategori:"Penggunaan umum", soalan:"Ada sistem roll call asrama?",
  kata_kunci:["roll call","rollcall","asrama","dorm","warden","kehadiran asrama","murid tiada"],
@@ -29,9 +30,12 @@ const FAQ = [
  jawapan:"Kebanyakan bayaran disahkan automatik. Selebihnya disahkan Aqil, biasanya hari sama atau sebelum 8 pagi. Pautan salinan + panduan dihantar ke emel.",
  butang:[]},
 {id:"promo", kategori:"Cara beli & bayaran", soalan:"Ada promo?",
- kata_kunci:["promo","diskaun","potongan","murah","harga","berapa ringgit","offer"],
- jawapan:"Ada! Potongan <b>50% semua sistem sehingga 4 Jan</b>. Harga yang dipaparkan sudah siap dipotong.",
- tamat:"2027-01-04", jawapan_lepas:"Harga semasa tertera pada setiap kad sistem.",
+ kata_kunci:["promo","diskaun","potongan","murah","offer","sale"], jenis:"promo",
+ jawapan:"Tiada promo buat masa ini. Harga semasa tertera pada setiap kad sistem.",
+ butang:["halaman:system.html#produk|Lihat sistem & harga"]},
+{id:"harga", kategori:"Cara beli & bayaran", soalan:"Berapa harga sistem?",
+ kata_kunci:["harga","berapa ringgit","rm","kos"], jenis:"harga",
+ jawapan:"Taip nama sistem, contohnya <b>harga kokurikulum</b> atau <b>harga pibg</b>. Semua harga juga ada pada kad sistem.",
  butang:["halaman:system.html#produk|Lihat sistem & harga"]},
 {id:"resit", kategori:"Cara beli & bayaran", soalan:"Boleh dapat resit untuk tuntutan sekolah?",
  kata_kunci:["resit","tuntutan","claim","invois","invoice","sebut harga"],

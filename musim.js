@@ -1,34 +1,18 @@
-/* KotakSenni — hiasan bermusim + promo. Padam sendiri selepas tarikh tamat.
-   Uji: ?musim=krismas | tahunbaru | sekolah */
+/* KotakSenni: bar promo dan hiasan bermusim. Tarikh dan harga dalam promo-config.js.
+   Lihat hiasan sahaja: ?musim=krismas | tahunbaru | sekolah (harga tidak berubah) */
 (function () {
-  var PROMO = {mula: '2026-12-21', tamat: '2027-01-04', diskaun: 0.5};
-  var FASA = [
-    {id: 'krismas', hingga: '2026-12-26', ikon: '🎄', tajuk: 'Promo Krismas', zarah: ['❄', '❅', '❆'], warna: '#7fb2de'},
-    {id: 'tahunbaru', hingga: '2027-01-01', ikon: '🎆', tajuk: 'Promo Tahun Baru 2027', zarah: ['✦', '✧', '•', '✺'], warna: '#FFC20E'},
-    {id: 'sekolah', hingga: '2027-01-04', ikon: '🎒', tajuk: 'Promo Buka Sekolah', zarah: ['✏️', '📚', '📐', '🖍️'], warna: ''}
-  ];
-  function myt(d) { return new Date(d + 'T00:00:00+08:00').getTime(); }
+  var RUPA = {
+    krismas: {ikon: '🎄', zarah: ['❄', '❅', '❆'], warna: '#7fb2de'},
+    tahunbaru: {ikon: '🎆', zarah: ['✦', '✧', '•', '✺'], warna: '#FFC20E'},
+    sekolah: {ikon: '🎒', zarah: ['✏️', '📚', '📐', '🖍️'], warna: ''}
+  };
+  if (!window.KSPromo) return;
   var uji = (location.search.match(/[?&]musim=(\w+)/) || [])[1];
-  var kini = Date.now();
-  var fasa = uji ? FASA.filter(function (f) { return f.id === uji; })[0] : null;
-  if (!fasa) {
-    if (kini < myt(PROMO.mula) || kini >= myt(PROMO.tamat) + 864e5) return;
-    fasa = FASA.filter(function (f) { return kini < myt(f.hingga) + 864e5; })[0];
-  }
-  if (!fasa) return;
-  window.KS_PROMO = PROMO;
+  var hiasan = KSPromo.hiasan(), idH = RUPA[uji] ? uji : hiasan && hiasan.id;
+  var fasa = idH ? {id: idH, zarah: RUPA[idH].zarah, warna: RUPA[idH].warna, ikon: RUPA[idH].ikon} : null;
+  var promo = KSPromo.aktif()[0];
+  if (!fasa && !promo) return;
 
-  // Harga promo pada kad sistem
-  if (typeof PRODUK !== 'undefined') PRODUK.forEach(function (p) {
-    var n = parseFloat(String(p.harga).replace(/[^\d.]/g, ''));
-    if (!n) return;
-    var baru = n * (1 - PROMO.diskaun);
-    p.hargaAsal = p.harga;
-    p.harga = 'RM' + (baru % 1 ? baru.toFixed(2) : baru);
-  });
-
-
-  var hariLagi = Math.max(1, Math.ceil((myt(PROMO.tamat) + 864e5 - kini) / 864e5));
   var css = '.ms-bar{position:relative;z-index:60;background:#231F20;color:#fff;text-align:center;font:600 14px Inter,sans-serif;padding:9px 44px 9px 14px;line-height:1.4}' +
     '.ms-bar b{color:#FFC20E}.ms-bar a{color:#FFC20E;font-weight:700;margin-left:6px;white-space:nowrap}' +
     '.ms-bar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#aaa;font-size:20px;cursor:pointer;line-height:1}' +
@@ -52,15 +36,22 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function pasang() {
-    try { if (sessionStorage.getItem('msTutup') === fasa.id) return tambahZarah(); } catch (e) {}
+    var nota = document.getElementById('nota-harga');
+    if (promo && nota) { nota.innerHTML = '<b></b><span></span>'; nota.firstChild.textContent = promo.nama; nota.lastChild.textContent = KSPromo.ayat(promo); nota.hidden = false; }
+    if (promo) bar();
+    if (fasa) tambahZarah();
+  }
+  function bar() {
+    try { if (sessionStorage.getItem('msTutup') === promo.id) return; } catch (e) {}
     var bar = document.createElement('div'); bar.className = 'ms-bar';
-    bar.innerHTML = '<span class="ms-penuh">' + fasa.ikon + ' <b>Sale Hujung Tahun &amp; Buka Sekolah</b>, 21 Disember hingga 4 Januari · </span><b>50%</b> <span class="ms-ringkas">diskaun</span><span class="ms-penuh">semua sistem</span> · tamat ' +
-      (hariLagi === 1 ? '<b>hari ini</b>' : 'dalam <b>' + hariLagi + ' hari</b>') +
-      '<a href="' + (/\/system(\.html)?$/.test(location.pathname) ? '#produk' : (location.pathname.indexOf('/kotakai/') > -1 ? '../' : '') + 'system#produk') + '">Lihat <span class="ms-penuh">sistem </span>→</a>' +
+    var sini = /\/system(\.html)?$/.test(location.pathname), dalam = /\/(kotakai|ebook[\w-]*)\//.test(location.pathname);
+    bar.innerHTML = '<span class="ms-penuh">' + (fasa ? fasa.ikon : '🏷️') + ' <b class="ms-nama"></b> · <span class="ms-apa"></span> · </span><span class="ms-ringkas"><b class="ms-pendek"></b> · </span><span class="ms-kira"></span>' +
+      '<a href="' + (sini ? '#produk' : (dalam ? '../' : '') + 'system#produk') + '">Lihat <span class="ms-penuh">sistem </span>→</a>' +
       '<button type="button" aria-label="Tutup">×</button>';
-    bar.querySelector('button').onclick = function () { bar.remove(); try { sessionStorage.setItem('msTutup', fasa.id); } catch (e) {} };
+    var s = function (k, t) { bar.querySelector(k).textContent = t; };
+    s('.ms-nama', promo.nama); s('.ms-apa', KSPromo.apa(promo)); s('.ms-pendek', promo.diskaun ? 'Diskaun ' + promo.diskaun + '%' : promo.nama); s('.ms-kira', KSPromo.kiraan(promo).replace(/^Tamat/, 'tamat'));
+    bar.querySelector('button').onclick = function () { bar.remove(); try { sessionStorage.setItem('msTutup', promo.id); } catch (e) {} };
     document.body.insertBefore(bar, document.body.firstChild);
-    tambahZarah();
   }
   function tambahZarah() {
     if (fasa.id === 'krismas') return salji();
