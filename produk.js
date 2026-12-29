@@ -171,11 +171,11 @@ function kadHTML(p,i){
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }
 function pakejHTML(p){
-  const asing=p.gabung.reduce((a,k)=>a+nilaiRM((PRODUK.find(x=>x.kod===k)||{}).harga),0), j=jimatBundle(p);
+  const j=jimatBundle(p);
   const senarai=p.sistem.map(k=>{const x=PRODUK.find(y=>y.kod===k);return x?`<li><span>${esc(x.nama)}</span><a href="${esc(x.demo)}" aria-label="Demo ${esc(x.nama)}">Demo</a></li>`:"";}).join("");
   return `<article class="pj${p.pita?" pj-utama":""}">${p.pita?`<span class="pj-pita">${esc(p.pita)}</span>`:""}
   <h3>${esc(p.nama)}</h3><p class="pj-bil">${p.sistem.length} sistem</p><details class="pj-isi"${TELEFON.matches?"":" open"}><summary>Lihat ${p.sistem.length} sistem</summary><ul>${senarai}</ul></details>
-  <div class="pj-kaki"><div class="pk-harga">${j?`<s>RM${asing%1?asing.toFixed(2):asing}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j}</span>`:""}<small>${p.promo?"harga promo":"bayar sekali"} · satu sekolah</small>${p.promo?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}</div>
+  <div class="pj-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b>${j?`<span class="pj-jimat">Jimat ${j} berbanding beli asing</span>`:""}<small>${p.promo?"harga promo":"bayar sekali"} · satu sekolah</small>${p.promo?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}</div>
   <a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a></div></article>`;
 }
 function lukisPakej(){

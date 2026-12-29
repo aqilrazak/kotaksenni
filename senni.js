@@ -1,4 +1,5 @@
-/* Senni, kucing KotakSenni. Hiasan sahaja: tidak menghalang klik, tidak merekod apa-apa. */
+/* Senni, kucing KotakSenni. Hiasan sahaja: tidak menghalang klik, tidak merekod apa-apa.
+   Dia bermain dalam jalurnya sendiri di bawah bahagian pertama halaman, jadi tidak boleh menutup butang, harga atau teks. */
 (function () {
   if (window.__senni || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window.__senni = true;
@@ -12,16 +13,17 @@
     '<path d="M27 58Q26 43 42 42Q60 45 74 41Q87 42 85 58Q84 70 70 69Q55 72 42 70Q28 70 27 58Z"/>' + kaki('k3', 32, B) + kaki('k4', 69, B) + kolar(83, 47, 11) + '<g transform="translate(88,43)">' + kepala + '</g></g>' +
     '<g class="duduk"><path class="ed" d="" fill="none" stroke="' + B + '" stroke-opacity="1" stroke-width="7" stroke-linecap="round"/><path d="M42 86Q35 62 52 48H68Q85 62 78 86Z"/><ellipse cx="44" cy="80" rx="9" ry="6.500"/><ellipse cx="76" cy="80" rx="9" ry="6.500"/><path d="M52 62V83Q52 87 56 87H59V64M68 62V83Q68 87 64 87H61V64" fill="' + B2 + '"/><g class="tg"><path d="M66 62L68 81Q68 86 63 86Q60 86 60 82L59 64Z"/></g>' + kolar(60, 46, 14) + '<g transform="translate(60,41)">' + kepala + '</g></g>' +
     '<g class="kotak"><path d="M22 60L30 52H90L98 60Z" fill="#8a5f34" stroke="#5f3f20" stroke-opacity="1"/><g class="intai"><path d="M44 74Q42 56 60 52Q78 56 76 74Z"/>' + kolar(60, 50, 14) + '<g transform="translate(60,45)">' + kepala + '</g></g><path d="M22 60H98V90H22Z" fill="#c99556" stroke="#8a5f34" stroke-opacity="1"/><path d="M22 60L12 68L20 71L28 62M98 60L108 68L100 71L92 62" fill="#d9a868" stroke="#8a5f34" stroke-opacity="1"/><path d="M55 60H65V90H55Z" fill="' + K + '" stroke="none"/><text x="60" y="80" font-family="Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#3a2a10" stroke="none">SENNI</text></g></svg>';
-  var css = '#senni,#senni *{box-sizing:border-box;pointer-events:none}#senni{position:fixed;inset:0;overflow:hidden;z-index:40}#senni .kc{position:absolute;left:0;top:0;width:108px;height:83px;will-change:transform}#senni .bl{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff2b8 0 12%,transparent 13%),repeating-linear-gradient(60deg,#ffc20e 0 4px,#f0a800 4px 6px);box-shadow:0 0 0 1.500px #17171a}#senni .by{position:absolute;left:18%;bottom:-1px;width:64%;height:7px;border-radius:50%;background:rgba(0,0,0,.16)}#senni svg{position:relative;overflow:visible;display:block}#senni .jalan,#senni .duduk,#senni .kotak,#senni .tp{display:none}#senni [data-p=jalan] .jalan,#senni [data-p=duduk] .duduk,#senni [data-p=kotak] .kotak{display:inline}#senni .pejam .mt{display:none}#senni .pejam .tp{display:inline}#senni .kt{position:absolute;left:0;top:0;font:700 13px/1.200 system-ui,Arial,sans-serif;background:#fff;color:#17171a;border:2px solid #17171a;border-radius:12px;padding:5px 9px;white-space:nowrap;opacity:0;transition:opacity .2s}#senni .kt.on{opacity:1}#senni-btn{position:fixed;left:12px;bottom:12px;z-index:41;font:600 12px/1 system-ui,Arial,sans-serif;background:#fff;color:#17171a;border:1.500px solid #17171a;border-radius:99px;padding:0 12px;height:32px;cursor:pointer;opacity:.75}#senni-btn:hover,#senni-btn:focus-visible{opacity:1}@media(max-width:640px){#senni-btn{width:34px;height:34px;padding:0;font-size:0;left:10px;bottom:10px}#senni-btn:before{content:"🐾";font-size:15px}#senni .kc{width:80px;height:61px}}@media print{#senni,#senni-btn{display:none}}';
+  var css = '#senni,#senni *{box-sizing:border-box;pointer-events:none}#senni{position:relative;height:118px;overflow:hidden;border-bottom:2px solid #17171a22}#senni.tidur{height:44px;border:0}#senni.tidur>div{display:none}#senni .kc{position:absolute;left:0;top:0;width:108px;height:83px;will-change:transform}#senni .bl{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff2b8 0 12%,transparent 13%),repeating-linear-gradient(60deg,#ffc20e 0 4px,#f0a800 4px 6px);box-shadow:0 0 0 1.500px #17171a}#senni .by{position:absolute;left:18%;bottom:-1px;width:64%;height:7px;border-radius:50%;background:rgba(0,0,0,.16)}#senni svg{position:relative;overflow:visible;display:block}#senni .jalan,#senni .duduk,#senni .kotak,#senni .tp{display:none}#senni [data-p=jalan] .jalan,#senni [data-p=duduk] .duduk,#senni [data-p=kotak] .kotak{display:inline}#senni .pejam .mt{display:none}#senni .pejam .tp{display:inline}#senni .kt{position:absolute;left:0;top:0;font:700 13px/1.200 system-ui,Arial,sans-serif;background:#fff;color:#17171a;border:2px solid #17171a;border-radius:12px;padding:5px 9px;white-space:nowrap;opacity:0;transition:opacity .2s}#senni .kt.on{opacity:1}#senni #senni-btn{pointer-events:auto;position:absolute;left:12px;top:8px;font:600 12px/1 system-ui,Arial,sans-serif;background:#fff;color:#17171a;border:1.500px solid #17171a;border-radius:99px;padding:0 12px;height:32px;cursor:pointer;opacity:.75}#senni #senni-btn:hover,#senni #senni-btn:focus-visible{opacity:1}@media(max-width:640px){#senni{height:92px}#senni .kc{width:80px;height:61px}}@media print{#senni,#senni-btn{display:none}}';
   var g = document.createElement('style'); g.textContent = css; document.head.appendChild(g);
-  var L = document.createElement('div'); L.id = 'senni'; L.setAttribute('aria-hidden', 'true');
-  L.innerHTML = '<div class="bl"></div><div class="kc" data-p="kotak"><div class="by"></div>' + svg + '</div><div class="kt"></div>';
-  document.body.appendChild(L);
+  var L = document.createElement('div'); L.id = 'senni'; L.setAttribute('role', 'presentation');
+  L.innerHTML = '<div class="bl" aria-hidden="true"></div><div class="kc" data-p="kotak" aria-hidden="true"><div class="by"></div>' + svg + '</div><div class="kt" aria-hidden="true"></div>';
+  var pertama = document.querySelector('main > section'); if (!pertama) return;
+  pertama.insertAdjacentElement('afterend', L);
   var kc = L.querySelector('.kc'), bl = L.querySelector('.bl'), kt = L.querySelector('.kt'), S = kc.querySelector('svg');
   var q = function (s) { return S.querySelector(s) }, kk = ['.k1', '.k2', '.k3', '.k4'].map(q), ek = q('.ek'), ed = q('.ed'), tg = q('.tg'), am = [].slice.call(S.querySelectorAll('.am')), it = q('.intai');
-  var btn = document.createElement('button'); btn.id = 'senni-btn'; btn.type = 'button'; document.body.appendChild(btn);
+  var btn = document.createElement('button'); btn.id = 'senni-btn'; btn.type = 'button'; L.appendChild(btn);
   var W, T, lebar, tinggi, r = Math.random, pilih = function (a) { return a[Math.floor(r() * a.length)] };
-  var ukur = function () { W = innerWidth; T = innerHeight; lebar = kc.offsetWidth || 108; tinggi = kc.offsetHeight || 83 };
+  var ukur = function () { W = L.clientWidth; T = L.clientHeight; lebar = kc.offsetWidth || 108; tinggi = kc.offsetHeight || 83 };
   ukur(); addEventListener('resize', function () { ukur(); x = Math.min(x, W - lebar / 2); y = T - 6 });
   // x,y = tapak kaki kucing (tengah bawah)
   var x = Math.min(W - 80, W * .8), y = T - 6, arah = -1, mod = 'kotak', tamat = 0, mula = 0, tx = x, ty = y, kakiF = 0, laju = 0, lompat = 0, vL = 0, hidup = true, raf = 0, akhir = 0;
@@ -33,7 +35,7 @@
   function rancang(now) {
     var n = r();
     if (n < .34) { tukar('jalan', 9000, now); tx = lebar / 2 + r() * (W - lebar); ty = lantai() }
-    else if (n < .64) { bola.ada = true; bola.x = r() < .5 ? -10 : W + 10; bola.vx = (bola.x < 0 ? 1 : -1) * (260 + r() * 240); bola.y = T - 120 - r() * 160; bola.vy = -80; bola.p = 0; tukar('bola', 11000, now); cakap('!', 700) }
+    else if (n < .64) { bola.ada = true; bola.x = r() < .5 ? -10 : W + 10; bola.vx = (bola.x < 0 ? 1 : -1) * (260 + r() * 240); bola.y = T - 60 - r() * 30; bola.vy = -40; bola.p = 0; tukar('bola', 11000, now); cakap('!', 700) }
     else if (n < .82) { tukar('duduk', 4500 + r() * 3000, now) }
     else { tukar('kotak', 8000 + r() * 5000, now); if (r() < .5) cakap('zzz', 2500) }
   }
@@ -54,10 +56,11 @@
     kc.classList.toggle('pejam', mod === 'kotak' && now - mula > 2500 || (now % 4300) < 130);
     var flip = kc.dataset.p === 'jalan' ? arah : 1; kc.style.transform = 'translate3d(' + (x - lebar / 2).toFixed(1) + 'px,' + (y - tinggi - lompat).toFixed(1) + 'px,0)'; S.style.transform = 'scaleX(' + flip + ')' + (lompat > 4 ? ' rotate(' + (vL > 0 ? -9 : 7) + 'deg)' : '');
     bl.style.transform = 'translate3d(' + (bola.x - 12).toFixed(1) + 'px,' + (bola.y - 24).toFixed(1) + 'px,0) rotate(' + (bola.p * 57).toFixed(0) + 'deg)'; bl.style.opacity = bola.ada ? 1 : 0;
-    kt.style.transform = 'translate3d(' + Math.max(6, Math.min(W - kt.offsetWidth - 6, x - kt.offsetWidth / 2)).toFixed(0) + 'px,' + Math.max(4, y - tinggi - lompat - 32).toFixed(0) + 'px,0)';
+    var kw = kt.offsetWidth, kx = x + lebar * .5 + 4; if (kx + kw > W - 6) kx = x - lebar * .5 - kw - 4;
+    kt.style.transform = 'translate3d(' + Math.max(6, kx).toFixed(0) + 'px,' + Math.max(4, y - tinggi - lompat + 4).toFixed(0) + 'px,0)';
   }
   function langkah(now) {
-    raf = 0; if (!hidup) return; var dt = Math.min(.04, (now - akhir) / 1000 || .016); akhir = now;
+    raf = 0; if (!hidup || !nampak) return; var dt = Math.min(.04, (now - akhir) / 1000 || .016); akhir = now;
     if (lompat > 0 || vL > 0) { lompat += vL * dt; vL -= 1500 * dt; if (lompat <= 0) { lompat = 0; vL = 0 } }
     if (bola.ada) {
       bola.vy += 900 * dt; bola.x += bola.vx * dt; bola.y += bola.vy * dt; bola.p += bola.vx * dt / 12; if (bola.y > lantai()) { bola.y = lantai(); bola.vy *= -.55; if (Math.abs(bola.vy) < 40) bola.vy = 0; bola.vx *= Math.pow(.55, dt) }
@@ -69,12 +72,12 @@
     if (mod === 'jalan') { pose('jalan'); if (pergi(dt, 95, tx, ty) || now > tamat) rancang(now) }
     else if (mod === 'bola') {
       pose('jalan'); pergi(dt, 330, Math.max(20, Math.min(W - 20, bola.x)), lantai());
-      if (Math.abs(bola.x - x) < 34 && lompat === 0 && bola.y > T - 80) { vL = 300; lompat = .1; bola.vx = arah * (330 + r() * 260); bola.vy = -260 - r() * 180; laju = 60; if (r() < .3) cakap('Hap!', 700) }
+      if (Math.abs(bola.x - x) < 34 && lompat === 0 && bola.y > T - 60) { vL = 230; lompat = .1; bola.vx = arah * (330 + r() * 260); bola.vy = -200 - r() * 120; laju = 60; if (r() < .3) cakap('Hap!', 700) }
       if (now > tamat) { bola.vx = (bola.x > W / 2 ? 1 : -1) * 520; tukar('duduk', 2600, now); cakap('Penat', 1500) }
     }
     else if (mod === 'cursor') {
-      pose('jalan'); var py = Math.max(tinggi + 6, Math.min(lantai(), ms.y + tinggi * .8)), px = ms.x + (x < ms.x ? -1 : 1) * lebar * .45;
-      if (pergi(dt, 430, Math.max(lebar / 2, Math.min(W - lebar / 2, px)), py)) { tukar('cakar', 1700, now); vL = 260; lompat = .1; cakap(pilih(['Hap!', 'Dapat!', 'Purr…']), 1300) }
+      pose('jalan'); var py = lantai(), px = ms.x + (x < ms.x ? -1 : 1) * lebar * .45;
+      if (pergi(dt, 430, Math.max(lebar / 2, Math.min(W - lebar / 2, px)), py)) { tukar('cakar', 1700, now); vL = 210; lompat = .1; cakap(pilih(['Hap!', 'Dapat!', 'Purr…']), 1300) }
       else if (now > tamat) { rehatMs = now + 9000; tukar('jalan', 7000, now); ty = lantai(); tx = lebar / 2 + r() * (W - lebar) }
     }
     else if (mod === 'cakar') { pose('duduk'); laju = 0; if (now > tamat) { rehatMs = now + (ms.t > 0 && matchMedia('(hover:none)').matches ? 1500 : 12000); tukar('jalan', 7000, now); ty = lantai(); tx = lebar / 2 + r() * (W - lebar) } }
@@ -83,15 +86,19 @@
     if (mod !== 'cursor' && mod !== 'cakar' && mod !== 'jalan' && y < lantai() - 2) { y += Math.min(lantai() - y, 400 * dt) }
     lukis(now); raf = requestAnimationFrame(langkah);
   }
-  function mulaKan() { if (!raf && hidup && !document.hidden) { akhir = performance.now(); raf = requestAnimationFrame(langkah) } }
-  function papar() { L.style.display = hidup ? '' : 'none'; btn.textContent = hidup ? 'Sorok Senni' : 'Panggil Senni'; btn.setAttribute('aria-label', btn.textContent); btn.title = btn.textContent; mulaKan() }
+  var nampak = true;
+  function mulaKan() { if (!raf && hidup && nampak && !document.hidden) { akhir = performance.now(); raf = requestAnimationFrame(langkah) } }
+  function papar() { L.classList.toggle('tidur', !hidup); ukur(); btn.textContent = hidup ? 'Sorok Senni' : 'Panggil Senni'; btn.setAttribute('aria-label', btn.textContent); btn.title = btn.textContent; mulaKan() }
   btn.onclick = function () { hidup = !hidup; simpan.tulis(hidup ? '1' : '0'); if (hidup) { ukur(); y = lantai(); tukar('kotak', 2500, performance.now()); cakap('Meow, saya Senni', 2500) } papar() };
-  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var n = performance.now(); if (n - ms.t > 400) ms.gerak = 0; ms.gerak += Math.hypot(e.clientX - ms.x, e.clientY - ms.y); ms.x = e.clientX; ms.y = e.clientY; ms.t = n }, { passive: true });
+  // kedudukan cursor dalam jalur Senni; dia hanya mengejar apabila cursor dekat dengan jalurnya
+  var tempat = function (e) { var b = L.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top } };
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var n = performance.now(); if (n - ms.t > 400) ms.gerak = 0; var k = tempat(e); ms.gerak += Math.hypot(k.x - ms.x, k.y - ms.y); ms.x = k.x; ms.y = k.y; ms.t = n }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { ms.x = -1 });
-  addEventListener('pointerdown', function (e) { if (!hidup || Math.abs(e.clientX - x) > lebar / 2 || e.clientY > y || e.clientY < y - tinggi) return; if (e.target.closest && e.target.closest('a,button,input,select,textarea,label')) return; vL = 420; lompat = .1; cakap(pilih(['Meow!', 'Purr…', 'Saya Senni', 'Nak main bola?']), 1600) }, { passive: true });
-  // telefon: ketuk ruang kosong, Senni datang
-  addEventListener('click', function (e) { if (!hidup || e.pointerType !== 'touch' || mod === 'cursor' || mod === 'cakar' || performance.now() < rehatMs) return; if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary')) return; ms.x = e.clientX; ms.y = e.clientY; ms.t = performance.now(); bola.vx = bola.vx || 200; tukar('cursor', 5500, performance.now()) }, { passive: true });
+  addEventListener('pointerdown', function (e) { var k = tempat(e); if (!hidup || Math.abs(k.x - x) > lebar / 2 || k.y > y || k.y < y - tinggi) return; if (e.target.closest && e.target.closest('a,button,input,select,textarea,label')) return; vL = 260; lompat = .1; cakap(pilih(['Meow!', 'Purr…', 'Saya Senni', 'Nak main bola?']), 1600) }, { passive: true });
+  // telefon: ketuk dalam jalur, Senni datang
+  addEventListener('click', function (e) { if (!hidup || e.pointerType !== 'touch' || mod === 'cursor' || mod === 'cakar' || performance.now() < rehatMs) return; if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary')) return; var k = tempat(e); if (k.y < 0 || k.y > T) return; ms.x = k.x; ms.y = k.y; ms.t = performance.now(); bola.vx = bola.vx || 200; tukar('cursor', 5500, performance.now()) }, { passive: true });
   document.addEventListener('visibilitychange', mulaKan);
+  if (window.IntersectionObserver) new IntersectionObserver(function (a) { nampak = a[a.length - 1].isIntersecting; mulaKan() }).observe(L);
   if (simpan.baca() === '0') hidup = false;
   tukar('kotak', 3500, performance.now()); if (hidup) setTimeout(function () { cakap('Meow, saya Senni', 2600) }, 900);
 
