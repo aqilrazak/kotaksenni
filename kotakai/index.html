@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../produk.css?v=20261227p">
+  <link rel="stylesheet" href="../produk.css?v=20261229">
   <link rel="stylesheet" href="../style.css?v=20261227p">
   <link rel="stylesheet" href="kotakai.css?v=20261222">
 <link rel="icon" href="/kotaksenni/favicon.svg" type="image/svg+xml"><link rel="icon" href="/kotaksenni/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/kotaksenni/apple-touch-icon.png"><link rel="manifest" href="/kotaksenni/site.webmanifest"><meta name="theme-color" content="#231F20">
@@ -136,12 +136,15 @@
       <div class="hak">© <span class="tahun">2026</span> KotakSenni. Hak cipta terpelihara. · <a href="../terma" style="text-decoration:underline">Terma &amp; Privasi</a></div>
     </div>
   </footer>
-  <script src="../produk.js?v=20261227p"></script>
-  <script src="../musim.js?v=20261227p"></script>
+  <script src="../promo-config.js"></script>
+<script src="../promo.js?v=1"></script>
+<script src="../produk.js?v=20261229"></script>
+  <script src="../musim.js?v=20261229"></script>
+  <!-- Harga dalam teks di atas hanya sandaran jika skrip gagal; harga sebenar daripada promo-config.js -->
   <script>document.querySelectorAll('[data-harga]').forEach(function(e){var p=PRODUK.find(function(x){return x.kod===e.dataset.harga});if(!p)return;e.textContent=p.harga;var s=document.querySelector('[data-asal="'+p.kod+'"]');if(s&&p.hargaAsal){s.textContent=p.hargaAsal;s.hidden=false}});</script>
   <script src="kotakai.js?v=20261220b" defer></script>
-<script src="../faq.js?v=6" defer></script>
-<script src="../tanya.js?v=2" defer></script>
+<script src="../faq.js?v=7" defer></script>
+<script src="../tanya.js?v=4" defer></script>
 <script src="../kira.js?v=2" defer></script>
 </body>
 </html>
