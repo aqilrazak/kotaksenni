@@ -51,7 +51,7 @@ const names={
  '19':['Sistem Aduan Kerosakan','Buat aduan, agih kepada tukang, tandakan selesai dan semak status dengan no. rujukan.','aduan'],
  '20':['Sistem Stok Panitia & Bilik Sumber','Ambil barang, rekod stok masuk dan lihat senarai perlu beli bila stok rendah.','stok'],
  '21':['Sistem Headcount','Isi markah, lihat status sasaran setiap murid (hijau, kuning, merah), GPMP subjek dan senarai intervensi.','headcount'],
- '22':['Sistem PBD','Pilih kelas, subjek dan standard pembelajaran, isi TP1 hingga TP6 setiap murid, lihat taburan TP serta senarai murid TP1-TP2 yang perlu intervensi.','pbd'],
+ '22':['Sistem PBD','Pilih kelas, subjek dan standard pembelajaran, isi Tahap Penguasaan setiap murid mengikut bilangan TP tahun/tingkatan (6, 4 atau 3), lihat taburan TP serta senarai murid yang perlu intervensi.','pbd'],
  '23':['Sistem Kejohanan Sukan','Isi keputusan acara, lihat kedudukan rumah sukan, mata dikira automatik dan rekod baharu dikesan sendiri.','sukan'],
  '24':['Sistem Portal Eviden SK@S','Hantar eviden ikut standard, semak dan luluskan sebagai admin, kemudian lihat peratus kelengkapan setiap standard naik serta-merta.','eviden'],
  '26':['Sistem Merentas Desa','Catat tempat penamat dengan menaip no. bib, lihat keputusan individu dan skor pasukan rumah dikira automatik.','merentas'],
@@ -870,15 +870,23 @@ modules.eviden=()=>{
 };
 submissions['ev-muat']=data=>{const u=get(data,'unit').split(' ')[0],t=get(data,'tajuk').trim();must(t.length>2,'Isi tajuk eviden.');state.eviden.eviden.push({id:state.eviden.n++,kod:u,tajuk:t,oleh:'Anda (PIC)',status:'DIHANTAR'});render();show('Eviden dihantar. Admin akan semak dan luluskan.');};
 submissions['ev-semak']=data=>{const e=state.eviden.eviden.find(x=>x.id===Number(get(data,'id').split(' ')[0]));must(e,'Pilih eviden.');e.status=get(data,'kep')==='Lulus'?'LULUS':'DIPULANG';render();show(e.status==='LULUS'?'Diluluskan. Peratus kelengkapan dikemas kini.':'Dipulangkan kepada PIC.');};
+const pbdAras={'Tahun 4 (6 TP)':6,'Tingkatan 1, mulai 2027 (4 TP)':4,'Tahun 1, mulai 2027 (3 TP)':3},pbdPeta={4:[1,1,2,3,3,4],3:[1,1,2,2,3,3]};
+const pbdBil=()=>state.pbd.bil||6,pbdKunci=()=>pbdBil()===6?'tp':'tp'+pbdBil();
+const pbdSedia=()=>{const n=pbdBil();if(n===6)return;state.pbd.murid.forEach(x=>{if(!x['tp'+n]){x['tp'+n]={};Object.keys(x.tp).forEach(k=>x['tp'+n][k]=pbdPeta[n][x.tp[k]-1]);}});};
 modules.pbd=()=>{
- const s=state.pbd,tp=x=>x.tp[s.sp],isi=s.murid.filter(x=>tp(x)),lulus=isi.filter(x=>tp(x)>=3),rendah=isi.filter(x=>tp(x)<=2),taburan=[1,2,3,4,5,6].map(n=>[n,isi.filter(x=>tp(x)===n).length]);
- return rowMetrics(metric('Murid dinilai',isi.length+'/'+s.murid.length),metric('% murid TP3 ke atas',isi.length?Math.round(lulus.length/isi.length*100)+'%':'-'),metric('Perlu intervensi',rendah.length))+'<div class="stack">'+
- card('1. Taburan TP: Matematik 1 Amanah, SP '+s.sp,displayRows(['TP','Bilangan murid'],taburan.map(x=>['TP'+x[0],attr(x[1])]))+help('TP3 ke atas dikira menguasai. Kaedah TP keseluruhan boleh dipilih dalam Tetapan: terkini, mod atau purata.'))+
- '<div class="columns">'+card('2. Isi TP murid',form('pbd-isi',fields(select('Murid','nama',s.murid.map(x=>x.nama),s.murid[5].nama),select('Tahap Penguasaan','tp',['1','2','3','4','5','6'],'3'))+actions(submit('Simpan TP'))),'form-card')+
- card('3. Senarai intervensi (TP1-TP2)',rendah.length?displayRows(['Murid','TP'],rendah.map(x=>[attr(x.nama),pill('TP'+tp(x),'bad')])):empty('Tiada murid TP1-TP2.'))+'</div>'+
- card('4. Murid dan TP semasa',displayRows(['Murid','TP semasa'],s.murid.map(x=>[attr(x.nama),tp(x)?pill('TP'+tp(x),tp(x)>=3?'good':'bad'):'Belum diisi'])))+'</div>';
+ pbdSedia();
+ const s=state.pbd,bil=pbdBil(),kunci=pbdKunci(),tp=x=>x[kunci][s.sp],min=bil===6?3:2,nombor=Array.from({length:bil},(_,i)=>i+1),nama={1:'Tahu',2:'Faham',3:'Buat',4:'Amal'},label=n=>'TP'+n+(bil<6?' '+nama[n]:''),julat=min===2?'TP1':'TP1-TP2';
+ const isi=s.murid.filter(x=>tp(x)),lulus=isi.filter(x=>tp(x)>=min),rendah=isi.filter(x=>tp(x)<min),taburan=nombor.map(n=>[n,isi.filter(x=>tp(x)===n).length]);
+ const pilihan=Object.keys(pbdAras),semasa=pilihan.find(k=>pbdAras[k]===bil);
+ return card('Tahap kelas',form('pbd-aras',fields(select('Bilangan TP ikut tahun/tingkatan','aras',pilihan,semasa))+actions(submit('Tukar')))+help('Di bawah KP2027, Tahun 1 guna 3 TP (Tahu, Faham, Buat) dan Tingkatan 1 guna 4 TP (tambah Amal). Tahun dan tingkatan lain kekal 6 TP. Dalam sistem, bilangan TP ditetapkan sendiri ikut kelas.'),'form-card')+
+ rowMetrics(metric('Murid dinilai',isi.length+'/'+s.murid.length),metric('% murid TP'+min+' ke atas',isi.length?Math.round(lulus.length/isi.length*100)+'%':'-'),metric('Perlu intervensi',rendah.length))+'<div class="stack">'+
+ card('1. Taburan TP: Matematik, SP '+s.sp,displayRows(['TP','Bilangan murid'],taburan.map(x=>[label(x[0]),attr(x[1])]))+help('TP'+min+' ke atas dikira mencapai tahap minimum. Kaedah TP keseluruhan boleh dipilih dalam Tetapan: terkini, mod atau purata.'))+
+ '<div class="columns">'+card('2. Isi TP murid',form('pbd-isi',fields(select('Murid','nama',s.murid.map(x=>x.nama),s.murid[5].nama),select('Tahap Penguasaan','tp',nombor.map(String),String(min)))+actions(submit('Simpan TP'))),'form-card')+
+ card('3. Senarai intervensi ('+julat+')',rendah.length?displayRows(['Murid','TP'],rendah.map(x=>[attr(x.nama),pill('TP'+tp(x),'bad')])):empty('Tiada murid '+julat+'.'))+'</div>'+
+ card('4. Murid dan TP semasa',displayRows(['Murid','TP semasa'],s.murid.map(x=>[attr(x.nama),tp(x)?pill(label(tp(x)),tp(x)>=min?'good':'bad'):'Belum diisi'])))+'</div>';
 };
-submissions['pbd-isi']=data=>{const n=Number(get(data,'tp'));must(n>=1&&n<=6,'TP mesti 1 hingga 6.');state.pbd.murid.find(x=>x.nama===get(data,'nama')).tp[state.pbd.sp]=n;render();show('TP disimpan.');};
+submissions['pbd-aras']=data=>{const n=pbdAras[get(data,'aras')];must(n,'Pilih tahap kelas.');state.pbd.bil=n;render();show('Bilangan TP: '+n+'.');};
+submissions['pbd-isi']=data=>{const n=Number(get(data,'tp')),bil=pbdBil();must(n>=1&&n<=bil,'TP mesti 1 hingga '+bil+'.');state.pbd.murid.find(x=>x.nama===get(data,'nama'))[pbdKunci()][state.pbd.sp]=n;render();show('TP disimpan.');};
 render();
 if(product)listen();
 window.ksSedia=true;
@@ -886,7 +894,7 @@ window.ksSedia=true;
 <script>if(!window.ksSedia){document.getElementById('demo').innerHTML='<p style="padding:14px;background:#fff6da;border-radius:10px">Pelayar telefon ini terlalu lama untuk memaparkan demo. Cuba kemas kini pelayar atau buka di komputer, atau <a href="https://wa.me/601169497101?text=Salam%20KotakSenni%2C%20demo%20tak%20boleh%20dibuka%20di%20telefon%20saya.">tanya kami di WhatsApp</a>.</p>';}</script>
 <script src="promo-config.js"></script>
 <script src="promo.js?v=1"></script>
-<script src="produk.js?v=20261229b"></script>
+<script src="produk.js?v=20261230a"></script>
 <script src="musim.js?v=20261229"></script>
 <script src="beli.js?v=20261229"></script>
 <script src="kira.js?v=2" defer></script>
