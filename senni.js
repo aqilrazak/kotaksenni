@@ -1,5 +1,5 @@
 /* Senni, kucing KotakSenni. Hiasan sahaja: tidak menghalang klik, tidak merekod apa-apa.
-   Dia bermain dalam jalurnya sendiri di bawah bahagian pertama halaman, jadi tidak boleh menutup butang, harga atau teks. */
+   Dia bermain dalam jalurnya sendiri di atas (telefon) atau di bawah (skrin lebar) bahagian pertama halaman, jadi tidak boleh menutup butang, harga atau teks. */
 (function () {
   if (window.__senni || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window.__senni = true;
@@ -18,7 +18,8 @@
   var L = document.createElement('div'); L.id = 'senni'; L.setAttribute('role', 'presentation');
   L.innerHTML = '<div class="bl" aria-hidden="true"></div><div class="kc" data-p="kotak" aria-hidden="true"><div class="by"></div>' + svg + '</div><div class="kt" aria-hidden="true"></div>';
   var pertama = document.querySelector('main > section'); if (!pertama) return;
-  pertama.insertAdjacentElement('afterend', L);
+  // telefon: bahagian pertama panjang, jadi Senni duduk di atasnya (bawah menu); skrin lebar: di bawahnya
+  pertama.insertAdjacentElement(matchMedia('(max-width:700px)').matches ? 'beforebegin' : 'afterend', L);
   var kc = L.querySelector('.kc'), bl = L.querySelector('.bl'), kt = L.querySelector('.kt'), S = kc.querySelector('svg');
   var q = function (s) { return S.querySelector(s) }, kk = ['.k1', '.k2', '.k3', '.k4'].map(q), ek = q('.ek'), ed = q('.ed'), tg = q('.tg'), am = [].slice.call(S.querySelectorAll('.am')), it = q('.intai');
   var btn = document.createElement('button'); btn.id = 'senni-btn'; btn.type = 'button'; L.appendChild(btn);
