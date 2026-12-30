@@ -41,6 +41,7 @@ window.KS_CONFIG = {
     "32":      {"nama": "Sistem Roll Call Asrama", "harga": 49},
     "33":      {"nama": "Pakej Sekolah Asas", "harga": 249},
     "34":      {"nama": "Pakej Sekolah Lengkap", "harga": 429},
+    "35":      {"nama": "Sistem Pembentukan Karakter", "harga": 59},
     "DG-SLIP": {"nama": "Slip Peperiksaan KotakSenni", "harga": 29.9}
   },
   "promo": [

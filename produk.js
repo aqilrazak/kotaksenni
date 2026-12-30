@@ -131,6 +131,10 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP unt
    gambar:"assets/app_rc_papan.jpg", galeri:["assets/app_rc_papan.jpg","assets/app_rc_tanda.jpg","assets/app_rc_dorm.jpg","assets/pdf_rc_harian.jpg"],
    ringkas:"Semak kehadiran murid ikut dorm dari telefon. Tekan nama yang tiada sahaja, dan terus nampak siapa belum balik ke asrama.",
    ciri:["Tekan nama yang tiada sahaja, tidak perlu tanda semua","Papan utama: siapa tiada, sejak bila, dan WhatsApp penjaga","Dorm belum disemak ditanda jelas, tidak dikira hadir","Boleh sambung ke Sistem Outing Asrama (pilihan)","PDF harian, bulanan dan senarai kosong untuk tanda dengan pen"]},
+  {nama:"Sistem Pembentukan Karakter", kod:"35", demo:"demo-sistem.html?produk=35", kat:"Pentadbiran", status:"sedia",
+   gambar:"assets/app_karakter_papan.jpg", galeri:["assets/app_karakter_papan.jpg","assets/app_karakter_borang.jpg","assets/app_karakter_liputan.jpg","assets/app_karakter_rancang.jpg"],
+   ringkas:"Rekod sesi Pembentukan Karakter 15 minit dari telefon. Penyelaras terus nampak kelas Sudah atau Belum, sahkan setiap minggu dan cetak borang PDF.",
+   ciri:["Guru imbas kod QR kelas, tanda satu elemen teras dan isi catatan ringkas","Papan penyelaras: kelas Sudah / Belum dan butang ingatan WhatsApp","Pengesahan rekod setiap minggu oleh penyelaras","Liputan amalan setiap kelas dan rancangan tahunan 12 bulan","PDF borang sesi, laporan bulanan dan kod QR setiap kelas","Teks amalan diisi oleh sekolah sendiri; teks modul KPM tidak disertakan"]},
   // Pakej Sekolah: dipapar dalam jalur sendiri, bukan dalam grid. gabung = produk untuk kira jimat; sistem = senarai dipapar.
   {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
   {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}

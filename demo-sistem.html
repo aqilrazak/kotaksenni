@@ -59,7 +59,8 @@ const names={
  '30':['Sistem Cuti & Keluar Guru','Mohon cuti atau keluar sekejap sebagai guru, kemudian luluskan sebagai GPK dan Pengetua. Lihat siapa tiada hari ini.','cuti'],
  '31':['Bundle Relief + Cuti Guru','Cuti yang diluluskan terus masuk ke Auto Relief. Luluskan permohonan, kemudian jana guru ganti.','cuti','relief'],
  '25':['Sistem Pinjaman Buku Teks (SPBT)','Agih set buku ikut tingkatan kepada satu kelas sekali gus, pulangkan dengan tanda baik, rosak atau hilang, dan lihat stok serta tunggakan gantian dikira ikut harga.','spbt'],
- '32':['Sistem Roll Call Asrama','Pilih dorm, tekan nama yang tiada sahaja dan hantar. Papan utama terus tunjuk siapa belum balik ke asrama.','rollcall']
+ '32':['Sistem Roll Call Asrama','Pilih dorm, tekan nama yang tiada sahaja dan hantar. Papan utama terus tunjuk siapa belum balik ke asrama.','rollcall'],
+ '35':['Sistem Pembentukan Karakter','Rekod sesi 15 minit sebagai guru waktu pertama, kemudian lihat kelas yang Sudah atau Belum dan sahkan rekod sebagai penyelaras.','karakter']
 };
 const tabLabels={rollcall:'Roll Call Asrama',cuti:'Cuti & Keluar Guru',jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -115,6 +116,7 @@ function createState(){
   tempahan:{room:'Makmal Komputer',date:dateDemo,month:'2027-01',bookings:[{id:'kunci',room:'Makmal Komputer',date:dateDemo,start:'08:00',end:'09:00',note:'ASK 2 Amanah',locked:true}]},
   outing:{role:'Penjaga',records:[],kioskTime:'11:40'},
   rollcall:{dorm:'Dorm Melati',tanda:{},siap:{'Dorm Cempaka':{ada:3,jumlah:4}},tiada:[{nama:'Izzat Hakimi',dorm:'Dorm Cempaka',sejak:'Subuh'}],murid:{'Dorm Melati':['Alya Hana','Nur Aisyah','Siti Aminah','Farah Nabilah'],'Dorm Cempaka':['Ahmad Danial','Haris Daniel','Muhammad Irfan','Izzat Hakimi'],'Dorm Kenanga':['Mei Lin','Kavitha','Puteri Balqis','Sofea Iman']}},
+  karakter:{kelas:['1 Amanah','1 Bestari','1 Cekal','1 Dedikasi'],rekod:[{kelas:'1 Amanah',el:'Penyayang',catatan:'Perbincangan dalam kumpulan kecil.',sah:false}]},
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
   cuti:{bil:4,mohon:[{id:'C001',guru:'G02',jenis:'Kursus',tarikh:'2027-01-11',masa:'',sebab:'Kursus PdPc daerah',status:'Menunggu GPK'},{id:'C002',guru:'G04',jenis:'Keluar sekejap',tarikh:'2027-01-11',masa:'10:00-12:00',sebab:'Urusan di pejabat PPD',status:'Diluluskan'},{id:'C003',guru:'G05',jenis:'Cuti sakit (MC)',tarikh:'2027-01-08',masa:'',sebab:'Demam',status:'Diluluskan'}],relief:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
@@ -647,6 +649,16 @@ handlers['cuti-ke-relief']=()=>{
 /* ===== Roll Call Asrama ===== */
 const rcStatus=['TIADA','OUTING','BALIK KAMPUNG','SAKIT','AKTIVITI LUAR'];
 const rcBtn=(label,id,key,style='alt')=>'<button type="button" class="button small '+style+' no-print" data-action="'+id+'" data-id="'+attr(key)+'">'+attr(label)+'</button>';
+const kkElemen=['Penyayang','Berdaya Tahan','Berupaya Memimpin','Warganegara Aktif'];
+modules.karakter=()=>{
+ const s=state.karakter,rek=k=>s.rekod.find(r=>r.kelas===k),belum=s.kelas.filter(k=>!rek(k)),sah=s.rekod.filter(r=>r.sah).length;
+ return rowMetrics(metric('Sudah rekod',s.rekod.length+'/'+s.kelas.length),metric('Belum',belum.length),metric('Disahkan',sah))+'<div class="stack">'+
+ '<div class="columns">'+card('1. Guru waktu pertama: rekod sesi',form('kk-hantar',fields(select('Kelas','kelas',s.kelas,belum[0]||s.kelas[0]),select('Elemen teras karakter','el',kkElemen,kkElemen[0]),area('Catatan aktiviti (jangan tulis nama murid)','catatan','Murid berkongsi pengalaman sendiri.',500))+actions(submit('Hantar rekod'))),'form-card')+
+ card('2. Penyelaras: papan hari ini',displayRows(['Kelas','Status','Elemen'],s.kelas.map(k=>{const r=rek(k);return [attr(k),r?pill('Sudah','good'):pill('Belum','bad'),attr(r?r.el:'-')];}))+actions(button('Sahkan rekod','kk-sah'))+help('Dalam sistem sebenar, guru imbas kod QR kelas dan penyelaras boleh hantar ingatan WhatsApp kepada kelas yang Belum.'))+'</div>'+
+ card('3. Pecahan elemen',displayRows(['Elemen','Sesi'],kkElemen.map(e=>[attr(e),attr(s.rekod.filter(r=>r.el===e).length)]))+help('Sistem sebenar turut menjana borang sesi dan laporan bulanan dalam PDF.'))+'</div>';
+};
+submissions['kk-hantar']=data=>{const s=state.karakter,k=get(data,'kelas'),el=get(data,'el'),c=get(data,'catatan');must(c,'Isi catatan aktiviti.');const r=s.rekod.find(x=>x.kelas===k);must(!r||!r.sah,'Rekod ini sudah disahkan.');if(r)Object.assign(r,{el,catatan:c});else s.rekod.push({kelas:k,el,catatan:c,sah:false});render();show('Rekod '+k+' disimpan.');};
+handlers['kk-sah']=()=>{const n=state.karakter.rekod.filter(r=>!r.sah);must(n.length,'Tiada rekod untuk disahkan.');n.forEach(r=>r.sah=true);render();show(n.length+' rekod disahkan.');};
 modules.rollcall=()=>{
  const s=state.rollcall,dorms=Object.keys(s.murid),ids=s.murid[s.dorm],tidak=ids.filter(n=>s.tanda[n]).length;
  return rowMetrics(metric('Dorm sudah disemak',Object.keys(s.siap).length+' / '+dorms.length),metric('Murid TIADA',s.tiada.length),metric('Sesi','Prep'))+'<div class="columns">'+
@@ -894,7 +906,7 @@ window.ksSedia=true;
 <script>if(!window.ksSedia){document.getElementById('demo').innerHTML='<p style="padding:14px;background:#fff6da;border-radius:10px">Pelayar telefon ini terlalu lama untuk memaparkan demo. Cuba kemas kini pelayar atau buka di komputer, atau <a href="https://wa.me/601169497101?text=Salam%20KotakSenni%2C%20demo%20tak%20boleh%20dibuka%20di%20telefon%20saya.">tanya kami di WhatsApp</a>.</p>';}</script>
 <script src="promo-config.js"></script>
 <script src="promo.js?v=1"></script>
-<script src="produk.js?v=20261230a"></script>
+<script src="produk.js?v=20261230b"></script>
 <script src="musim.js?v=20261229"></script>
 <script src="beli.js?v=20261229"></script>
 <script src="kira.js?v=2" defer></script>
