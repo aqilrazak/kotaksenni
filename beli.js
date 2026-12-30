@@ -2,7 +2,8 @@
    Guna: <body data-demo="KOD">  (tanpa KOD, kod diambil daripada ?produk=) */
 (function () {
   if (typeof PRODUK === 'undefined') return;
-  var kod = document.body.getAttribute('data-demo') || new URLSearchParams(location.search).get('produk');
+  var kod = document.body.getAttribute('data-demo'), pautan = new URLSearchParams(location.search).get('produk');
+  if (!kod || (kod === '28' && pautan === '29')) kod = pautan;
   function cari(k) { return PRODUK.filter(function (p) { return p.kod === k; })[0]; }
 
   // Harga yang disebut dalam teks demo: <span data-harga="28">
@@ -25,7 +26,7 @@
     '.bb .bb-wa{color:#fff;border:1.5px solid #8b8688;font-size:13px}.bb .bb-beli{background:#FFC20E;color:#231F20;min-width:76px;font-size:16px}' +
     '.bb-pilih{display:flex;gap:6px;margin-bottom:6px}.bb-pilih button{font:700 12px system-ui,sans-serif;border:1px solid #8b8688;background:none;color:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}' +
     '.bb-pilih button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#fff}' +
-    '@media(max-width:359px){.bb-baris{flex-wrap:wrap}.bb-info{flex:0 0 100%}.bb .bb-wa,.bb .bb-beli{flex:1}}' +
+    '@media(max-width:380px){.bb-baris{flex-wrap:wrap}.bb-info{flex:0 0 100%}.bb .bb-wa,.bb .bb-beli{flex:1}}' +
     '@media print{.bb{display:none!important}body{padding-bottom:0!important}}';
   css += '.tm{width:min(1100px,calc(100% - 32px));margin:22px auto 0;background:#fff;border:1px solid #e4e1d8;border-left:5px solid #FFC20E;border-radius:12px;padding:14px 16px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#231F20}' +
     '.tm h2{font-size:18px;margin:0 0 6px}.tm ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.tm li:before{content:"✓";color:#16803c;font-weight:800;margin-right:8px}' +
@@ -53,13 +54,18 @@
   function dapat(x) {
     var digital = x.kod.indexOf('DG-') === 0;
     var a = [x.kod === '28' ? 'Lesen untuk seorang guru, bayar sekali' : 'Lesen untuk satu sekolah, bayar sekali'];
-    if (!digital) a.push('Panduan PDF langkah demi langkah');
+    if (!digital && !x.tahan) a.push('Panduan PDF langkah demi langkah');
     a.push(digital ? 'Bantuan melalui WhatsApp' : 'Bantuan pemasangan percuma melalui WhatsApp');
     if (x.bonus) a.push(x.bonus);
     termasuk.innerHTML = '<h2>Yang cikgu dapat</h2><ul>' + a.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
-    bar.querySelector('.bb-dapat').textContent = (x.kod === '28' ? 'Lesen seorang guru' : 'Lesen satu sekolah') + (digital ? '' : ' · Panduan PDF') + ' · Bantuan WhatsApp';
+    bar.querySelector('.bb-dapat').textContent = (x.kod === '28' ? 'Lesen seorang guru' : 'Lesen satu sekolah') + (digital || x.tahan ? '' : ' · Panduan PDF') + ' · Bantuan WhatsApp';
   }
   function galeri(x) {
+    if (x.tahan) {
+      rupa.querySelector('.gs-baris').style.flexWrap = 'wrap';
+      rupa.querySelector('h2').textContent = 'Paparan demo';
+      rupa.querySelector('p').textContent = 'Gambar menggunakan data rekaan. Tekan gambar untuk lihat penuh.';
+    }
     var baris = rupa.querySelector('.gs-baris'); baris.textContent = '';
     (x.galeri || [x.gambar]).forEach(function (g, i) {
       var a = document.createElement('a'); a.href = g; a.target = '_blank'; a.rel = 'noopener';
@@ -74,9 +80,10 @@
     q('.bb-nama').textContent = x.nama;
     q('.bb-harga b').textContent = x.harga;
     q('.bb-harga s').textContent = x.hargaAsal || '';
-    q('.bb-tamat').textContent = x.promo ? x.promo.kiraan : '';
+    q('.bb-tamat').textContent = x.promo && !x.tahan ? x.promo.kiraan : '';
     q('.bb-wa').href = waUrl('Salam KotakSenni, saya dah cuba demo ' + x.nama + ' dan nak tanya lanjut.');
-    q('.bb-beli').href = urlBeli(x);
+    if (x.tahan) q('.bb-beli').removeAttribute('href');
+    else q('.bb-beli').href = urlBeli(x);
     q('.bb-beli').hidden = !!x.tahan;
     Array.prototype.forEach.call(bar.querySelectorAll('[data-kod]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kod') === x.kod); });
     dapat(x);

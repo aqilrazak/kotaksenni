@@ -38,7 +38,7 @@
   function pasang() {
     var nota = document.getElementById('nota-harga');
     if (promo && nota) { nota.innerHTML = '<b></b><span></span>'; nota.firstChild.textContent = promo.nama; nota.lastChild.textContent = KSPromo.ayat(promo); nota.hidden = false; }
-    if (promo) bar();
+    if (promo && !/\/digital(\.html)?$/.test(location.pathname)) bar();
     if (fasa) tambahZarah();
   }
   function bar() {

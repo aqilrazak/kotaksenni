@@ -3,7 +3,7 @@ const PRODUK = [
 gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
 ringkas:"Draf RPH, bahan PdP, refleksi dan dokumen sekolah dengan AI untuk seorang guru, dalam Google Sheets anda sendiri.",
 ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Untuk seorang guru; tiada log masuk tambahan"]},
-{nama:"KotakAI Sekolah", kod:"29", demo:"demo-kotakai.html", kat:"AI Guru", status:"sedia",
+{nama:"KotakAI Sekolah", kod:"29", demo:"demo-kotakai.html?produk=29", kat:"AI Guru", status:"sedia",
 gambar:"assets/app_ai_rph.jpg?v=20261222", galeri:["assets/app_ai_rph.jpg?v=20261222","assets/app_ai_kuiz.jpg?v=20261222"],
 ringkas:"KotakAI untuk ramai guru di satu sekolah: setiap guru log masuk dengan PIN.",
 ciri:["4 modul: RPH, Bahan PdP (kuiz + skema), Refleksi dan Dokumen sekolah", "Draf boleh disunting, disalin, jadi Google Docs atau PDF; RPH boleh ikut format sekolah", "Guna API key Gemini anda sendiri (kuota percuma tertakluk had Google); hasil ialah draf untuk disemak", "Log masuk PIN setiap guru, papan penggunaan dan had jana sehari"]},
@@ -135,6 +135,22 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP unt
    gambar:"assets/app_karakter_papan.jpg", galeri:["assets/app_karakter_papan.jpg","assets/app_karakter_borang.jpg","assets/app_karakter_liputan.jpg","assets/app_karakter_rancang.jpg"],
    ringkas:"Rekod sesi Pembentukan Karakter 15 minit dari telefon. Penyelaras terus nampak kelas Sudah atau Belum, sahkan setiap minggu dan cetak borang PDF.",
    ciri:["Guru imbas kod QR kelas, tanda satu elemen teras dan isi catatan ringkas","Papan penyelaras: kelas Sudah / Belum dan butang ingatan WhatsApp","Pengesahan rekod setiap minggu oleh penyelaras","Liputan amalan setiap kelas dan rancangan tahunan 12 bulan","PDF borang sesi, laporan bulanan dan kod QR setiap kelas","Teks amalan diisi oleh sekolah sendiri; teks modul KPM tidak disertakan"]},
+  {nama:"Laporan Guru Bertugas", kod:"36", demo:"demo-sistem.html?produk=36", kat:"Pentadbiran", status:"sedia", tahan:true,
+   gambar:"assets/app_bertugas_papan.jpg", galeri:["assets/app_bertugas_papan.jpg","assets/app_bertugas_borang.jpg","assets/app_bertugas_semakan.jpg","assets/app_bertugas_sah.jpg"],
+   ringkas:"Semak giliran dan isi laporan harian di telefon. Guru besar boleh menyemak dan mengesahkan laporan.",
+   ciri:["Giliran guru bertugas","Borang laporan harian di telefon","Pengesahan guru besar","Laporan harian dan mingguan dalam PDF"]},
+  {nama:"Pencerapan PdPc", kod:"37", demo:"demo-sistem.html?produk=37", kat:"Pentadbiran", status:"sedia", tahan:true,
+   gambar:"assets/app_pencerapan_papan.jpg", galeri:["assets/app_pencerapan_papan.jpg","assets/app_pencerapan_borang.jpg","assets/app_pencerapan_skor.jpg","assets/app_pencerapan_susulan.jpg"],
+   ringkas:"Jadualkan dua pencerapan bagi setiap guru. Gunakan instrumen sekolah untuk merekod skor, catatan dan tindakan susulan.",
+   ciri:["Jadual pencerapan 1 dan 2 bagi setiap guru","Sekolah menampal instrumen sendiri. Teks instrumen SK@S tidak disertakan","Skor dan catatan pencerapan","Maklum balas dan tindakan susulan dalam PDF","Guru hanya melihat keputusan sendiri"]},
+  {nama:"Fail Panitia Digital", kod:"38", demo:"demo-sistem.html?produk=38", kat:"Pentadbiran", status:"sedia", tahan:true,
+   gambar:"assets/app_panitia_papan.jpg", galeri:["assets/app_panitia_papan.jpg","assets/app_panitia_muatnaik.jpg","assets/app_panitia_pulang.jpg","assets/app_panitia_sah.jpg"],
+   ringkas:"Semak peratus fail lengkap setiap panitia. Ahli boleh memuat naik fail dari telefon untuk semakan ketua panitia.",
+   ciri:["Senarai semak dan peratus lengkap setiap panitia","Ahli memuat naik fail dari telefon","Ketua panitia mengesahkan atau memulangkan fail dengan catatan","Minit mesyuarat dan laporan program dalam PDF","Salin ke tahun baharu","Paparan baca sahaja untuk pentadbir"]},
+  {nama:"Portal Guru Kelas", kod:"39", demo:"demo-sistem.html?produk=39", kat:"Pentadbiran", status:"sedia", tahan:true,
+   gambar:"assets/app_gurukelas_papan.jpg", galeri:["assets/app_gurukelas_papan.jpg","assets/app_gurukelas_borang.jpg","assets/app_gurukelas_pagi.jpg","assets/app_gurukelas_bulanan.jpg"],
+   ringkas:"Ibu bapa boleh memaklumkan sebab murid tidak hadir dan melampirkan surat melalui pautan kelas. Kehadiran rasmi tetap diisi dalam idMe.",
+   ciri:["Satu pautan bagi setiap kelas","Sebab murid tidak hadir dan lampiran surat daripada ibu bapa","Senarai pagi dan rumusan bulanan untuk guru kelas","Surat amaran dalam PDF","Kehadiran rasmi tetap diisi dalam idMe"]},
   // Pakej Sekolah: dipapar dalam jalur sendiri, bukan dalam grid. gabung = produk untuk kira jimat; sistem = senarai dipapar.
   {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
   {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}
@@ -149,9 +165,9 @@ const KEDAI="https://script.google.com/macros/s/AKfycbz3tv0OOfQswNXGQcuy__MqfEk_
 const WA="601169497101";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlBeli=p=>(KEDAI&&p.kod)?KEDAI+"?p="+p.kod:waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
-// tahan:true = produk sedang dikemas kini. Butang Beli jadi Tanya (WhatsApp). Buang tahan bila siap.
+// tahan:true = produk belum dibuka untuk jualan. Butang Beli jadi Tanya (WhatsApp). Buang tahan bila siap.
 const butangBeli=p=>p.tahan?`<a class="btn btn-kuning" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama+". Mohon maklumkan bila sedia.")}" target="_blank" rel="noopener">Tanya</a>`:`<a class="btn btn-kuning" href="${urlBeli(p)}" target="_blank" rel="noopener">Beli</a>`;
-const notaTahan=p=>p.tahan?`<span style="display:block;font-size:13px;font-weight:600;color:#8A5A00;margin-bottom:8px">Sedang dikemas kini</span>`:"";
+const notaTahan=p=>p.tahan?`<span style="display:block;font-size:13px;font-weight:600;color:#8A5A00;margin-bottom:8px">Baru, akan dibuka tidak lama lagi</span>`:"";
 const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 // Jimat bundle = jumlah harga semasa produk dalam gabung[] tolak harga bundle. Dikira semasa kad dilukis,
 // jadi sentiasa ikut harga yang dipaparkan (termasuk promo). Dalam ciri, tulis {jimat}.
@@ -171,7 +187,7 @@ function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(gambarKad(p.gambar))}" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.onerror=null;this.src='${esc(p.gambar)}'"></button>
   <div class="pk-isi"><h3>${esc(p.nama)}</h3><p>${esc(TELEFON.matches&&p.ringkasTel||p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${p.promo&&p.promo.id==="sale-hujung-tahun"?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
-  <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b>${p.promo?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}${p.bonus?`<small class="pk-bonus">🎁 ${esc(p.bonus)}</small>`:""}</div>
+  <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b>${p.promo&&!p.tahan?`<small class="pk-tamat">${esc(p.promo.kiraan)}</small>`:""}${p.bonus?`<small class="pk-bonus">🎁 ${esc(p.bonus)}</small>`:""}</div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }
 function pakejHTML(p){
@@ -213,7 +229,7 @@ function bukaProduk(i){
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
   ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
   ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
-  ${p.promo||p.bonus?`<p class="pkm-promo">${p.promo?`<b>${esc(p.promo.nama)}</b> · ${esc(p.promo.kiraan)}`:""}${p.promo&&p.bonus?"<br>":""}${p.bonus?`🎁 ${esc(p.bonus)}`:""}</p>`:""}<div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
+  ${p.promo||p.bonus?`<p class="pkm-promo">${p.promo?`<b>${esc(p.promo.nama)}</b>${p.tahan?"":" · "+esc(p.promo.kiraan)}`:""}${p.promo&&p.bonus?"<br>":""}${p.bonus?`🎁 ${esc(p.bonus)}`:""}</p>`:""}<div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
   ${butangBeli(p)}</div>`;
   const wa=document.querySelector('.wa-apung'); if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);

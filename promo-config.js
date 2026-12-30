@@ -42,6 +42,10 @@ window.KS_CONFIG = {
     "33":      {"nama": "Pakej Sekolah Asas", "harga": 249},
     "34":      {"nama": "Pakej Sekolah Lengkap", "harga": 429},
     "35":      {"nama": "Sistem Pembentukan Karakter", "harga": 59},
+    "36":      {"nama": "Laporan Guru Bertugas", "harga": 39},
+    "37":      {"nama": "Pencerapan PdPc", "harga": 59},
+    "38":      {"nama": "Fail Panitia Digital", "harga": 79},
+    "39":      {"nama": "Portal Guru Kelas", "harga": 59},
     "DG-SLIP": {"nama": "Slip Peperiksaan KotakSenni", "harga": 29.9}
   },
   "promo": [
