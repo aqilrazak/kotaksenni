@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="produk.css?v=20261229">
 <link rel="stylesheet" href="style.css?v=20261227p">
+<link rel="stylesheet" href="pilih-sistem.css?v=1">
 <style>
 .eb-banner{display:flex;align-items:center;gap:18px;background:var(--kuning-lembut);border:1px solid #f1dc95;border-radius:18px;padding:14px 20px;margin-block:28px;width:calc(100% - 40px);max-width:860px}
 .eb-banner img{border-radius:4px;box-shadow:0 6px 14px rgba(35,31,32,.25)}
@@ -96,6 +97,20 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
     </div>
   </section>
 
+  <section class="mula-tugas" aria-labelledby="tugas-tajuk">
+    <div class="wrap">
+      <div class="mula-kepala"><div><span class="label">Cari ikut keperluan</span><h2 id="tugas-tajuk">Cikgu nak urus apa hari ini?</h2><p>Pilih tugas untuk lihat sistem yang berkaitan.</p></div><a class="mula-semua" href="system#produk">Lihat semua sistem →</a></div>
+      <div class="mula-grid">
+        <a href="pilih-sistem.html#jadual"><span aria-hidden="true">01</span><b>Jadual &amp; guru ganti</b><small>Jadual waktu, relief dan cuti guru</small><em aria-hidden="true">↗</em></a>
+        <a href="pilih-sistem.html#murid"><span aria-hidden="true">02</span><b>Kelas &amp; murid</b><small>Sahsiah, perkembangan dan buku teks</small><em aria-hidden="true">↗</em></a>
+        <a href="pilih-sistem.html#pentaksiran"><span aria-hidden="true">03</span><b>Pentaksiran &amp; peperiksaan</b><small>PBD, sasaran dan keputusan</small><em aria-hidden="true">↗</em></a>
+        <a href="pilih-sistem.html#kokurikulum"><span aria-hidden="true">04</span><b>Kokurikulum &amp; sukan</b><small>Kehadiran, kejohanan dan sijil</small><em aria-hidden="true">↗</em></a>
+        <a href="pilih-sistem.html#pentadbiran"><span aria-hidden="true">05</span><b>Pentadbiran sekolah</b><small>Dokumen, aset dan urusan guru</small><em aria-hidden="true">↗</em></a>
+        <a href="digital"><span aria-hidden="true">06</span><b>Bahan &amp; templat guru</b><small>Lembaran kerja dan kit program</small><em aria-hidden="true">↗</em></a>
+      </div>
+    </div>
+  </section>
+
   <section id="laris" class="laris" aria-labelledby="laris-tajuk">
     <div class="wrap">
       <div class="head"><h2 id="laris-tajuk">Paling Laris</h2><p>Untuk jadual waktu dan guru ganti. Bayar sekali untuk satu sekolah.</p></div>
@@ -135,10 +150,10 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
   <section class="ks-masalah" aria-labelledby="masalah-tajuk">
     <div class="wrap">
       <span class="label">Kenapa KotakSenni</span>
-      <h2 id="masalah-tajuk">Urusan sekolah bertaburan.<br><mark>Kami kumpulkan dalam satu Sheets.</mark></h2>
+      <h2 id="masalah-tajuk">Urusan sekolah bertaburan.<br><mark>Lebih tersusun dengan Google Sheets.</mark></h2>
       <div class="km-grid">
         <div class="km-kad"><span class="km-no">1</span><h3>Arahan tenggelam dalam WhatsApp</h3><p class="km-dulu">Jadual, relief dan borang dihantar dalam kumpulan mesej. Yang terlepas kena tanya semula.</p><p class="km-kini"><b>Kini:</b> satu pautan web app. Guru semak sendiri, bila-bila masa.</p></div>
-        <div class="km-kad"><span class="km-no">2</span><h3>Data sama diisi berulang kali</h3><p class="km-dulu">Senarai guru dan murid disalin ke banyak fail Excel. Tiada siapa pasti mana yang terkini.</p><p class="km-kini"><b>Kini:</b> satu Google Sheets milik sekolah. Isi sekali, semua sistem guna.</p></div>
+        <div class="km-kad"><span class="km-no">2</span><h3>Data sama diisi berulang kali</h3><p class="km-dulu">Senarai guru dan murid disalin ke banyak fail Excel. Tiada siapa pasti mana yang terkini.</p><p class="km-kini"><b>Kini:</b> satu Google Sheets milik sekolah. Isi dan urus dalam fail milik sekolah.</p></div>
         <div class="km-kad"><span class="km-no">3</span><h3>Laporan ditaip semula setiap kali</h3><p class="km-dulu">Jadual, slip dan laporan mesyuarat disusun manual, berjam-jam setiap minggu.</p><p class="km-kini"><b>Kini:</b> satu klik, PDF siap dengan logo sekolah.</p></div>
       </div>
     </div>
@@ -214,7 +229,7 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
 <script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
 <script src="promo-config.js"></script>
 <script src="promo.js?v=1"></script>
-<script src="produk.js?v=20261230f"></script>
+<script src="produk.js?v=20261230g"></script>
 <script src="musim.js?v=20261230"></script>
 <script src="faq.js?v=8" defer></script>
 <script src="tanya.js?v=4" defer></script>

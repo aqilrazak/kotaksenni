@@ -204,6 +204,7 @@ function lukisPakej(){
   if(location.hash==="#pakej")document.getElementById('pakej').scrollIntoView();
 }
 let KAT_AKTIF="Semua",CARI="",BUKA_SEMUA=false;
+const ALIAS_CARI={"06":"jadual waktu jadual kelas jadual guru", "07":"guru ganti pengganti relief", "08":"jadual guru ganti pengganti relief", "31":"guru ganti pengganti cuti relief", "DG-SLIP":"slip markah keputusan peperiksaan", "22":"pentaksiran pbd tahap penguasaan", "21":"sasaran markah peperiksaan", "25":"buku teks spbt pinjaman pemulangan", "02":"kokurikulum kokum kehadiran kelab"};
 const normal=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function lukisProduk(kat){
   const box=document.getElementById('senarai-produk'); if(!box)return;
@@ -212,7 +213,7 @@ function lukisProduk(kat){
   const senarai=PRODUK.map((p,i)=>{
     if(p.pakej)return "";
     if(KAT_AKTIF!=="Semua"&&p.kat!==KAT_AKTIF)return "";
-    if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,senaraiCiri(p).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
+    if(kata.length){const teks=normal([p.nama,p.ringkas,p.kat,ALIAS_CARI[p.kod]||"",senaraiCiri(p).join(" ")].join(" "));if(!kata.every(k=>teks.includes(k)))return "";}
     return kadHTML(p,i);}).filter(Boolean);
   // Laman utama di telefon: papar 8 dahulu supaya halaman tidak terlalu panjang
   const ringkas=TELEFON.matches&&!BUKA_SEMUA&&KAT_AKTIF==="Semua"&&!kata.length&&document.getElementById('laris')&&senarai.length>8;
