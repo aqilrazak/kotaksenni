@@ -145,7 +145,6 @@ body{padding-bottom:70px}
 .pj li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--garis)}
 .pj li a{font-weight:700;color:var(--hitam);text-decoration:underline;white-space:nowrap}
 .pj-kaki{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pj-jimat{font:800 13px Archivo,sans-serif;background:var(--kuning-lembut);padding:2px 8px;border-radius:6px}
 .pj-kaki .btn{padding:11px 26px}
 @media(max-width:640px){.pj-grid{grid-template-columns:1fr}}
 
@@ -221,3 +220,5 @@ body{padding-bottom:70px}
  .sis-pintas{display:block;margin:0 0 10px;font-size:15px}.sis-pintas a{display:inline-block;padding:8px 0;text-decoration:underline;font-weight:600}
 }
 @media(min-width:768px){.tapis-lekat{flex-wrap:wrap}.tapis-lekat .cari-sistem{flex:1 1 100%}}
+/* Pautan "Baca maklum balas": tajuk tidak terlindung bawah menu atas (--hdr = tinggi menu melekat) */
+#kata-tajuk{scroll-margin-top:calc(var(--hdr,72px) + 28px)}
