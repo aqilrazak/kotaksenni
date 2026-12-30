@@ -57,7 +57,7 @@
     if (fasa.id === 'krismas') return salji();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var z = document.createElement('div'); z.className = 'ms-zarah'; z.setAttribute('aria-hidden', 'true');
-    var bil = window.innerWidth < 600 ? 8 : 26, h = '';
+    var bil = window.innerWidth < 600 ? 3 : 6, h = '';
     for (var i = 0; i < bil; i++) {
       var s = fasa.zarah[i % fasa.zarah.length], saiz = 10 + Math.random() * 14;
       h += '<i style="left:' + (Math.random() * 100) + '%;font-size:' + saiz + 'px;' + (fasa.warna ? 'color:' + fasa.warna + ';' : '') +

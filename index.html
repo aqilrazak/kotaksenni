@@ -21,35 +21,17 @@
 <meta name="twitter:image" content="https://aqilrazak.github.io/kotaksenni/assets/og-kotaksenni.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="produk.css?v=20261229">
+<link rel="stylesheet" href="produk.css?v=20261231a">
 <link rel="stylesheet" href="style.css?v=20261227p">
 <link rel="stylesheet" href="pilih-sistem.css?v=1">
 <style>
-.eb-banner{display:flex;align-items:center;gap:18px;background:var(--kuning-lembut);border:1px solid #f1dc95;border-radius:18px;padding:14px 20px;margin-block:28px;width:calc(100% - 40px);max-width:860px}
-.eb-banner img{border-radius:4px;box-shadow:0 6px 14px rgba(35,31,32,.25)}
-.eb-banner p{flex:1;line-height:1.45}.eb-banner b{display:block}.eb-banner span{font-size:14px;color:var(--redup)}
 .laris{padding-block:36px 8px}.laris .head{margin-bottom:22px}.laris .pk-grid{grid-template-columns:repeat(3,1fr);max-width:960px;margin-inline:auto}
 @media(max-width:640px){.laris .pk-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.eb-banner{flex-wrap:wrap}.eb-banner p{flex-basis:calc(100% - 80px)}.eb-banner .btn{width:100%;justify-content:center}}
-</style>
+@media(max-width:600px){</style>
 <link rel="icon" href="/kotaksenni/favicon.svg" type="image/svg+xml"><link rel="icon" href="/kotaksenni/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/kotaksenni/apple-touch-icon.png"><link rel="manifest" href="/kotaksenni/site.webmanifest"><meta name="theme-color" content="#231F20">
 <link rel="stylesheet" href="tanya.css?v=20261227p">
 </head>
 <body>
-<div id="ks-intro" aria-hidden="true">
-  <div class="ki-pintu ki-atas"></div><div class="ki-pintu ki-bawah"></div>
-  <div class="ki-logo"><span class="ki-k">KOTAK</span><span class="ki-s">SENNI</span></div>
-  <p class="ki-tag">Sistem sekolah, siap guna.</p>
-</div>
-<script>
-(function(){var d=document.documentElement,el=document.getElementById('ks-intro'),dah=false;
-var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{dah=sessionStorage.getItem('ksIntro')==='1';}catch(e){}
-function tutup(){if(!el)return;d.classList.remove('ki-kunci');el.remove();el=null;}
-if(dah||kurang||location.hash){tutup();return;}
-try{sessionStorage.setItem('ksIntro','1');}catch(e){}
-d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,matchMedia('(max-width:640px)').matches?1200:2500);})();
-</script>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
 <header>
   <div class="wrap">
@@ -101,12 +83,12 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
     <div class="wrap">
       <div class="mula-kepala"><div><span class="label">Cari ikut keperluan</span><h2 id="tugas-tajuk">Cikgu nak urus apa hari ini?</h2><p>Pilih tugas untuk lihat sistem yang berkaitan.</p></div><a class="mula-semua" href="system#produk">Lihat semua sistem →</a></div>
       <div class="mula-grid">
-        <a href="pilih-sistem.html#jadual"><span aria-hidden="true">01</span><b>Jadual &amp; guru ganti</b><small>Jadual waktu, relief dan cuti guru</small><em aria-hidden="true">↗</em></a>
-        <a href="pilih-sistem.html#murid"><span aria-hidden="true">02</span><b>Kelas &amp; murid</b><small>Sahsiah, perkembangan dan buku teks</small><em aria-hidden="true">↗</em></a>
-        <a href="pilih-sistem.html#pentaksiran"><span aria-hidden="true">03</span><b>Pentaksiran &amp; peperiksaan</b><small>PBD, sasaran dan keputusan</small><em aria-hidden="true">↗</em></a>
-        <a href="pilih-sistem.html#kokurikulum"><span aria-hidden="true">04</span><b>Kokurikulum &amp; sukan</b><small>Kehadiran, kejohanan dan sijil</small><em aria-hidden="true">↗</em></a>
-        <a href="pilih-sistem.html#pentadbiran"><span aria-hidden="true">05</span><b>Pentadbiran sekolah</b><small>Dokumen, aset dan urusan guru</small><em aria-hidden="true">↗</em></a>
-        <a href="digital"><span aria-hidden="true">06</span><b>Bahan &amp; templat guru</b><small>Lembaran kerja dan kit program</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=jadual#produk"><span aria-hidden="true">01</span><b>Jadual &amp; guru ganti</b><small>Jadual waktu, relief dan cuti guru</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=murid#produk"><span aria-hidden="true">02</span><b>Kelas &amp; murid</b><small>Sahsiah, perkembangan dan buku teks</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=pentaksiran#produk"><span aria-hidden="true">03</span><b>Pentaksiran &amp; peperiksaan</b><small>PBD, sasaran dan keputusan</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=kokurikulum#produk"><span aria-hidden="true">04</span><b>Kokurikulum &amp; sukan</b><small>Kehadiran, kejohanan dan sijil</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=pentadbiran#produk"><span aria-hidden="true">05</span><b>Pentadbiran</b><small>Dokumen, aset, PIBG dan asrama</small><em aria-hidden="true">↗</em></a>
+        <a href="system?kategori=bahan#produk"><span aria-hidden="true">06</span><b>Bahan guru</b><small>KotakAI, lembaran kerja dan kit program</small><em aria-hidden="true">↗</em></a>
       </div>
     </div>
   </section>
@@ -132,64 +114,19 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
     </div>
   </section>
 
-  <aside class="wrap eb-banner" aria-label="Ebook percuma">
-    <img src="assets/kad/kulit-ebook-mula.jpg" alt="Kulit ebook percuma Mula Tahun, Google Sheets dan AI untuk Cikgu" width="57" height="80">
-    <p><b>Ebook percuma untuk mula tahun</b><span>Mula Tahun, Google Sheets dan AI untuk Cikgu.</span></p>
-    <a class="btn btn-kuning" href="percuma">Muat turun →</a>
-  </aside>
-
-  <section id="produk" style="padding-top:0">
-    <div class="wrap">
-      <p style="margin:0 0 22px;padding:14px 18px;background:var(--kuning-lembut);border:1px solid #f1dc95;border-radius:14px;line-height:1.5"><b>Sekolah rendah?</b> Lihat sistem yang sesuai untuk Tahap 1 dan Tahap 2. <a href="sekolah-rendah" style="font-weight:700;text-decoration:underline;white-space:nowrap">Lihat pilihan →</a></p>
-      <div class="tapis-lekat" id="tapis" role="tablist" aria-label="Tapis kategori"></div>
-      <div class="pk-grid" id="senarai-produk"></div>
-      <div class="lihat-semua"><a class="btn btn-garis" href="system#soalan">Soalan lazim & cara beli →</a></div>
-    </div>
-  </section>
-
-  <section class="ks-masalah" aria-labelledby="masalah-tajuk">
-    <div class="wrap">
-      <span class="label">Kenapa KotakSenni</span>
-      <h2 id="masalah-tajuk">Urusan sekolah bertaburan.<br><mark>Lebih tersusun dengan Google Sheets.</mark></h2>
-      <div class="km-grid">
-        <div class="km-kad"><span class="km-no">1</span><h3>Arahan tenggelam dalam WhatsApp</h3><p class="km-dulu">Jadual, relief dan borang dihantar dalam kumpulan mesej. Yang terlepas kena tanya semula.</p><p class="km-kini"><b>Kini:</b> satu pautan web app. Guru semak sendiri, bila-bila masa.</p></div>
-        <div class="km-kad"><span class="km-no">2</span><h3>Data sama diisi berulang kali</h3><p class="km-dulu">Senarai guru dan murid disalin ke banyak fail Excel. Tiada siapa pasti mana yang terkini.</p><p class="km-kini"><b>Kini:</b> satu Google Sheets milik sekolah. Isi dan urus dalam fail milik sekolah.</p></div>
-        <div class="km-kad"><span class="km-no">3</span><h3>Laporan ditaip semula setiap kali</h3><p class="km-dulu">Jadual, slip dan laporan mesyuarat disusun manual, berjam-jam setiap minggu.</p><p class="km-kini"><b>Kini:</b> satu klik, PDF siap dengan logo sekolah.</p></div>
-      </div>
-    </div>
-  </section>
+<p class="wrap lagi-bahan">Cari bahan lain? <a href="percuma">Ebook dan alat percuma</a> · <a href="digital#program-majlis">Kit Program Sekolah</a></p>
 
   <section class="ks-siapa" aria-labelledby="siapa-tajuk">
     <div class="wrap">
       <div class="siapa-kad">
-        <div class="siapa-ikon" aria-hidden="true">K</div>
-        <div>
-          <p class="siapa-kecil">Siapa di sebalik KotakSenni</p>
-          <h2 id="siapa-tajuk">Dibina oleh guru, untuk guru</h2>
-          <p>Saya <b>Ts. Muhammad Aqil bin Abdul Razak</b>, guru Sains Komputer. Setiap sistem di sini lahir daripada kerja sebenar di sekolah: jadual, relief, kokurikulum, laporan. Saya bina supaya cikgu lain tak perlu buat semuanya secara manual.</p>
-          <ul class="siapa-lencana">
-            <li>Guru Sains Komputer</li><li>Pakar Jauhari Digital</li><li>Google Certified Educator</li><li>Gemini Educator</li><li>Apple Teacher</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="digital" class="digital-feature kenapa" aria-labelledby="digital-feature-title">
-    <div class="wrap digital-feature-grid">
-      <div>
-        <span class="label">Produk Digital Pilihan</span>
-        <h2 id="digital-feature-title">Kit Program Sekolah</h2>
-        <p>Padankan poster, banner, buku program, slaid, sijil dan grafik WhatsApp dalam satu tema. Pilih biru Kurikulum, kuning HEM atau hijau Kokurikulum.</p>
-        <div class="hero-btns">
-          <a class="btn btn-kuning" href="kit-program-sekolah.html">Lihat Kit · RM29</a>
-          <a class="btn btn-garis" href="digital">Teroka katalog Digital</a>
-        </div>
-        <p class="lembaran-pautan"><b>Lembaran kerja murid:</b> <a href="digital#asas-sains-komputer">ASK T1–3</a> · <a href="digital#sains-komputer">Sains Komputer T4–5</a> · <a href="digital#pendidikan-seni-visual">PSV T1–3</a></p>
-      </div>
-      <div class="digital-feature-art">
-        <img src="assets/kit-program-poster.jpg" alt="Poster program sekolah tema Kurikulum biru" width="596" height="842" loading="lazy">
-        <img src="assets/kit-program-v2-showcase.jpg" alt="Pratonton Kit Program Sekolah dalam tiga tema" width="1200" height="750" loading="lazy">
+        <p class="siapa-kecil">Kenapa KotakSenni</p>
+        <h2 id="siapa-tajuk">Dibina oleh guru, untuk guru</h2>
+        <ul class="siapa-poin">
+          <li><b>Kurang kerja berulang</b><span>Isi data sekali. Jadual, slip dan laporan PDF dijana daripada fail yang sama.</span></li>
+          <li><b>Data milik sekolah</b><span>Semuanya disimpan dalam Google Drive sekolah anda sendiri.</span></li>
+          <li><b>Bantuan sampai jadi</b><span>Pemasangan dibantu percuma. WhatsApp terus dengan pembina sistem.</span></li>
+        </ul>
+        <div class="siapa-bina"><div class="siapa-ikon" aria-hidden="true">K</div><p><b>Ts. Muhammad Aqil bin Abdul Razak</b>Guru Sains Komputer · Pakar Jauhari Digital · Google Certified Educator · Gemini Educator · Apple Teacher</p></div>
       </div>
     </div>
   </section>
@@ -229,11 +166,11 @@ d.classList.add('ki-kunci');el.addEventListener('click',tutup);setTimeout(tutup,
 <script>document.querySelectorAll('.tahun').forEach(e=>e.textContent=new Date().getFullYear());</script>
 <script src="promo-config.js"></script>
 <script src="promo.js?v=1"></script>
-<script src="produk.js?v=20261230g"></script>
-<script src="musim.js?v=20261230"></script>
+<script src="produk.js?v=20261231a"></script>
+<script src="musim.js?v=20261231a"></script>
 <script src="faq.js?v=8" defer></script>
 <script src="tanya.js?v=4" defer></script>
 <script src="kira.js?v=2" defer></script>
-<script src="senni.js?v=3" defer></script>
+<script src="senni.js?v=4" defer></script>
 </body>
 </html>
