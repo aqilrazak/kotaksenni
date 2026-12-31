@@ -244,3 +244,11 @@ body{padding-bottom:70px}
  .kn-bina ul{grid-column:1/-1;display:flex;flex-wrap:wrap}
  .kn-bina li{padding:6px 9px;font-size:12px}
 }
+/* Hero: label di luar kad, tidak bertindih dengan isi */
+.ka-contoh{z-index:0}
+.ks-anim{height:410px}
+.ka-tag{display:none}
+@media(max-width:900px){.ks-anim{height:360px}}
+@media(max-width:600px){.ks-anim{height:310px}.ka-sheet{top:calc(50% - 16px)}}
+/* Kenapa: tajuk dua baris sahaja */
+.ks-kenapa h2{font-size:clamp(27px,3.1vw,38px);white-space:nowrap}
