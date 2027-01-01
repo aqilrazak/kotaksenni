@@ -73,14 +73,7 @@ window.KS_CONFIG = {
       "harga": {"02": 55}
     }
   ],
-  "bonus": [
-    {
-      "produk": ["15", "23", "27"],
-      "mula": "2027-01-01",
-      "tamat": "2027-01-31",
-      "label": "Bonus: taklimat 30 minit melalui Google Meet untuk AJK"
-    }
-  ],
+  "bonus": [],
   "hiasan": [
     {"id": "krismas", "mula": "2026-12-21", "tamat": "2026-12-26"},
     {"id": "tahunbaru", "mula": "2026-12-27", "tamat": "2027-01-01"},
