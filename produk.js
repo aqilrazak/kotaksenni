@@ -185,6 +185,9 @@ function jimatBundle(p){
 const teksPita=p=>p.gabung?(jimatBundle(p)?"JIMAT "+jimatBundle(p):"BUNDLE"):(p.pita||"JIMAT");
 const senaraiCiri=p=>{const j=jimatBundle(p);return (p.ciri||[]).filter(c=>j||!c.includes("{jimat}")).map(c=>c.replace("{jimat}",j));};
 // Kad guna gambar kecil (assets/kad/) supaya cepat di telefon. Galeri kekal guna gambar penuh.
+// Caj khidmat data jadual: dipapar mulai 5 Januari 2027 (waktu Malaysia). Terma penuh: terma.html#khidmat
+const KHIDMAT_MULA=Date.parse("2027-01-05T00:00:00+08:00");
+const kadKhidmat=p=>["06","07","08","31","33","34"].includes(p.kod)&&Date.now()>=KHIDMAT_MULA?`<p class="pkm-promo"><b>Nak kami masukkan data jadual sekolah?</b><br>Khidmat pilihan, tidak termasuk dalam harga ini. Pindah jadual siap dari RM20, susun dari kosong dari RM30. <a href="terma.html#khidmat">Lihat harga</a></p>`:"";
 const gambarKad=g=>g.replace("assets/","assets/kad/");
 const TELEFON=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false};
 function kadHTML(p,i){
@@ -239,7 +242,7 @@ function bukaProduk(i){
   <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
   ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>
+  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>${kadKhidmat(p)}
   ${p.promo||p.bonus?`<p class="pkm-promo">${p.promo?`<b>${esc(p.promo.nama)}</b>${p.tahan?"":" · "+esc(p.promo.kiraan)}`:""}${p.promo&&p.bonus?"<br>":""}${p.bonus?`🎁 ${esc(p.bonus)}`:""}</p>`:""}<div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
   ${butangBeli(p)}</div>`;
