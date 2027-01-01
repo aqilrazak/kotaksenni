@@ -11,7 +11,7 @@ const FAQ = [
 /* ---------- Cara beli & bayaran ---------- */
 {id:"pakej", kategori:"Cara beli & bayaran", soalan:"Apa beza Pakej Sekolah Asas dan Lengkap?",
  kata_kunci:["pakej","pakej sekolah","asas","lengkap","semua sistem","pakej swasta"],
- jawapan:"<b>Asas</b> ada 5 sistem: Jadual, Relief, Cuti & Keluar Guru, Sahsiah dan One Page Report. <b>Lengkap</b> ada 10: Asas + PIBG Digital, PBD, Headcount, Rekod Perkembangan Murid dan Kehadiran Program & Sijil. Katalog kami ada 20+ sistem semuanya. Satu pakej untuk satu sekolah. Pasang sendiri ikut panduan, kami bantu melalui WhatsApp.",
+ jawapan:"<b>Asas</b> ada 5 sistem: Jadual, Relief, Cuti & Keluar Guru, Sahsiah dan One Page Report. <b>Lengkap</b> ada 10: Asas + PIBG Digital, PBD, Headcount, Rekod Perkembangan Murid dan Kehadiran Program & Sijil. Katalog kami ada 31 sistem semuanya. Satu pakej untuk satu sekolah. Pasang sendiri ikut panduan, kami bantu melalui WhatsApp.",
  butang:["halaman:system.html#pakej|Lihat pakej"]},
 {id:"pakej-naik-taraf", kategori:"Cara beli & bayaran", soalan:"Sudah beli Pakej Asas, boleh naik taraf ke Lengkap?",
  kata_kunci:["naik taraf","upgrade","tukar pakej","asas ke lengkap"],

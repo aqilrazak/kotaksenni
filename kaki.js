@@ -9,10 +9,10 @@
     '<span class="logo-tag">PRODUCTION <span>·</span> SISTEM <span>·</span> DIGITAL</span></span>' +
     '<p style="margin-top:14px">Sistem sekolah dan bahan digital untuk cikgu.</p></div>' +
     '<div><h4>Jelajah</h4>' + pautan([
-      [d + 'system', 'Sistem — Sistem Sekolah'],
-      [d + 'digital', 'Digital — Bahan untuk Cikgu'],
-      [d + 'percuma', 'Percuma — Penjana Prompt &amp; Ebook'],
-      [d + 'kotakai/', 'KotakAI — draf RPH &amp; bahan PdP dengan AI']]) + '</div>' +
+      [d + 'system', 'Sistem: Sistem Sekolah'],
+      [d + 'digital', 'Digital: Bahan untuk Cikgu'],
+      [d + 'percuma', 'Percuma: Penjana Prompt &amp; Ebook'],
+      [d + 'kotakai/', 'KotakAI: draf RPH &amp; bahan PdP dengan AI']]) + '</div>' +
     '<div><h4>Hubungi</h4>' + pautan([
       ['https://wa.me/601169497101?text=Salam%20KotakSenni%2C%20saya%20berminat%20', 'WhatsApp: 011-6949 7101'],
       ['https://www.threads.net/@muhdaqilabdrazak', 'Threads @muhdaqilabdrazak'],
