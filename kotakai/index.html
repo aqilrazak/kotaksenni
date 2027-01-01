@@ -118,7 +118,7 @@
 <script src="../kaki.js?v=1"></script>
   <script src="../promo-config.js"></script>
 <script src="../promo.js?v=1"></script>
-<script src="../produk.js?v=20270101a"></script>
+<script src="../produk.js?v=20270101b"></script>
   <script src="../musim.js?v=20261230"></script>
   <!-- Harga dalam teks di atas hanya sandaran jika skrip gagal; harga sebenar daripada promo-config.js -->
   <script>document.querySelectorAll('[data-harga]').forEach(function(e){var p=PRODUK.find(function(x){return x.kod===e.dataset.harga});if(!p)return;e.textContent=p.harga;var s=document.querySelector('[data-asal="'+p.kod+'"]');if(s&&p.hargaAsal){s.textContent=p.hargaAsal;s.hidden=false}});</script>

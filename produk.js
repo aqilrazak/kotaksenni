@@ -151,7 +151,7 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP unt
    gambar:"assets/app_gurukelas_papan.jpg", galeri:["assets/app_gurukelas_papan.jpg","assets/app_gurukelas_borang.jpg","assets/app_gurukelas_pagi.jpg","assets/app_gurukelas_bulanan.jpg"],
    ringkas:"Ibu bapa boleh memaklumkan sebab murid tidak hadir dan melampirkan surat melalui pautan kelas. Kehadiran rasmi tetap diisi dalam idMe.",
    ciri:["Satu pautan bagi setiap kelas","Sebab murid tidak hadir dan lampiran surat daripada ibu bapa","Senarai pagi dan rumusan bulanan untuk guru kelas","Surat amaran dalam PDF","Kehadiran rasmi tetap diisi dalam idMe"]},
-  {nama:"Sistem Kelab Guru", kod:"40", demo:"demo-sistem.html?produk=40", kat:"Pentadbiran", status:"sedia", tahan:true,
+  {nama:"Sistem Kelab Guru", kod:"40", demo:"demo-sistem.html?produk=40", kat:"Pentadbiran", status:"sedia",
    gambar:"assets/app_kelab_grid.jpg", galeri:["assets/app_kelab_grid.jpg","assets/app_kelab_bayar.jpg","assets/app_kelab_buku.jpg","assets/pdf_kelab_penyata.jpg"],
    ringkas:"Rekod yuran bulanan ahli kelab guru, duit masuk dan duit keluar. Baki, tunggakan dan penyata PDF disediakan daripada rekod yang sama.",
    ciri:["Grid 12 bulan: nampak ahli yang lunas, separuh dan belum bayar","Satu bayaran boleh menutup beberapa bulan sekali gus","Duit masuk dan duit keluar ikut kategori, dengan gambar resit belanja","Baki dan tunggakan dikira sendiri","Penyata bulanan dan tahunan dalam PDF untuk mesyuarat","Pengerusi dan setiausaha boleh lihat sahaja. Bayaran direkod oleh bendahari, ahli biasa tidak perlu log masuk"]},
