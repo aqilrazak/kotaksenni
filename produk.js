@@ -151,6 +151,10 @@ ciri:["Guru pilih kelas, subjek dan standard pembelajaran, kemudian tekan TP unt
    gambar:"assets/app_gurukelas_papan.jpg", galeri:["assets/app_gurukelas_papan.jpg","assets/app_gurukelas_borang.jpg","assets/app_gurukelas_pagi.jpg","assets/app_gurukelas_bulanan.jpg"],
    ringkas:"Ibu bapa boleh memaklumkan sebab murid tidak hadir dan melampirkan surat melalui pautan kelas. Kehadiran rasmi tetap diisi dalam idMe.",
    ciri:["Satu pautan bagi setiap kelas","Sebab murid tidak hadir dan lampiran surat daripada ibu bapa","Senarai pagi dan rumusan bulanan untuk guru kelas","Surat amaran dalam PDF","Kehadiran rasmi tetap diisi dalam idMe"]},
+  {nama:"Sistem Kelab Guru", kod:"40", demo:"demo-sistem.html?produk=40", kat:"Pentadbiran", status:"sedia", tahan:true,
+   gambar:"assets/app_kelab_grid.jpg", galeri:["assets/app_kelab_grid.jpg","assets/app_kelab_bayar.jpg","assets/app_kelab_buku.jpg","assets/pdf_kelab_penyata.jpg"],
+   ringkas:"Rekod yuran bulanan ahli kelab guru, duit masuk dan duit keluar. Baki, tunggakan dan penyata PDF disediakan daripada rekod yang sama.",
+   ciri:["Grid 12 bulan: nampak ahli yang lunas, separuh dan belum bayar","Satu bayaran boleh menutup beberapa bulan sekali gus","Duit masuk dan duit keluar ikut kategori, dengan gambar resit belanja","Baki dan tunggakan dikira sendiri","Penyata bulanan dan tahunan dalam PDF untuk mesyuarat","Pengerusi dan setiausaha boleh lihat sahaja. Bayaran direkod oleh bendahari, ahli biasa tidak perlu log masuk"]},
   // Pakej Sekolah: dipapar dalam jalur sendiri, bukan dalam grid. gabung = produk untuk kira jimat; sistem = senarai dipapar.
   {nama:"Pakej Sekolah Asas", kod:"33", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05"], sistem:["06","07","30","01","05"]},
   {nama:"Pakej Sekolah Lengkap", kod:"34", pakej:true, kat:"Pentadbiran", gabung:["08","30","01","05","15","22","21","18","16"], sistem:["06","07","30","01","05","15","22","21","18","16"], pita:"Paling jimat"}
@@ -207,7 +211,7 @@ const KATEGORI=[["jadual","Jadual & guru ganti",["06","07","08","30","31","14"]]
 const katPapar=p=>(KATEGORI.find(k=>k[2].includes(p.kod))||KATEGORI[4])[0];
 const LARIS=["08","06","07"]; // dipapar dahulu dalam senarai
 let KAT_AKTIF="Semua",CARI="",BUKA_SEMUA=false;
-const ALIAS_CARI={"06":"jadual waktu jadual kelas jadual guru", "07":"guru ganti pengganti relief", "08":"jadual guru ganti pengganti relief", "31":"guru ganti pengganti cuti relief", "DG-SLIP":"slip markah keputusan peperiksaan", "22":"pentaksiran pbd tahap penguasaan", "21":"sasaran markah peperiksaan", "25":"buku teks spbt pinjaman pemulangan", "02":"kokurikulum kokum kehadiran kelab"};
+const ALIAS_CARI={"06":"jadual waktu jadual kelas jadual guru", "07":"guru ganti pengganti relief", "08":"jadual guru ganti pengganti relief", "31":"guru ganti pengganti cuti relief", "DG-SLIP":"slip markah keputusan peperiksaan", "22":"pentaksiran pbd tahap penguasaan", "21":"sasaran markah peperiksaan", "25":"buku teks spbt pinjaman pemulangan", "02":"kokurikulum kokum kehadiran kelab", "40":"kelab guru kebajikan staf kakitangan yuran ahli tabung bendahari"};
 const normal=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function lukisProduk(kat){
   const box=document.getElementById('senarai-produk'); if(!box)return;

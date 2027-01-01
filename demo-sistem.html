@@ -65,7 +65,8 @@ const names={
  '36':["Laporan Guru Bertugas","Pilih giliran, hantar laporan dan cuba sahkan laporan sebagai guru besar.","bertugas"],
  '37':["Pencerapan PdPc","Pilih sesi, tampal instrumen sekolah dan rekod skor. Cuba paparan guru untuk melihat keputusan sendiri.","pencerapan"],
  '38':["Fail Panitia Digital","Cuba muat naik fail contoh. Sahkan atau pulangkan fail sebagai ketua panitia dan lihat peratus lengkap.","panitia"],
- '39':["Portal Guru Kelas","Isi sebab murid tidak hadir sebagai ibu bapa. Semak senarai pagi dan rumusan bulanan sebagai guru kelas.","gurukelas"]
+ '39':["Portal Guru Kelas","Isi sebab murid tidak hadir sebagai ibu bapa. Semak senarai pagi dan rumusan bulanan sebagai guru kelas.","gurukelas"],
+ '40':["Sistem Kelab Guru","Rekod yuran ahli dan duit keluar sebagai bendahari. Lihat grid 12 bulan, baki dan tunggakan berubah serta-merta.","kelab"]
 };
 const tabLabels={rollcall:'Roll Call Asrama',cuti:'Cuti & Keluar Guru',jadual:'Jadual Guru',relief:'Auto Relief',outing:'Outing Asrama',asrama:'Pelaporan Asrama'};
 const entry=new URLSearchParams(location.search).get('produk');
@@ -126,6 +127,7 @@ function createState(){
   pencerapan:{guru:'Hana',lihat:false,sesi:['Hana','Rizal'].flatMap((guru,i)=>[1,2].map(no=>({guru,no,tarikh:(11+i)+' '+(no===1?'Jan':'Mei')})))},
   panitia:{pilih:0,fail:['Bahasa Melayu','Sains'].flatMap(nama=>[{nama,jenis:'Minit mesyuarat',fail:'Minit.pdf',sah:true},{nama,jenis:'Laporan program'}])},
   gurukelas:[{murid:'Alya Hana',hari:8,sebab:'Demam'}],
+  kelab:{kadar:20,kini:3,awal:500,pilih:2,ahli:[{nama:'Cikgu Hana',bayar:240},{nama:'Cikgu Rizal',bayar:60},{nama:'Cikgu Farah',bayar:30},{nama:'Cikgu Lim',bayar:20}],keluar:[{perkara:'Ziarah ahli sakit',kat:'Sakit',rm:50}]},
   asrama:{role:'Warden',kind:'Bertugas',records:[],photos:[]},
   cuti:{bil:4,mohon:[{id:'C001',guru:'G02',jenis:'Kursus',tarikh:'2027-01-11',masa:'',sebab:'Kursus PdPc daerah',status:'Menunggu GPK'},{id:'C002',guru:'G04',jenis:'Keluar sekejap',tarikh:'2027-01-11',masa:'10:00-12:00',sebab:'Urusan di pejabat PPD',status:'Diluluskan'},{id:'C003',guru:'G05',jenis:'Cuti sakit (MC)',tarikh:'2027-01-08',masa:'',sebab:'Demam',status:'Diluluskan'}],relief:[]},
   aset:{items:[{kod:'A01',nama:'Projektor Epson',status:'Ada'},{kod:'A02',nama:'Kamera DSLR',status:'Dipinjam',oleh:'Cikgu Rizal',pulang:'2027-01-08'},{kod:'A03',nama:'Speaker Mudah Alih',status:'Ada'},{kod:'A04',nama:'Tripod',status:'Dipinjam',oleh:'Cikgu Hana',pulang:'2027-01-13'}],log:[]},
@@ -735,6 +737,26 @@ submissions['gk-isi']=d=>{
  const sebab=get(d,'sebab');must(sebab,'Isi sebab murid tidak hadir.');
  state.gurukelas.push({hari:11,murid:get(d,'murid'),sebab,fail:d.get('fail').name});selesaiDemo('Makluman dihantar kepada guru kelas.');
 };
+
+const klRM=n=>'RM'+n.toFixed(2);
+modules.kelab=()=>{
+ const s=state.kelab,k=s.kadar,hutang=a=>Math.max(0,s.kini*k-a.bayar),masuk=s.ahli.reduce((n,a)=>n+a.bayar,0),keluar=s.keluar.reduce((n,x)=>n+x.rm,0);
+ const sel=(a,b)=>{const ada=Math.min(k,Math.max(0,a.bayar-b*k));return ada>=k?pill('✓','good'):ada?pill('RM'+(ada%1?ada.toFixed(2):ada)):b<s.kini?pill('Belum','bad'):'·';};
+ return rowMetrics(metric('Baki kelab',klRM(s.awal+masuk-keluar)),metric('Tunggakan hingga Mac',klRM(s.ahli.reduce((n,a)=>n+hutang(a),0))),metric('Lunas hingga Mac',s.ahli.filter(a=>!hutang(a)).length+' / '+s.ahli.length))+
+ duaPanel(card('1. Bendahari · Rekod yuran',help('Yuran contoh RM20 sebulan. Bayaran menutup bulan paling lama dahulu.')+form('kl-bayar',fields(select('Ahli','ahli',s.ahli.map((a,i)=>[i,a.nama+(hutang(a)?' · tunggak '+klRM(hutang(a)):'')]),s.pilih),input('Amaun (RM)','rm','30','number','required min="1" max="240" step="0.01"'))+actions(submit('Rekod bayaran'))),'form-card'),
+ card('2. Bendahari · Duit keluar',form('kl-keluar',fields(input('Perkara','perkara','Hadiah kelahiran'),select('Kategori','kat',['Sakit','Kelahiran','Kematian','Perkahwinan','Jamuan','Lain-lain'],'Kelahiran'),input('Amaun (RM)','rm','80','number','required min="1" max="500" step="0.01"'))+actions(submit('Rekod duit keluar'))),'form-card'))+
+ card('3. Grid yuran 2027',displayRows(['Ahli','Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],s.ahli.map(a=>[attr(a.nama)].concat(Array.from({length:12},(_,b)=>sel(a,b))))))+
+ card('4. Penyata ringkas',displayRows(['Perkara','Amaun'],[['Baki awal',klRM(s.awal)],['Duit masuk · Yuran ahli',klRM(masuk)]].concat(s.keluar.map(x=>[attr('Duit keluar · '+x.kat+' · '+x.perkara),'− '+klRM(x.rm)]),[['<b>Baki akhir</b>','<b>'+klRM(s.awal+masuk-keluar)+'</b>']]))+help('Sistem sebenar menyediakan penyata bulanan dan tahunan dalam PDF dengan ruang tandatangan.'));
+};
+submissions['kl-bayar']=d=>{
+ const s=state.kelab,a=s.ahli[get(d,'ahli')],rm=Math.round(Number(get(d,'rm'))*100)/100;must(a&&rm>0,'Isi amaun yang sah.');
+ must(a.bayar+rm<=12*s.kadar,'Amaun melebihi yuran setahun bagi ahli ini. Baki setahun: '+klRM(12*s.kadar-a.bayar)+'.');
+ s.pilih=Number(get(d,'ahli'));a.bayar+=rm;selesaiDemo('Bayaran '+a.nama+' sebanyak '+klRM(rm)+' direkod.');
+};
+submissions['kl-keluar']=d=>{
+ const s=state.kelab,perkara=get(d,'perkara'),rm=Math.round(Number(get(d,'rm'))*100)/100,baki=s.awal+s.ahli.reduce((n,a)=>n+a.bayar,0)-s.keluar.reduce((n,x)=>n+x.rm,0);
+ must(perkara&&rm>0,'Isi perkara dan amaun.');must(rm<=baki,'Amaun melebihi baki kelab.');s.keluar.push({perkara,kat:get(d,'kat'),rm});selesaiDemo('Duit keluar '+klRM(rm)+' direkod.');
+};
 modules.rollcall=()=>{
  const s=state.rollcall,dorms=Object.keys(s.murid),ids=s.murid[s.dorm],tidak=ids.filter(n=>s.tanda[n]).length;
  return rowMetrics(metric('Dorm sudah disemak',Object.keys(s.siap).length+' / '+dorms.length),metric('Murid TIADA',s.tiada.length),metric('Sesi','Prep'))+'<div class="columns">'+
@@ -982,7 +1004,7 @@ window.ksSedia=true;
 <script>if(!window.ksSedia){document.getElementById('demo').innerHTML='<p style="padding:14px;background:#fff6da;border-radius:10px">Pelayar telefon ini terlalu lama untuk memaparkan demo. Cuba kemas kini pelayar atau buka di komputer, atau <a href="https://wa.me/601169497101?text=Salam%20KotakSenni%2C%20demo%20tak%20boleh%20dibuka%20di%20telefon%20saya.">tanya kami di WhatsApp</a>.</p>';}</script>
 <script src="promo-config.js"></script>
 <script src="promo.js?v=1"></script>
-<script src="produk.js?v=20261230f"></script>
+<script src="produk.js?v=20270101a"></script>
 <script src="musim.js?v=20261230"></script>
 <script src="beli.js?v=20261230e"></script>
 <script src="kira.js?v=2" defer></script>

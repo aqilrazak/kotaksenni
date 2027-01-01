@@ -46,6 +46,7 @@ window.KS_CONFIG = {
     "37":      {"nama": "Pencerapan PdPc", "harga": 59},
     "38":      {"nama": "Fail Panitia Digital", "harga": 79},
     "39":      {"nama": "Portal Guru Kelas", "harga": 59},
+    "40":      {"nama": "Sistem Kelab Guru", "harga": 49},
     "DG-SLIP": {"nama": "Slip Peperiksaan KotakSenni", "harga": 29.9}
   },
   "promo": [
