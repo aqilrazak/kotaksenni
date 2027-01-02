@@ -133,7 +133,13 @@ function overall(exam, students) {
 function getDraft(next) {
   return clone(next ?? record);
 }
+const DEMO_HAD_MURID = 10;
+const DEMO_TANDA = live ? '' : '<div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:9;font:bold 72pt Arial,sans-serif;font-size:clamp(40pt,12vw,90pt);color:rgba(200,30,30,.25);transform:rotate(-30deg);-webkit-print-color-adjust:exact;print-color-adjust:exact">CONTOH</div>';
 async function save(next, message) {
+  if (!live && next.exams.reduce((n,exam)=>n+exam.students.length,0) > DEMO_HAD_MURID) {
+    tell('Demo dihadkan kepada '+DEMO_HAD_MURID+' murid sahaja.',true);
+    return false;
+  }
   pending = true;
   badge();
   const controls = [...app.querySelectorAll('input,select,textarea,button')].filter(control => !control.disabled);
@@ -161,7 +167,7 @@ function render() {
   app.innerHTML = '<div class="head"><div><h1>'+text(record.school.name || 'Sediakan sekolah anda')+'</h1><p>'+
     text(exam ? exam.name+' · Sesi '+exam.year : 'Tambah maklumat sekolah dan peperiksaan untuk bermula.')+'</p></div>'+
     (record.exams.length ? '<label><span>Peperiksaan aktif</span><select id="exam-select">'+options(record.exams,e=>e.id,e=>e.name+' · '+e.year,examId)+'</select></label>' : '')+'</div>'+
-    (!live ? '<div class="notice">Anda sedang mencuba data rekaan. Perubahan demo hilang apabila halaman dimuat semula. Gunakan nama rekaan sahaja.</div>' : '')+
+    (!live ? '<div class="notice">Anda sedang mencuba data rekaan. Perubahan demo hilang apabila halaman dimuat semula. Gunakan nama rekaan sahaja. Demo dihadkan kepada 10 murid dan slip ditanda CONTOH.</div>' : '')+
     '<nav aria-label="Menu utama" class="nav">'+Object.entries(titles).map(([id,title]) =>
       '<button type="button" data-page="'+id+'"'+(page===id?' aria-current="page"':'')+'>'+title+'</button>').join('')+
     '</nav><div class="stack" id="panel"></div>';
@@ -241,7 +247,7 @@ function slipPage(exam) {
       button('Cetak semua slip kelas','print-class')+button('Cetak slip murid','print-student','alt')+
       (live ? button('Muat turun PDF kelas','pdf-class','alt')+button('PDF murid','pdf-student','alt') : '')+
       '<a class="btn alt pdf-link" id="pdf-link" hidden>Muat turun PDF</a></div>'+
-      '<article class="preview" id="slip-preview"><header>'+(record.school.logo ? '<img src="'+text(record.school.logo)+'" alt="Logo sekolah">' : '')+
+      '<article class="preview" id="slip-preview" style="position:relative">'+DEMO_TANDA+'<header>'+(record.school.logo ? '<img src="'+text(record.school.logo)+'" alt="Logo sekolah">' : '')+
       '<h3>'+text(record.school.name)+'</h3><div>'+text(record.school.detail)+'</div></header><h3>Slip Keputusan Peperiksaan</h3><div>'+text(exam.name+' · '+exam.year)+'</div>'+
       '<p><strong>Nama</strong> '+text(student.name)+'<br><strong>Kelas</strong> '+text(student.className)+'<br><strong>ID murid</strong> '+text(student.code)+'</p>'+
       '<table><thead><tr><th>Mata pelajaran</th><th>Markah</th><th>Gred</th></tr></thead><tbody>'+
@@ -678,7 +684,7 @@ function slips_(school, exam, students) {
       return '<tr><td>' + (number + 1) + '</td><td>' + esc(subject.name) + '</td><td>' +
         esc(mark ?? '—') + '</td><td>' + esc(grade_(exam, mark)?.label ?? '—') + '</td></tr>';
     }).join('');
-    return '<section style="' + (index ? 'page-break-before:always;break-before:page;' : '') + '">' +
+    return '<section style="position:relative;' + (index ? 'page-break-before:always;break-before:page;' : '') + '">' + DEMO_TANDA +
       '<header>' + (school.logo ? '<img src="' + esc(school.logo) + '" alt="" height="50">' : '') +
       '<div><h1>' + esc(school.name) + '</h1><div>' + esc(school.detail) + '</div></div></header>' +
       '<div class="title"><h2>Slip Keputusan Peperiksaan</h2><div>' + esc(exam.name) + ' · ' + esc(exam.year) + '</div></div>' +
