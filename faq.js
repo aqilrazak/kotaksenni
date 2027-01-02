@@ -119,7 +119,7 @@ const FAQ = [
 /* ---------- Sistem Relief ---------- */
 {id:"tukar-ganti", kategori:"Sistem Relief", soalan:"Boleh tukar guru ganti sendiri selepas Jana?",
  kata_kunci:["tukar guru ganti", "ubah guru ganti", "tukar ganti", "selepas jana"],
- jawapan:"Belum boleh buat masa ini.",
+ jawapan:"Boleh. Tekan Tukar pada kelas itu dan pilih guru lain. Guru yang sedang mengajar tidak boleh dipilih. Kemudian tekan Buat PDF terkini.",
  butang:["lihat:07"]},
 {id:"had-sifar", kategori:"Sistem Relief", soalan:"Guru tertentu tak boleh diberi relief?",
  kata_kunci:["tak boleh relief", "tidak boleh relief", "kecualikan guru", "had 0"],

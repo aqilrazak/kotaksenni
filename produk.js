@@ -198,7 +198,7 @@ const SOAL=[
  [["06","08"],"Jadual dah siap dalam aSc, kena taip semula?",dataDipindah],
  [["06","07","08"],"Sekolah dua sesi, boleh?","Boleh. Guna dua salinan, satu pagi dan satu petang. Satu lesen untuk satu sekolah. Had relief dikira berasingan dalam setiap fail."],
  [["06","08"],"Masa Tahap 1 dan Tahap 2 berbeza, boleh?","Boleh, guna profil waktu."],
- [["07","08","31"],"Boleh tukar guru ganti sendiri selepas Jana?","Belum boleh buat masa ini."],
+ [["07","08","31"],"Boleh tukar guru ganti sendiri selepas Jana?","Boleh. Tekan Tukar pada kelas itu dan pilih guru lain. Guru yang sedang mengajar tidak boleh dipilih. Kemudian tekan Buat PDF terkini."],
  [["07","08","31"],"Guru tertentu tak boleh diberi relief?","Boleh. Tetapkan had relief guru itu kepada 0."],
  [["15"],"Ibu bapa dengan ramai anak dikenali sebagai adik-beradik?","Ya, ikut nombor telefon penjaga."],
  [["06","07","08","15","31","33","34"],"Admin bertukar sekolah, macam mana?","Pemilikan fail boleh dipindahkan kepada admin baharu, kemudian aplikasi diterbitkan semula."],
