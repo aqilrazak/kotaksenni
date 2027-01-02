@@ -211,6 +211,8 @@ function lukisPakej(){
 }
 // Kategori paparan (sama dengan laman utama). Kod yang tiada dalam senarai jatuh ke Pentadbiran.
 const KATEGORI=[["jadual","Jadual & guru ganti",["06","07","08","30","31","14"]],["murid","Kelas & murid",["01","03","18","25","35","39"]],["pentaksiran","Pentaksiran",["17","21","22","DG-SLIP"]],["kokurikulum","Kokurikulum & sukan",["02","16","23","26","27"]],["pentadbiran","Pentadbiran",[]],["bahan","Bahan guru",["28","29"]]];
+// Bilangan sistem yang dipaparkan: tak kira pakej, bundle dan KotakAI (28, 29).
+const bilSistem=()=>PRODUK.filter(p=>!p.pakej&&!p.bundle&&p.kod!=="28"&&p.kod!=="29").length;
 const katPapar=p=>(KATEGORI.find(k=>k[2].includes(p.kod))||KATEGORI[4])[0];
 const LARIS=["08","06","07"]; // dipapar dahulu dalam senarai
 let KAT_AKTIF="Semua",CARI="",BUKA_SEMUA=false;
@@ -251,7 +253,7 @@ function bukaProduk(i){
 }
 function tutupProduk(){const wa=document.querySelector('.wa-apung');if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah");document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}
 document.addEventListener('DOMContentLoaded',()=>{
-  if(document.body.hasAttribute('data-demo'))return; // halaman demo guna beli.js
+  if(window.KS_DATA_SAHAJA||document.body.hasAttribute('data-demo'))return; // data sahaja (chatbot), atau halaman demo guna beli.js
   document.body.insertAdjacentHTML('beforeend',`<div id="pk-modal" class="pkm" hidden onclick="if(event.target===this)tutupProduk()"><div class="pkm-kotak" role="dialog" aria-modal="true"><button type="button" class="pkm-tutup" onclick="tutupProduk()" aria-label="Tutup">✕</button><div class="pkm-isi"></div></div></div>
   <a class="wa-apung" href="${waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah")}" target="_blank" rel="noopener" aria-label="WhatsApp KotakSenni"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>`);
   const tapis=document.getElementById('tapis');
@@ -270,9 +272,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   lukisPakej();
   lukisProduk();
   if(tapis&&KAT_AKTIF!=="Semua")requestAnimationFrame(()=>{const b=tapis.querySelector('[aria-selected="true"]');if(b&&tapis.scrollWidth>tapis.clientWidth)tapis.scrollLeft=b.offsetLeft-16;const g=document.getElementById('nota-bahan').hidden?document.getElementById('senarai-produk'):document.getElementById('nota-bahan'),h=document.querySelector('header');scrollTo(0,g.getBoundingClientRect().top+scrollY-tapis.offsetHeight-(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)-14);});
-  document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=PRODUK.filter(p=>!p.pakej).length);
+  document.querySelectorAll('[data-bil-sistem]').forEach(e=>e.textContent=bilSistem());
   const id=new URLSearchParams(location.search).get('produk'); if(id){const i=PRODUK.findIndex(p=>p.kod===id||p.slug===id); if(i>=0){if(!PRODUK[i].pakej)bukaProduk(i);else if(document.getElementById('pakej'))document.getElementById('pakej').scrollIntoView();else location.replace('system?produk='+encodeURIComponent(id));}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupProduk();});
 // Telefon: butang terapung muncul selepas skrol, supaya tidak menutup butang di bahagian atas
-(()=>{const d=document.documentElement,f=()=>d.classList.toggle('di-atas',scrollY<420);f();addEventListener('scroll',f,{passive:true});})();
+(()=>{if(window.KS_DATA_SAHAJA)return;const d=document.documentElement,f=()=>d.classList.toggle('di-atas',scrollY<420);f();addEventListener('scroll',f,{passive:true});})();

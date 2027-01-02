@@ -39,20 +39,23 @@
     return pautan(m[3] || 'Buka', ASAS + m[2]);
   }
   // Semua harga daripada promo-config.js melalui promo.js.
-  var KP = window.KSPromo;
-  if (!KP) (function muat(a) { // halaman tanpa promo.js (cth ebook)
+  // Nama, penerangan dan kod semua sistem daripada produk.js (sumber yang sama dengan katalog).
+  var KP = window.KSPromo, fail = KP ? [] : ['promo-config.js', 'promo.js'];
+  if (typeof PRODUK === 'undefined') { window.KS_DATA_SAHAJA = true; fail.push('produk.js?v=20270102a'); } // halaman tanpa katalog: ambil data sahaja
+  (function muat(a) {
     if (!a.length) { KP = window.KSPromo; return; }
-    var s = document.createElement('script'); s.src = ASAS + a[0]; s.onload = function () { muat(a.slice(1)); }; document.head.appendChild(s);
-  })(['promo-config.js', 'promo.js']);
+    var s = document.createElement('script'); s.src = ASAS + a[0]; s.onload = function () { KP = window.KSPromo; muat(a.slice(1)); }; document.head.appendChild(s);
+  })(fail);
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function barisHarga(h) {
     return '<b>' + esc(h.nama) + '</b>: ' + (h.promo ? '<s>' + KP.rm(h.biasa) + '</s> ' : '') + '<b>' + KP.rm(h.harga) + '</b>' +
       (h.promo ? ' (' + esc(h.promo.nama) + ', ' + KP.kiraan(h.promo).replace(/^Tamat/, 'tamat') + ')' : '') + (h.bonus ? '<br>🎁 ' + esc(h.bonus) : '');
   }
   function jawapanFaq(f) {
-    if (!KP) return f.jawapan;
+    var teks = f.jawapan.replace('{bil}', typeof bilSistem === 'function' ? bilSistem() : 32);
+    if (!KP) return teks;
     if (f.jenis === 'promo') {
-      var a = KP.aktif(); if (!a.length) return f.jawapan;
+      var a = KP.aktif(); if (!a.length) return teks;
       return a.map(function (pr) {
         var s = KP.senarai(pr);
         return 'Ada! <b>' + esc(pr.nama) + '</b>: ' + (s.length ? '<br>' + s.map(function (h) { return '<b>' + esc(h.nama) + '</b> <s>' + KP.rm(h.biasa) + '</s> <b>' + KP.rm(h.harga) + '</b>'; }).join('<br>') + '<br>' : 'potongan <b>' + esc(KP.apa(pr)) + '</b>. ') + KP.kiraan(pr) + '.';
@@ -60,7 +63,7 @@
     }
     var kod = f.butang.map(function (b) { return (b.match(/^(?:lihat|beli):([^|]+)/) || [])[1]; }).filter(function (k, i, x) { return k && x.indexOf(k) === i; });
     var h = kod.map(KP.harga).filter(Boolean);
-    return f.jawapan + (h.length ? '<br><br>' + h.map(barisHarga).join('<br>') : '');
+    return teks + (h.length ? '<br><br>' + h.map(barisHarga).join('<br>') : '');
   }
   // "harga kokurikulum": padankan nama sistem dalam promo-config.js.
   var UMUM = ' sistem guru murid sekolah digital tahunan bilik rekod program kotaksenni lengkap asas dan pelaporan ';
@@ -76,6 +79,30 @@
     if (!a.length) return null;
     return {id: 'harga-produk', kategori: 'Cara beli & bayaran', soalan: teks, kata_kunci: [], jawapan: 'Bayar sekali, satu sekolah.',
       butang: a.length === 1 && a[0].h.kod.length === 2 ? ['lihat:' + a[0].h.kod, 'beli:' + a[0].h.kod] : a.map(function (x) { return 'beli:' + x.h.kod + '|Beli ' + x.h.nama; })};
+  }
+
+  // "ada sistem pencerapan?", "kelab guru": padankan dengan nama sistem dalam katalog.
+  var ISIAN = ' ada tak tidak ke sistem nak mahu untuk saya kami cikgu boleh apa yang dan atau ni itu buat guna beli jual dijual harga berapa rm kos kotaksenni sekolah ';
+  var GENERIK = ' guru murid digital rekod laporan program bilik ';
+  function cariProduk(teks) {
+    if (typeof PRODUK === 'undefined') return [];
+    var kata = normal(teks).trim().split(' ').map(function (w) { return PANGGILAN[w] || w; }).filter(function (w) { return w && ISIAN.indexOf(' ' + w + ' ') < 0; });
+    if (!kata.some(function (w) { return GENERIK.indexOf(' ' + w + ' ') < 0; })) return [];
+    return PRODUK.filter(function (p) { return !p.pakej; }).map(function (p) {
+      var nama = normal(p.nama), semua = nama + normal((typeof ALIAS_CARI !== 'undefined' && ALIAS_CARI[p.kod]) || '');
+      if (!kata.every(function (w) { return semua.indexOf(' ' + w + ' ') > -1; })) return null;
+      var skor = (nama.indexOf(' ' + kata.join(' ') + ' ') > -1 ? 4 : 0) + 2 * kata.filter(function (w) { return nama.indexOf(' ' + w + ' ') > -1; }).length - (p.bundle ? 1 : 0);
+      return {p: p, skor: skor};
+    }).filter(Boolean).sort(function (a, b) { return b.skor - a.skor || a.p.nama.length - b.p.nama.length; }).slice(0, 3).map(function (x) { return x.p; });
+  }
+  function jawabProduk(soalan, senarai) {
+    var satu = senarai.length === 1, b = [];
+    senarai.forEach(function (p) {
+      b.push('lihat:' + p.kod + (satu ? '' : '|Lihat ' + p.nama));
+      if (satu && !p.tahan) b.push('beli:' + p.kod);
+    });
+    return {id: 'produk', kategori: 'Sistem', soalan: soalan, kata_kunci: [], butang: b,
+      jawapan: 'Ada, cikgu.<br>' + senarai.map(function (p) { return '<br><b>' + esc(p.nama) + '</b>: ' + esc(p.ringkas || ''); }).join('<br>')};
   }
 
   var butang, panel, log, input;
@@ -98,6 +125,12 @@
   function tanya(soalan, f) {
     var padan = f ? [f] : cari(soalan), hp = f ? null : cariHarga(soalan);
     if (hp) padan.unshift(hp);
+    else if (!f) {
+      // Soalan lazim yang sudah merujuk sistem itu kekal dahulu; selain itu jawab terus daripada katalog.
+      var pr = cariProduk(soalan);
+      var sama = padan[0] && padan[0].butang.some(function (x) { return pr.some(function (p) { return x.split('|')[0].split(':')[1] === p.kod; }); });
+      if (pr.length && !sama) padan.unshift(jawabProduk(soalan, pr));
+    }
     f = padan[0];
     var q = gelembung('ty-saya'); q.textContent = soalan;
     var j = gelembung('ty-bot', f ? jawapanFaq(f) : 'Saya tak pasti. Tanya terus Aqil ya, cikgu.');
