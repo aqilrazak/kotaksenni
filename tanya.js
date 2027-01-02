@@ -41,7 +41,7 @@
   // Semua harga daripada promo-config.js melalui promo.js.
   // Nama, penerangan dan kod semua sistem daripada produk.js (sumber yang sama dengan katalog).
   var KP = window.KSPromo, fail = KP ? [] : ['promo-config.js', 'promo.js'];
-  if (typeof PRODUK === 'undefined') { window.KS_DATA_SAHAJA = true; fail.push('produk.js?v=20270102a'); } // halaman tanpa katalog: ambil data sahaja
+  if (typeof PRODUK === 'undefined') { window.KS_DATA_SAHAJA = true; fail.push('produk.js?v=20270105c'); } // halaman tanpa katalog: ambil data sahaja
   (function muat(a) {
     if (!a.length) { KP = window.KSPromo; return; }
     var s = document.createElement('script'); s.src = ASAS + a[0]; s.onload = function () { KP = window.KSPromo; muat(a.slice(1)); }; document.head.appendChild(s);

@@ -189,11 +189,28 @@ const senaraiCiri=p=>{const j=jimatBundle(p);return (p.ciri||[]).filter(c=>j||!c
 const KHIDMAT_MULA=Date.parse("2027-01-05T00:00:00+08:00");
 const kadKhidmat=p=>["06","07","08","31","33","34"].includes(p.kod)&&Date.now()>=KHIDMAT_MULA?`<p class="pkm-promo"><b>Nak kami masukkan data jadual sekolah?</b><br>Khidmat pilihan, tidak termasuk dalam harga ini. Pindah jadual siap dari RM20, susun dari kosong dari RM30. <a href="terma.html#khidmat">Lihat harga</a></p>`:"";
 const gambarKad=g=>g.replace("assets/","assets/kad/");
+// Satu ayat pendek untuk kad (mesti muat tanpa dipotong). Huraian penuh kekal dalam tetingkap produk.
+const PENDEK={"28": "Draf RPH dan bahan PdP dengan AI untuk seorang guru.", "29": "KotakAI untuk ramai guru, setiap seorang ada PIN.", "27": "Olahraga dan merentas desa dalam satu fail.", "26": "Catat tempat pelari guna telefon di garisan penamat.", "25": "Agih dan pulangkan buku teks ikut kelas.", "24": "Kumpul, semak dan susun eviden SK@S.", "23": "Daftar atlet, keputusan dan mata rumah sukan.", "22": "Isi tahap penguasaan di telefon, laporan terus siap.", "21": "Pantau sasaran markah, GPMP dan GPS.", "20": "Rekod stok keluar masuk dengan imbas QR.", "19": "Imbas QR di bilik, adu kerosakan bergambar.", "18": "Profil, catatan dan markah murid di satu tempat.", "17": "Jana tempat duduk calon dan jadual pengawas.", "16": "Imbas QR daftar hadir, sijil PDF terus siap.", "15": "Kutip yuran PIBG tanpa buku resit.", "14": "Agih tugas guru ikut beban, slip PDF siap.", "13": "Pinjam dan pulang peralatan dengan kod QR.", "07": "Tanda guru tiada, guru ganti diagihkan.", "06": "Jana jadual waktu tanpa pertindihan.", "08": "Jadual terus bersambung ke agihan guru ganti.", "30": "Mohon cuti atau keluar sekejap dari telefon.", "31": "Cuti diluluskan terus masuk ke Relief.", "05": "Laporan satu muka bergambar dalam PDF.", "DG-SLIP": "Import markah, cetak slip sekelas sekali gus.", "01": "Imbas kad QR, rekod merit dan demerit.", "02": "Kehadiran, pencapaian dan skor PAJSK.", "03": "Buku kawalan kelas, diisi dari telefon.", "04": "Tempah bilik khas tanpa pertindihan.", "09": "Mohon dan lulus outing, rekod keluar balik.", "10": "Laporan warden, insiden dan rondaan.", "11": "Outing pelajar dan laporan warden sekali.", "32": "Semak kehadiran dorm dari telefon.", "35": "Rekod sesi 15 minit mengikut kelas.", "36": "Giliran dan laporan guru bertugas di telefon.", "37": "Jadual, skor dan tindakan susulan pencerapan.", "38": "Senarai semak fail setiap panitia.", "39": "Ibu bapa maklumkan sebab murid tidak hadir.", "40": "Rekod yuran dan duit kelab guru."};
 const TELEFON=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false};
+// Soalan yang pembeli selalu tanya: [kod berkaitan, soalan, jawapan]
+const dataDipindah=()=>"Tidak perlu taip semula. Selepas beli, hantar fail XML atau PDF kepada kami. "+(Date.now()>=KHIDMAT_MULA?"Memindahkannya ialah khidmat pilihan, dari RM20 ikut bilangan kelas.":"Percuma sampai 4 Januari 2027, selepas itu khidmat berbayar dari RM20.");
+const SOAL=[
+ [["06","08"],"Jadual dah siap dalam aSc, kena taip semula?",dataDipindah],
+ [["06","07","08"],"Sekolah dua sesi, boleh?","Boleh. Guna dua salinan, satu pagi dan satu petang. Satu lesen untuk satu sekolah. Had relief dikira berasingan dalam setiap fail."],
+ [["06","08"],"Masa Tahap 1 dan Tahap 2 berbeza, boleh?","Boleh, guna profil waktu."],
+ [["07","08","31"],"Boleh tukar guru ganti sendiri selepas Jana?","Belum boleh buat masa ini."],
+ [["07","08","31"],"Guru tertentu tak boleh diberi relief?","Boleh. Tetapkan had relief guru itu kepada 0."],
+ [["15"],"Ibu bapa dengan ramai anak dikenali sebagai adik-beradik?","Ya, ikut nombor telefon penjaga."],
+ [["06","07","08","15","31","33","34"],"Admin bertukar sekolah, macam mana?","Pemilikan fail boleh dipindahkan kepada admin baharu, kemudian aplikasi diterbitkan semula."],
+ [["06","07","08","15","31","33","34"],"Kena bayar setiap tahun?","Tidak. Bayar sekali sahaja."],
+ [["06","07","08","15","31","33","34"],"Perlu guna apa?","Akaun Google atau DELIMa. Guna komputer riba untuk pemasangan."],
+];
+const soalProduk=p=>SOAL.filter(s=>s[0].includes(p.kod));
+const soalHTML=p=>{const s=soalProduk(p);return s.length?`<div class="pkm-soal" id="pkm-soal"><h3>Soalan biasa</h3>${s.map(x=>`<details><summary>${esc(x[1])}</summary><p>${esc(typeof x[2]==="function"?x[2]():x[2])}</p></details>`).join("")}</div>`:"";};
 function kadHTML(p,i){
   return `<article class="pk${p.bundle?" pk-bundle":""}"${p.slug?` id="${esc(p.slug)}"`:""}>${p.bundle?`<span class="pk-pita">${esc(teksPita(p))}</span>`:""}
   <button type="button" class="pk-img" onclick="bukaProduk(${i})" aria-label="Lihat ${esc(p.nama)}"><img src="${esc(gambarKad(p.gambar))}" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.onerror=null;this.src='${esc(p.gambar)}'"></button>
-  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p class="pk-ringkas">${esc(TELEFON.matches&&p.ringkasTel||p.ringkas)}</p>${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${p.promo&&p.promo.id==="sale-hujung-tahun"?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
+  <div class="pk-isi"><h3>${esc(p.nama)}</h3><p class="pk-ringkas">${esc(PENDEK[p.kod]||p.ringkas)}</p>${soalProduk(p).length?`<button type="button" class="pk-soal" onclick="bukaProduk(${i},true)">Soalan biasa →</button>`:""}${p.kod==="06"?`<a class="pk-alat" href="semak-agihan.html">Semak agihan guru (percuma) →</a>`:""}${p.kod==="08"?`<a class="pk-alat" href="jadual-relief-gpk${p.promo&&p.promo.id==="sale-hujung-tahun"?"-promo":""}.pdf" target="_blank">PDF 1 muka untuk GPK →</a>`:""}${notaTahan(p)}
   <div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b>${p.bonus?`<small class="pk-bonus">🎁 ${esc(p.bonus)}</small>`:""}</div>
   <div class="pk-btn">${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Demo</a>`:`<button type="button" class="btn btn-garis" onclick="bukaProduk(${i})">Lihat</button>`}${butangBeli(p)}</div></div></article>`;
 }
@@ -206,14 +223,15 @@ function pakejHTML(p){
 }
 function lukisPakej(){
   const mula=document.getElementById('pakej-sini')||document.getElementById('tapis')||document.getElementById('senarai-produk'); if(!mula)return;
-  mula.insertAdjacentHTML('beforebegin',`<div id="pakej" class="pj-jalur"><h2>Pakej Sekolah</h2><p>Pasang sendiri ikut panduan. Kami bantu melalui WhatsApp.</p><div class="pj-grid">${PRODUK.filter(p=>p.pakej).map(pakejHTML).join("")}</div></div>`);
+  mula.insertAdjacentHTML('beforebegin',`<div id="pakej" class="pj-jalur"><h2>Pakej Sekolah</h2><p>Pasang sendiri ikut panduan. Kami bantu melalui WhatsApp.</p><div class="pj-grid">${PRODUK.filter(p=>p.pakej).map(pakejHTML).join("")}</div>${Date.now()>=KHIDMAT_MULA?`<p class="pj-khidmat">Nak kami masukkan data jadual sekolah? Khidmat pilihan, tidak termasuk dalam harga pakej. <a href="terma.html#khidmat">Lihat harga</a></p>`:""}</div>`);
   if(location.hash==="#pakej")document.getElementById('pakej').scrollIntoView();
 }
 // Kategori paparan (sama dengan laman utama). Kod yang tiada dalam senarai jatuh ke Pentadbiran.
-const KATEGORI=[["jadual","Jadual & guru ganti",["06","07","08","30","31","14"]],["murid","Kelas & murid",["01","03","18","25","35","39"]],["pentaksiran","Pentaksiran",["17","21","22","DG-SLIP"]],["kokurikulum","Kokurikulum & sukan",["02","16","23","26","27"]],["pentadbiran","Pentadbiran",[]],["bahan","Bahan guru",["28","29"]]];
+const KATEGORI=[["jadual","Jadual & guru ganti",["06","07","08","30","31","14"]],["murid","Kelas & murid",["01","03","18","25","35","39"]],["pentaksiran","Pentaksiran",["17","21","22","DG-SLIP"]],["kokurikulum","Kokurikulum & sukan",["02","16","23","26","27"]],["pentadbiran","Pentadbiran",[]],["asrama","Asrama",["09","10","11","32"]],["bahan","Bahan guru",["28","29"]]];
+const LABEL_TEL={jadual:"Jadual",murid:"Kelas",kokurikulum:"Sukan & koko",bahan:"Bahan"}; // pendek supaya muat dua baris di telefon
 // Bilangan sistem yang dipaparkan: tak kira pakej, bundle dan KotakAI (28, 29).
 const bilSistem=()=>PRODUK.filter(p=>!p.pakej&&!p.bundle&&p.kod!=="28"&&p.kod!=="29").length;
-const katPapar=p=>(KATEGORI.find(k=>k[2].includes(p.kod))||KATEGORI[4])[0];
+const katPapar=p=>(KATEGORI.find(k=>k[2].includes(p.kod))||KATEGORI.find(k=>k[0]==="pentadbiran"))[0];
 const LARIS=["08","06","07"]; // dipapar dahulu dalam senarai
 let KAT_AKTIF="Semua",CARI="",BUKA_SEMUA=false;
 const ALIAS_CARI={"06":"jadual waktu jadual kelas jadual guru", "07":"guru ganti pengganti relief", "08":"jadual guru ganti pengganti relief", "31":"guru ganti pengganti cuti relief", "DG-SLIP":"slip markah keputusan peperiksaan", "22":"pentaksiran pbd tahap penguasaan", "21":"sasaran markah peperiksaan", "25":"buku teks spbt pinjaman pemulangan", "02":"kokurikulum kokum kehadiran kelab", "40":"kelab guru kebajikan staf kakitangan yuran ahli tabung bendahari"};
@@ -229,7 +247,13 @@ function lukisProduk(kat){
     return [LARIS.indexOf(p.kod),kadHTML(p,i)];}).filter(Boolean).sort((a,b)=>(a[0]<0?9:a[0])-(b[0]<0?9:b[0])).map(x=>x[1]);
   // Laman utama di telefon: papar 8 dahulu supaya halaman tidak terlalu panjang
   const ringkas=TELEFON.matches&&!BUKA_SEMUA&&KAT_AKTIF==="Semua"&&!kata.length&&document.getElementById('laris')&&senarai.length>8;
-  const html=(ringkas?senarai.slice(0,8):senarai).join("");
+  let html=(ringkas?senarai.slice(0,8):senarai).join("");
+  const kumpul=box.hasAttribute('data-kumpul')&&KAT_AKTIF==="Semua"&&!kata.length;
+  box.classList.toggle('berkumpul',kumpul);
+  if(kumpul){
+    const kad=k=>{const i=PRODUK.findIndex(p=>p.kod===k);return kadHTML(PRODUK[i],i);};
+    html=`<h2 class="kump-tajuk">Paling laris</h2><div class="pk-grid">${LARIS.map(kad).join("")}</div><h2 class="kump-tajuk">Semua sistem ikut tugas</h2>`+KATEGORI.map(k=>{const isi=PRODUK.filter(p=>!p.pakej&&katPapar(p)===k[0]);return `<details class="kump"><summary>${esc(k[1])} <small>${isi.length}</small></summary><div class="pk-grid">${isi.map(p=>kadHTML(p,PRODUK.indexOf(p))).join("")}</div></details>`;}).join("");
+  }
   let lagi=document.getElementById('pk-lagi');
   if(!lagi){lagi=document.createElement('button');lagi.type='button';lagi.id='pk-lagi';lagi.className='btn btn-garis pk-lagi';lagi.onclick=()=>{BUKA_SEMUA=true;lukisProduk();};box.after(lagi);}
   lagi.hidden=!ringkas; lagi.textContent="Tunjuk semua sistem";
@@ -238,18 +262,19 @@ function lukisProduk(kat){
   nota.hidden=KAT_AKTIF!=="bahan";
   box.innerHTML=html||`<p class="cari-kosong">Tiada sistem untuk "${esc(CARI)}". Cuba kata lain, atau <a href="${waUrl("Salam KotakSenni, saya cari sistem: "+CARI)}" target="_blank" rel="noopener">tanya kami di WhatsApp</a>.</p>`;
 }
-function bukaProduk(i){
+function bukaProduk(i,keSoal){
   const p=PRODUK[i],m=document.getElementById('pk-modal');
   m.querySelector('.pkm-isi').innerHTML=`<div class="pkm-gal">${(p.galeri||[p.gambar]).map(g=>`<img src="${esc(g)}" alt="Screenshot ${esc(p.nama)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join("")}</div>
   <p class="pkm-hint">← Leret untuk lihat ${(p.galeri||[]).length} paparan · tekan gambar untuk besarkan</p>
   <span class="pkm-kat">${esc(p.kat)}</span><h2>${esc(p.nama)}</h2><p>${esc(p.ringkas)}</p>
   ${notaTahan(p)}<ul class="pkm-ciri">${senaraiCiri(p).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>${kadKhidmat(p)}
+  ${p.demo?`<a class="pkm-demo" href="${esc(p.demo)}">▶ Cuba demo interaktif dahulu</a>`:""}${p.demo?`<a class="pkm-demo" style="background:none;color:inherit;border:1.5px solid var(--garis,#ddd)" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya di WhatsApp</a>`:""}<ul class="pkm-jamin"><li>Bayar sekali, tiada yuran tahunan</li><li>Bantuan pemasangan percuma melalui WhatsApp</li><li>Data disimpan dalam Google Drive anda sendiri</li></ul>${soalHTML(p)}${kadKhidmat(p)}
   ${p.promo||p.bonus?`<p class="pkm-promo">${p.promo?`<b>${esc(p.promo.nama)}</b>${p.tahan?"":" · "+esc(p.promo.kiraan)}`:""}${p.promo&&p.bonus?"<br>":""}${p.bonus?`🎁 ${esc(p.bonus)}`:""}</p>`:""}<div class="pkm-kaki"><div class="pk-harga">${p.hargaAsal?`<s>${esc(p.hargaAsal)}</s>`:""}<b>${esc(p.harga)}</b></div>
   ${p.demo?`<a class="btn btn-garis" href="${esc(p.demo)}">Cuba demo</a>`:`<a class="btn btn-garis" href="${waUrl("Salam KotakSenni, saya berminat dengan "+p.nama)}" target="_blank" rel="noopener">Tanya</a>`}
   ${butangBeli(p)}</div>`;
   const wa=document.querySelector('.wa-apung'); if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan "+p.nama);
   m.hidden=false; document.body.style.overflow="hidden"; m.querySelector('.pkm-tutup').focus();
+  const s=keSoal&&document.getElementById('pkm-soal'); if(s)s.scrollIntoView(); else m.querySelector('.pkm-kotak').scrollTop=0;
 }
 function tutupProduk(){const wa=document.querySelector('.wa-apung');if(wa)wa.href=waUrl("Salam KotakSenni, saya berminat dengan sistem sekolah");document.getElementById('pk-modal').hidden=true;document.body.style.overflow="";}
 document.addEventListener('DOMContentLoaded',()=>{
@@ -261,7 +286,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(tapis){
     if(KATEGORI.some(k=>k[0]===mahu))KAT_AKTIF=mahu;
     const kats=[["Semua","Semua"],...KATEGORI];
-    tapis.innerHTML=`<label class="cari-sistem"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="cari-sistem" placeholder="Cari sistem…" aria-label="Cari sistem" autocomplete="off"></label>`+kats.map(k=>`<button type="button" role="tab" data-kat="${k[0]}" aria-selected="${k[0]===KAT_AKTIF}">${esc(k[1])}${k[0]==="Semua"?"":` <small>${PRODUK.filter(p=>!p.pakej&&katPapar(p)===k[0]).length}</small>`}</button>`).join("");
+    tapis.innerHTML=`<label class="cari-sistem"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="cari-sistem" placeholder="Cari sistem…" aria-label="Cari sistem" autocomplete="off"></label>`+kats.map(k=>`<button type="button" role="tab" data-kat="${k[0]}" aria-selected="${k[0]===KAT_AKTIF}">${esc(TELEFON.matches&&document.querySelector('.sis-produk')&&LABEL_TEL[k[0]]||k[1])}${k[0]==="Semua"?"":` <small>${PRODUK.filter(p=>!p.pakej&&katPapar(p)===k[0]).length}</small>`}</button>`).join("");
     tapis.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapis.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));lukisProduk(b.dataset.kat);});
     const cari=document.getElementById('cari-sistem');let tm;
     cari.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{CARI=cari.value.trim();lukisProduk();},120);});

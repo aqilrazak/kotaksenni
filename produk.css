@@ -252,3 +252,43 @@ body{padding-bottom:70px}
 @media(max-width:600px){.ks-anim{height:310px}.ka-sheet{top:calc(50% - 16px)}}
 /* Kenapa: tajuk dua baris sahaja */
 .ks-kenapa h2{font-size:clamp(27px,3.1vw,38px);white-space:nowrap}
+
+/* Ayat kad penuh, tidak dipotong */
+.pk p,.pk-isi .pk-ringkas{display:block;overflow:visible;-webkit-line-clamp:none}
+.pk-soal{align-self:flex-start;border:0;background:none;padding:4px 0 8px;font:600 13px Inter,sans-serif;color:var(--hitam);text-decoration:underline;cursor:pointer}
+.pkm-soal{margin:14px 0}.pkm-soal h3{font-size:16px;margin:0 0 6px}
+.pkm-soal details{margin:0 0 6px;border:1px solid var(--garis);border-radius:10px;padding:0 12px;background:#fff;box-shadow:none}
+.pkm-soal summary{padding:11px 0;font-weight:600;font-size:14px;cursor:pointer}.pkm-soal p{margin:0 0 11px;font-size:14px}
+/* Halaman Sistem: paling laris dahulu, kumpulan lain dibuka bila perlu */
+.sis-produk .pk-grid.berkumpul{display:block}
+.kump-tajuk{font-size:20px;margin:6px 0 12px}.berkumpul .pk-grid+.kump-tajuk{margin-top:22px}
+.kump{margin:0 0 10px;border:1.5px solid var(--garis);border-radius:14px;background:#fff;scroll-margin-top:170px}
+.kump>summary{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 16px;font:700 16px Archivo,sans-serif;cursor:pointer;list-style:none}
+.kump>summary::-webkit-details-marker{display:none}
+.kump>summary::after{content:"+";font-size:22px;margin-left:12px}.kump[open]>summary::after{content:"−"}
+.kump>summary small{margin-left:auto;font:600 13px Inter,sans-serif;color:var(--redup)}
+.kump>.pk-grid{padding:0 10px 10px}
+.faq h3{margin:22px 0 10px;font-size:18px}
+.sis-produk .tapis-lekat{flex-wrap:wrap;overflow:visible}
+@media(max-width:767px){
+ .sis-produk #pakej{order:0;margin:0 0 20px}
+ .sis-produk .tapis-lekat{gap:6px;padding-top:8px;padding-bottom:8px}
+ .sis-produk .tapis-lekat .cari-sistem{flex:1 1 100%;min-height:40px}
+ .sis-produk .tapis-lekat button{min-height:36px;padding:5px 11px;font-size:13px}
+}
+@media(max-width:767px){
+ .hero-sistem{padding:16px 0 10px}.hero-sistem p{margin-bottom:0}
+ .sis-produk .tapis-lekat button small{display:none}
+ .sis-produk .pj-jalur>p{display:none}.sis-produk .pj-jalur h2{margin-bottom:8px}
+ .sis-produk .pj-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .sis-produk .pj{padding:12px 10px}
+ .sis-produk .pj h3{font-size:14px;padding:0;line-height:1.25}
+ .sis-produk .pj-pita{position:static;align-self:flex-start;margin:0 0 6px;order:-1}
+ .sis-produk .pj .pj-isi,.sis-produk .pj .pj-isi[open]{margin:0 0 8px}
+ .sis-produk .pj-isi>summary{font-size:13px}
+ .sis-produk .pj-kaki{margin-right:0}.sis-produk .pj .pk-harga b{font-size:18px}
+ .sis-produk .pj-kaki>.btn{min-height:40px;padding:8px}
+}
+@media(max-width:767px){body:has(.sis-produk) header{position:relative}.kump{scroll-margin-top:150px}.sis-produk .tapis-lekat{top:0}}
+@media(max-width:767px){.sis-produk .tapis-lekat button{padding:5px 10px}.kump>.pk-grid{padding:0 6px 6px}.kump .pk-btn{margin-right:0}.kump .pk-btn .btn{min-height:44px}}
+.pj-khidmat{margin:10px 0 0;font-size:13px;color:var(--redup)}.pj-khidmat a{font-weight:700;text-decoration:underline}
